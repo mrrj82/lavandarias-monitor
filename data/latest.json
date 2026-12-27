@@ -1,18 +1,27 @@
 {
- "gerado_em": "2026-12-27T21:33:16Z",
- "fonte": "simulada",
+ "gerado_em": "2026-12-27T22:07:29Z",
+ "fonte": "speedqueen",
  "lojas": [
+  {
+   "nome": "Speed Queen Algoz",
+   "cidade": "Algoz",
+   "ok": false,
+   "erro": "RuntimeError: HTTP 401 em /rooms/20863/machines: Unauthorized",
+   "atualizado_em": null,
+   "maquinas": []
+  },
   {
    "nome": "Speed Queen Guia",
    "cidade": "Albufeira",
    "ok": true,
    "erro": null,
-   "atualizado_em": "2026-12-27T21:33:16Z",
+   "atualizado_em": "2026-12-27T22:07:29Z",
    "maquinas": [
     {
      "numero": "W1",
      "tipo": "lavadora",
      "estado": "disponivel",
+     "modelo": "SY80U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null
     },
@@ -20,6 +29,7 @@
      "numero": "W2",
      "tipo": "lavadora",
      "estado": "disponivel",
+     "modelo": "SY105U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null
     },
@@ -27,6 +37,7 @@
      "numero": "W3",
      "tipo": "lavadora",
      "estado": "disponivel",
+     "modelo": "SY135U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null
     },
@@ -34,55 +45,39 @@
      "numero": "W4",
      "tipo": "lavadora",
      "estado": "disponivel",
+     "modelo": "SY180U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null
     },
     {
-     "numero": "W5",
-     "tipo": "lavadora",
-     "estado": "disponivel",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null
-    },
-    {
-     "numero": "W6",
-     "tipo": "lavadora",
-     "estado": "disponivel",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null
-    },
-    {
-     "numero": "W7",
-     "tipo": "lavadora",
-     "estado": "disponivel",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null
-    },
-    {
-     "numero": "D1",
+     "numero": "D5",
      "tipo": "secadora",
      "estado": "disponivel",
+     "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null
     },
     {
-     "numero": "D2",
+     "numero": "D6",
      "tipo": "secadora",
      "estado": "disponivel",
+     "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null
     },
     {
-     "numero": "D3",
+     "numero": "D7",
      "tipo": "secadora",
      "estado": "disponivel",
+     "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null
     },
     {
-     "numero": "D4",
+     "numero": "D8",
      "tipo": "secadora",
      "estado": "disponivel",
+     "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null
     }
