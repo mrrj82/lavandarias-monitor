@@ -52,6 +52,56 @@ h1{font-size:20px;font-weight:700;letter-spacing:-.01em}
 .linhas{margin-bottom:16px}
 .rodape-fim{margin-top:28px;padding-top:16px;border-top:1px solid var(--hair);color:var(--ink2);font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .rodape-fim b{color:var(--marca);letter-spacing:.14em;text-transform:uppercase}
+
+body{overflow-x:hidden;background:var(--page)}
+.marca{width:100vw;margin:-24px 0 28px calc(50% - 50vw);border-radius:0;padding:0}
+.marca-in{padding:34px 28px}
+.marca-nome{font-size:36px}
+.marca-nome i{height:36px;width:14px}
+.topo{align-items:center;margin-bottom:22px}
+.topo h1{font-size:24px}
+/* resumo da rede */
+#stats.tiles{display:grid;grid-template-columns:280px 1fr;gap:16px;margin-bottom:22px;align-items:stretch}
+.grid .card.loja{margin-top:0}
+.m.longo{font-size:8.5px;letter-spacing:-.02em}
+.rede{background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.rede-tit{align-self:flex-start;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--ink2)}
+.ocup{position:relative;width:150px;height:150px;margin:10px 0 6px}
+.ocup svg{width:100%;height:100%}
+.o-fundo{fill:none;stroke:var(--wash);stroke-width:13}
+.o-arco{fill:none;stroke:var(--marca);stroke-width:13;stroke-linecap:round;transition:stroke-dasharray .8s}
+.o-meio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.o-meio b{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.o-meio span{font-size:12px;color:var(--ink2);margin-top:4px}
+.rede-sub{font-size:12px;color:var(--ink2);text-align:center}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.kpi{background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 3px rgba(0,0,0,.05);position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;right:-26px;top:-26px;width:90px;height:90px;border-radius:50%;background:var(--ac,var(--wash));opacity:.10}
+.kpi .rot{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--ink2)}
+.kpi .val{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:14px;color:var(--ac,var(--ink))}
+.k-liv{--ac:var(--good)}.k-uso{--ac:var(--s1)}.k-fora{--ac:var(--crit)}
+/* cartões das lojas */
+.grid{grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.card.loja{padding:18px 20px;border-radius:16px}
+.loja .cab{align-items:center}
+.loja h3{font-size:17px}
+.oc{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+.oc b{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--marca)}
+.oc span{font-size:11px;color:var(--ink2)}
+.barra{display:flex;gap:2px;height:6px;border-radius:99px;overflow:hidden;background:var(--wash);margin:14px 0 4px}
+.barra i{display:block;min-width:4px}
+.b-liv{background:var(--good)}.b-uso{background:var(--s1)}.b-fora{background:var(--crit)}
+.m{width:38px;height:38px;border-radius:9px;font-size:11px;flex-direction:column;align-content:center;line-height:1}
+.m small{display:block;font-size:9px;font-weight:500;opacity:.9;margin-top:1px}
+.m.em_uso{display:flex;align-items:center;justify-content:center}
+.maqs{gap:7px}
+.rodape{align-items:center;gap:6px;flex-wrap:wrap}
+.chip{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px solid transparent}
+.c-liv{background:rgba(10,172,35,.12);color:var(--ink);border-color:rgba(10,172,35,.35)}
+.c-uso{background:rgba(37,125,224,.12);color:var(--ink);border-color:rgba(37,125,224,.35)}
+.c-fora{background:rgba(220,60,61,.12);color:var(--ink);border-color:rgba(220,60,61,.4)}
+.rodape .tot{margin-left:auto}
+@media (max-width:820px){#stats.tiles{grid-template-columns:1fr}.marca-nome{font-size:26px}.marca-nome i{height:26px}.marca-in{padding:24px 20px}.kpi .val{font-size:34px}}
 </style>
 </head>
 <body>
@@ -310,9 +360,19 @@ function renderAviso() {
 function renderAgora() {
   const L = S.latest.lojas, all = L.flatMap(l => l.maquinas);
   const st = $('stats'); st.textContent = '';
-  st.append(tile('Lojas', L.length), tile('Máquinas', all.length), tile('Livres', all.filter(m => m.estado === 'disponivel').length),
-            tile('Em uso', all.filter(m => m.estado === 'em_uso').length), tile('Fora de serviço', all.filter(m => m.estado === 'fora_servico').length));
-  const sem = L.filter(l => !l.ok).length; if (sem) st.append(tile('Lojas sem leitura', sem));
+  const nLiv = all.filter(m => m.estado === 'disponivel').length, nUso = all.filter(m => m.estado === 'em_uso').length,
+        nFora = all.filter(m => m.estado === 'fora_servico').length, nOper = Math.max(all.length - nFora, 0), pct = nOper ? Math.round(100 * nUso / nOper) : 0;
+  const R = 52, C = 2 * Math.PI * R, ring = h('div', 'ocup');
+  ring.innerHTML = `<svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="${R}" class="o-fundo"/><circle cx="66" cy="66" r="${R}" class="o-arco" style="${pct ? '' : 'display:none'}" stroke-dasharray="${(C * pct / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 66 66)"/></svg>`;
+  const mid = h('div', 'o-meio'); mid.append(h('b', null, pct + '%'), h('span', null, 'em uso')); ring.append(mid);
+  const rc = h('div', 'rede'); rc.append(h('div', 'rede-tit', 'Ocupação da rede'), ring,
+    h('div', 'rede-sub', `${nUso} de ${nOper} máquinas operacionais`));
+  const kp = h('div', 'kpis');
+  [['Lojas', L.length, ''], ['Máquinas', all.length, ''], ['Livres', nLiv, 'k-liv'], ['Em uso', nUso, 'k-uso'], ['Fora de serviço', nFora, 'k-fora']].forEach(([r, v, k]) => {
+    const t = h('div', 'kpi ' + k); t.append(h('div', 'rot', r), h('div', 'val', nf.format(v))); kp.append(t);
+  });
+  const sem = L.filter(l => !l.ok).length; if (sem) { const t = h('div', 'kpi k-fora'); t.append(h('div', 'rot', 'Lojas sem leitura'), h('div', 'val', nf.format(sem))); kp.append(t); }
+  st.append(rc, kp);
   const leg = $('leg'); leg.textContent = '';
   [['disponivel', 'var(--good)'], ['em_uso', 'var(--s1)'], ['concluido', 'var(--s3)'], ['fora_servico', ''], ['desconhecido', 'var(--idle)']].forEach(([e, c]) => {
     const li = h('li'), s = h('span', 'sw' + (e === 'fora_servico' ? ' fs' : '')); if (c) s.style.background = c; li.append(s, ESTADOS[e]); leg.append(li);
@@ -339,16 +399,24 @@ function renderAgora() {
     if (!dest.length) return;
     const maqs = h('div', 'maqs'); maqs.setAttribute('aria-label', nome);
     dest.forEach(m => {
-      const e = h('div', 'm ' + m.estado + ' ' + (m.tipo === 'lavadora' ? 'lavadora' : 'secadora'), m.numero);
+      const e = h('div', 'm ' + m.estado + ' ' + (m.tipo === 'lavadora' ? 'lavadora' : 'secadora') + (String(m.numero).length > 3 ? ' longo' : ''), m.numero);
+      if (m.estado === 'em_uso' && m.tempo_restante_min != null) e.append(h('small', null, m.tempo_restante_min + "'"));
       let tx = `${m.numero} · ${m.tipo === 'lavadora' ? 'lavadora' : 'secadora'} · ${ESTADOS[m.estado] || m.estado}`;
       if (m.estado === 'em_uso' && m.tempo_restante_min != null) tx += ` · faltam cerca de ${m.tempo_restante_min} min`;
       e.title = tx; e.setAttribute('role', 'img'); e.setAttribute('aria-label', tx); maqs.append(e);
     });
     linhasMaq.append(h('div', 'tit', nome), maqs);
     });
-    const rod = h('div', 'rodape'), fs = contar(l, 'fora_servico');
-    rod.append(h('span', null, `${contar(l, 'disponivel')} livres · ${contar(l, 'em_uso')} em uso` + (fs ? ` · ${fs} fora de serviço` : '')), h('span', null, `${l.maquinas.length} máq.`));
-    c.append(cab, linhasMaq, rod); grid.append(c);
+    const fs = contar(l, 'fora_servico'), nl = contar(l, 'disponivel'), nu = contar(l, 'em_uso'), tot = l.maquinas.length || 1;
+    const op = Math.max(l.maquinas.length - fs, 0), pc = op ? Math.round(100 * nu / op) : 0;
+    if (l.ok) { const oc = h('div', 'oc'); oc.append(h('b', null, pc + '%'), h('span', null, 'ocupada')); cab.append(oc); }
+    const barra = h('div', 'barra'); barra.setAttribute('aria-hidden', 'true');
+    [[nl, 'b-liv'], [nu, 'b-uso'], [fs, 'b-fora']].forEach(([n, k]) => { if (n) { const sg = h('i', k); sg.style.flex = n; barra.append(sg); } });
+    const rod = h('div', 'rodape');
+    rod.append(h('span', 'chip c-liv', `${nl} livres`), h('span', 'chip c-uso', `${nu} em uso`));
+    if (fs) rod.append(h('span', 'chip c-fora', `${fs} fora`));
+    rod.append(h('span', 'tot', `${l.maquinas.length} máq.`));
+    c.append(cab, barra, linhasMaq, rod); grid.append(c);
   });
 }
 
