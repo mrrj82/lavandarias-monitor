@@ -202,10 +202,10 @@ tfoot td{font-weight:600;border-bottom:0}
     <div class="cab2"><h2>Por loja</h2></div>
     <div class="scroll" id="tab-lojas"></div>
   </div>
-  <p class="nota">As leituras são de 10 em 10 minutos: a hora de início e de fim de cada ciclo tem uma margem de cerca de 10 minutos, e um ciclo mais curto do que isso pode escapar. Os dias contam-se na hora de Lisboa.</p>
+  <p class="nota">As leituras são de 20 em 20 minutos: a hora de início e de fim de cada ciclo tem uma margem de cerca de 20 minutos, e um ciclo mais curto do que isso pode escapar. Os dias contam-se na hora de Lisboa.</p>
 </section>
 
-<footer class="rodape-fim"><span><b>Speed Queen</b> · Painel de monitorização da rede</span><span>Estimativas com base nas leituras das máquinas, de 10 em 10 minutos</span></footer>
+<footer class="rodape-fim"><span><b>Speed Queen</b> · Painel de monitorização da rede</span><span>Estimativas com base nas leituras das máquinas, de 20 em 20 minutos</span></footer>
 </main>
 
 <script>
@@ -269,7 +269,7 @@ function parseCSV(txt) {
 }
 function bases() {
   const hn = location.hostname, p = location.pathname.split('/').filter(Boolean), b = [];
-  // No GitHub Pages lê-se diretamente do repositório, que o collector atualiza a cada 10 min.
+  // No GitHub Pages lê-se diretamente do repositório, que o collector atualiza a cada 20 min.
   if (hn.endsWith('.github.io') && p.length) b.push(`https://raw.githubusercontent.com/${hn.split('.')[0]}/${p[0]}/main/data/`);
   b.push('data/');
   return b;
