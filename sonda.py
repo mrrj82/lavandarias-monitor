@@ -57,11 +57,9 @@ def main():
         if tok:
             out["passos"]["lojas_da_conta"] = {"forma": forma((corpo or {}).get("customerGeoBoundaries"))}
             g = None
-            for nome in ("locationNumber", "pin", "locationPin", "valueCenterId", "code"):
-                st, _, g1 = pedido("GET", "/geoBoundaries", token=tok, org=org, extra={nome: pin})
-                out["passos"][f"procura_{nome}"] = {"http": st, "forma": forma(g1)}
-                if st == 200 and g1:
-                    g = g1; break
+            st, _, g1 = pedido("GET", "/geoBoundaries", token=tok, org=org, extra={"locationNumber": pin.upper()})
+            out["passos"]["procura_pin_maiusculas"] = {"http": st, "forma": forma(g1)}
+            if st == 200 and g1: g = g1
             salas = []
             def achar(n):
                 if isinstance(n, list): [achar(x) for x in n]
@@ -71,6 +69,13 @@ def main():
                     for v in n.values():
                         if isinstance(v, (dict, list)): achar(v)
             achar(g)
+            if not salas:  # alternativa: a loja já associada à conta
+                for c in ((corpo or {}).get("customerGeoBoundaries") or [])[:3]:
+                    gid = (c.get("geoBoundary") or {}).get("id")
+                    if gid and str(c.get("pin", "")).upper() == pin.upper():
+                        st, _, g2 = pedido("GET", f"/geoBoundaries/{gid}", token=tok, org=org)
+                        out["passos"]["loja_da_conta"] = {"http": st, "forma": forma(g2)}
+                        achar(g2)
             out["salas_encontradas"] = len(set(salas))
             for sala in list(dict.fromkeys(salas))[:2]:
                 st, _, m = pedido("GET", f"/rooms/{sala}/machines", token=tok, org=org)
