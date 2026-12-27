@@ -1,6 +1,6 @@
 # Painel de lavandarias Speed Queen
 
-Recolhe de 20 em 20 minutos o estado das máquinas de cada loja, conta as lavagens e
+Recolhe de 10 em 10 minutos o estado das máquinas de cada loja, conta as lavagens e
 secagens concluídas por dia e mostra tudo num painel. Corre de graça no GitHub
 (Actions + Pages), sem base de dados externa.
 
@@ -10,7 +10,7 @@ secagens concluídas por dia e mostra tudo num painel. Corre de graça no GitHub
 |---|---|
 | `stores.csv` | As lojas: nome, cidade, PIN. Para juntar uma loja, acrescenta uma linha. |
 | `collector.py` | A recolha. Só usa o Python que já vem no GitHub, não há nada para instalar. |
-| `.github/workflows/recolha.yml` | Manda o GitHub correr o collector de 20 em 20 minutos. |
+| `.github/workflows/recolha.yml` | Manda o GitHub correr o collector de 10 em 10 minutos. |
 | `index.html` | O painel (GitHub Pages). |
 | `data/` | Criada pela recolha: `latest.json` (estado atual), `resumo_diario*.csv` (o que o painel lê) e `ciclos-AAAA-MM*.csv` (um registo por ciclo). |
 
@@ -29,7 +29,7 @@ Para ligar à app: implementar `fetch_location_status()` com o pedido real e mud
 ## Notas
 
 - Repositório público significa que as contagens por loja ficam legíveis por quem tiver o link. Não há dados pessoais.
-- Como se lê de 20 em 20 minutos, início e fim de cada ciclo têm uma margem de cerca de 20 minutos, e um ciclo mais curto do que isso pode escapar.
+- Como se lê de 10 em 10 minutos, início e fim de cada ciclo têm uma margem de cerca de 10 minutos, e um ciclo mais curto do que isso pode escapar.
 - O GitHub pode atrasar as execuções agendadas alguns minutos em horas de pico.
 - Resumo no terminal: `python3 collector.py --resumo 2026-12`.
 
