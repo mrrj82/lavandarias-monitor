@@ -1,0 +1,14 @@
+{
+ "quando": "2026-12-27T21:59:29+00:00",
+ "pin": "SQguia",
+ "passos": {
+  "login": {
+   "http": 400,
+   "recebeu_token": false,
+   "tem_organizacao": false,
+   "campos": [
+    "message"
+   ]
+  }
+ }
+}
