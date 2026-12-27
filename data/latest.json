@@ -1,0 +1,92 @@
+{
+ "gerado_em": "2026-12-27T21:33:16Z",
+ "fonte": "simulada",
+ "lojas": [
+  {
+   "nome": "Speed Queen Guia",
+   "cidade": "Albufeira",
+   "ok": true,
+   "erro": null,
+   "atualizado_em": "2026-12-27T21:33:16Z",
+   "maquinas": [
+    {
+     "numero": "W1",
+     "tipo": "lavadora",
+     "estado": "disponivel",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null
+    },
+    {
+     "numero": "W2",
+     "tipo": "lavadora",
+     "estado": "disponivel",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null
+    },
+    {
+     "numero": "W3",
+     "tipo": "lavadora",
+     "estado": "disponivel",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null
+    },
+    {
+     "numero": "W4",
+     "tipo": "lavadora",
+     "estado": "disponivel",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null
+    },
+    {
+     "numero": "W5",
+     "tipo": "lavadora",
+     "estado": "disponivel",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null
+    },
+    {
+     "numero": "W6",
+     "tipo": "lavadora",
+     "estado": "disponivel",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null
+    },
+    {
+     "numero": "W7",
+     "tipo": "lavadora",
+     "estado": "disponivel",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null
+    },
+    {
+     "numero": "D1",
+     "tipo": "secadora",
+     "estado": "disponivel",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null
+    },
+    {
+     "numero": "D2",
+     "tipo": "secadora",
+     "estado": "disponivel",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null
+    },
+    {
+     "numero": "D3",
+     "tipo": "secadora",
+     "estado": "disponivel",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null
+    },
+    {
+     "numero": "D4",
+     "tipo": "secadora",
+     "estado": "disponivel",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null
+    }
+   ]
+  }
+ ]
+}
