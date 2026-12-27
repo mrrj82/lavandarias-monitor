@@ -1,15 +1,56 @@
 {
- "quando": "2026-12-27T22:01:07+00:00",
+ "quando": "2026-12-27T22:03:42+00:00",
  "pin": "SQguia",
  "passos": {
   "login": {
-   "http": 400,
-   "recebeu_token": false,
-   "tem_organizacao": false,
+   "http": 200,
+   "recebeu_token": true,
+   "tem_organizacao": true,
    "campos": [
-    "message"
+    "accounts",
+    "createdAt",
+    "createdBy",
+    "customerGeoBoundaries",
+    "emailAddresses",
+    "fbToken",
+    "firstName",
+    "geoBoundaryUnreadMailboxNotifications",
+    "hasAcceptedTOS",
+    "hasVerifiedPhoneNumber",
+    "id",
+    "isActive",
+    "isEmailVerified",
+    "lastName",
+    "locale",
+    "loginIsActive",
+    "machines",
+    "marketingOptIn",
+    "meta",
+    "organization",
+    "pendingEmailChange",
+    "pendingPhoneChange",
+    "phoneNumbers",
+    "relationshipType",
+    "roles",
+    "securityRoles",
+    "universalOptOutEmail",
+    "universalOptOutSms",
+    "updatedAt",
+    "updatedBy",
+    "userGuid",
+    "userIsHidden",
+    "userName",
+    "userRelationshipIsActive",
+    "userRole"
    ],
-   "mensagem": "Incorrect user or password."
+   "mensagem": null
+  },
+  "procura_por_pin": {
+   "http": 400,
+   "forma": {
+    "message": "str"
+   }
   }
- }
+ },
+ "salas_encontradas": 0
 }
