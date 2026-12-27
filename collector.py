@@ -11,10 +11,10 @@ Corre de 10 em 10 minutos no GitHub Actions. Cada execução:
 
 Só usa a biblioteca padrão do Python, por isso não há nada para instalar.
 
-FONTE = "simulada": os números são inventados (mas coerentes entre leituras),
-para testar tudo o resto. Quando tiveres o pedido real da app, implementa
-fetch_location_status() e muda FONTE para "speedqueen". Os ficheiros simulados
-têm "_simulado" no nome, por isso não contaminam as estatísticas reais.
+Fonte dos dados: se existirem os segredos SQ_EMAIL e SQ_PASSWORD, lê as máquinas
+reais da app Speed Queen (FONTE = "speedqueen"). Sem eles, usa dados inventados
+mas coerentes (FONTE = "simulada"). Os ficheiros simulados têm "_simulado" no
+nome, por isso não contaminam as estatísticas reais.
 
 Uso:
   python3 collector.py                 # uma ronda de recolha
@@ -31,7 +31,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-FONTE = "simulada"  # trocar para "speedqueen" quando fetch_location_status() for real
+import urllib.error, urllib.parse, urllib.request, uuid
+
+# Real quando existirem os segredos SQ_EMAIL e SQ_PASSWORD (GitHub Actions); caso contrário simulada.
+SQ_EMAIL = os.environ.get("SQ_EMAIL", "").strip()
+SQ_PASSWORD = os.environ.get("SQ_PASSWORD", "").strip()
+FONTE = "speedqueen" if (SQ_EMAIL and SQ_PASSWORD) else "simulada"
 INTERVALO_MIN = 10
 
 RAIZ = Path(__file__).resolve().parent
@@ -67,15 +72,91 @@ def parse(texto: str) -> datetime:
 
 # ---------------------------------------------------------------- fonte de dados
 
-def fetch_location_status(pin: str) -> list[dict]:
-    """SUBSTITUIR pelo pedido real da app Speed Queen.
+API_BASE = "https://api.alliancelslabs.com"
+API_HEADERS = {"Content-Type": "application/json", "app": "CUSTOMER_APP_SPEED_QUEEN",
+               "x-ref-app": "CUSTOMER_APP", "x-api-key": "4da79517795f579f1717d55b25fb1e9d"}
+_SESSAO: dict = {}
 
-    Deve devolver uma lista com uma entrada por máquina:
-        {"numero": "W1", "tipo": "lavadora" | "secadora",
-         "estado": "disponivel" | "em_uso" | "concluido" | "fora_servico" | "desconhecido",
-         "tempo_restante_min": int | None}
-    """
-    raise NotImplementedError("Falta ligar ao pedido real da app (ver README).")
+
+def _api(metodo: str, caminho: str, corpo=None, params=None):
+    """Pedido à API da app. Devolve (cabeçalhos, JSON). Levanta RuntimeError com mensagem curta."""
+    h = dict(API_HEADERS)
+    if _SESSAO.get("token"):
+        h["alliancels-auth-token"] = _SESSAO["token"]
+    if _SESSAO.get("org"):
+        h["alliancels-organization-id"] = str(_SESSAO["org"])
+    q = {"raw": "true", **(params or {})}
+    req = urllib.request.Request(f"{API_BASE}{caminho}?{urllib.parse.urlencode(q)}", method=metodo, headers=h,
+                                 data=json.dumps(corpo).encode() if corpo is not None else None)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            txt = r.read().decode("utf-8", "replace")
+            return dict(r.headers), (json.loads(txt) if txt else None)
+    except urllib.error.HTTPError as e:
+        try:
+            msg = str(json.loads(e.read().decode("utf-8", "replace")).get("message", ""))
+        except Exception:
+            msg = ""
+        raise RuntimeError(f"HTTP {e.code} em {caminho}: {msg[:100]}") from None
+    except (urllib.error.URLError, TimeoutError) as e:
+        raise RuntimeError(f"sem ligação à API ({e})") from None
+
+
+def _login() -> None:
+    cab, corpo = _api("POST", "/auth/login", {"email": SQ_EMAIL, "password": SQ_PASSWORD, "littleDuck": str(uuid.uuid4())})
+    token = next((v for k, v in cab.items() if k.lower() == "alliancels-auth-token"), None)
+    if not token:
+        raise RuntimeError("login sem chave de sessão")
+    _SESSAO.update(token=token, org=((corpo or {}).get("organization") or {}).get("id"), salas={})
+
+
+def _salas_do_pin(pin: str) -> list[dict]:
+    """Salas (id e nome) da loja com este PIN. O PIN tem de estar em maiúsculas."""
+    if pin.upper() not in _SESSAO["salas"]:
+        _, g = _api("GET", "/geoBoundaries", params={"locationNumber": pin.upper()})
+        salas = [{"id": str(r["id"]), "nome": r.get("roomName") or ""}
+                 for loc in (g or {}).get("geoBoundaries", []) for r in loc.get("rooms", []) if r.get("id")]
+        if not salas:
+            raise RuntimeError(f"PIN {pin.upper()} sem salas")
+        _SESSAO["salas"][pin.upper()] = salas
+    return _SESSAO["salas"][pin.upper()]
+
+
+ESTADO_API = {"AVAILABLE": "disponivel", "": "disponivel", "IN_USE": "em_uso", "PARTIAL_VEND": "em_uso",
+              "READY_TO_START": "em_uso", "OUT_OF_ORDER": "fora_servico", "ERROR": "fora_servico",
+              "UNAVAILABLE": "fora_servico", "OFFLINE": "desconhecido", "NETWORK_ERROR": "desconhecido"}
+
+
+def _maquina(m: dict) -> dict:
+    cs = m.get("currentStatus") or {}
+    est = ESTADO_API.get(str(cs.get("statusId") or "").upper(), "desconhecido")
+    if m.get("isActive") is False:
+        est = "fora_servico"
+    seg = cs.get("remainingSeconds")
+    tipo = "lavadora" if m.get("isWasher") else "secadora"
+    num = str(m.get("machineNumber") or "").lstrip("0") or str(m.get("id"))
+    return {"numero": ("W" if m.get("isWasher") else "D") + num, "tipo": tipo, "estado": est,
+            "modelo": (m.get("machineType") or {}).get("typeName"),
+            "tempo_restante_min": -(-int(seg) // 60) if est == "em_uso" and isinstance(seg, (int, float)) else None}
+
+
+def fetch_location_status(pin: str) -> list[dict]:
+    """Máquinas da loja com este PIN, com o estado atual (dados reais da app Speed Queen)."""
+    for tentativa in (1, 2):
+        try:
+            if not _SESSAO.get("token"):
+                _login()
+            res = []
+            for sala in _salas_do_pin(pin):
+                _, maqs = _api("GET", f"/rooms/{sala['id']}/machines")
+                res += [_maquina(m) for m in (maqs or [])]
+            return sorted(res, key=lambda x: (x["tipo"] != "lavadora", int(x["numero"][1:]) if x["numero"][1:].isdigit() else 0))
+        except RuntimeError as e:
+            if tentativa == 1 and ("HTTP 401" in str(e) or "HTTP 403" in str(e)):
+                _SESSAO.clear()  # a sessão expirou: entrar de novo
+                continue
+            raise
+    return []
 
 
 def simular(loja: dict, anteriores: dict, agora: datetime) -> list[dict]:
