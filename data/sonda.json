@@ -1,5 +1,5 @@
 {
- "quando": "2026-12-27T22:04:28+00:00",
+ "quando": "2026-12-27T22:05:41+00:00",
  "pin": "SQguia",
  "passos": {
   "login": {
@@ -70,36 +70,387 @@
     "... +1"
    ]
   },
-  "procura_locationNumber": {
-   "http": 400,
+  "procura_pin_maiusculas": {
+   "http": 200,
    "forma": {
-    "message": "Localização não encontrada"
+    "id": "3762065",
+    "organizationName": "str",
+    "merchantName": "NoneType",
+    "userGuid": "str",
+    "userRole": {
+     "id": "3778265",
+     "roleType": {
+      "id": "ORGANIZATION_FRANCHISE_OWNER"
+     }
+    },
+    "isAtrium": "bool",
+    "isMeteredLaundry": "bool",
+    "isIncludedLaundry": "bool",
+    "atriumBalanceName": "str",
+    "meteredBalanceName": "str",
+    "geoBoundaries": [
+     {
+      "geomName": "NoneType",
+      "canSms": "bool",
+      "hasCard": "bool",
+      "washAlertScaleX": "NoneType",
+      "washAlertScaleY": "NoneType",
+      "description": "SQ Guia",
+      "fundsRestriction": "NoneType",
+      "locationNumber": "SQGUIA",
+      "openTime": "NoneType",
+      "isClosed": "NoneType",
+      "closeTime": "NoneType",
+      "name": null,
+      "dayTypeLookupKey": "NoneType",
+      "replenishmentDefaultValueAmount": "NoneType",
+      "replenishmentDefaultMinimumValueAmount": "NoneType",
+      "serviceEmail": "str",
+      "servicePhoneNumber": "NoneType",
+      "serviceUrl": "NoneType",
+      "id": "19247",
+      "isDup": "bool",
+      "geoBoundaryType": {
+       "id": "LOCATION"
+      },
+      "breadcrumbIdArray": [
+       "str"
+      ],
+      "breadcrumbDisplayArray": [
+       "str"
+      ],
+      "latitude": "str",
+      "longitude": "str",
+      "rooms": [
+       {
+        "id": "19615",
+        "roomName": "SQ Guia",
+        "breadcrumbDisplay": "str",
+        "breadcrumbId": "str",
+        "isActive": "bool",
+        "createdAt": "str",
+        "createdBy": "str",
+        "updatedAt": "str",
+        "updatedBy": "str",
+        "geomName": "str",
+        "latitude": "str",
+        "longitude": "str",
+        "timeZoneName": "str",
+        "internationalTimeZoneName": "str",
+        "internationalTimeZoneAbbreviation": "str",
+        "hasCoin": "bool",
+        "hasVtm": "bool",
+        "hasWashAlert": "bool",
+        "washAlertImageUrl": "NoneType",
+        "washAlertXAxis": "NoneType",
+        "washAlertYAxis": "NoneType",
+        "roomBanner": "NoneType",
+        "advancedGateway": "bool",
+        "serviceEmail": "str",
+        "servicePhoneNumber": "NoneType",
+        "serviceUrl": "NoneType",
+        "subscriptionExpired": "bool",
+        "connectionType": "str",
+        "locationPin": "str",
+        "signupBonusAmount": "NoneType",
+        "signupBonusExpirationDate": "NoneType",
+        "maxRedemptions": "NoneType",
+        "ordinalValue": "int"
+       }
+      ],
+      "ordinalValue": "int",
+      "isRetail": "bool"
+     }
+    ],
+    "currency": {
+     "name": "Euro",
+     "divisor": "int",
+     "decimalPlaces": "int",
+     "iso4217Code": "str",
+     "iso4217Id": "str",
+     "id": "978",
+     "symbol": "str",
+     "thousandsSeparator": "str",
+     "decimalSeparator": "str",
+     "overrideDecimalPlaces": "NoneType"
+    },
+    "weightLookupKey": "str",
+    "country": {
+     "id": "189",
+     "name": "Portugal",
+     "isoCountryName": "str",
+     "isoCountryCode": "str"
+    },
+    "auxFundsType": "NoneType",
+    "hasCvvVerification": "bool",
+    "hasAddressVerification": "bool",
+    "isRetail": "bool",
+    "isCrm": "bool",
+    "isTrade": "bool",
+    "hasMailbox": "bool",
+    "paymentGateway": {
+     "id": 6,
+     "lookupKey": "str",
+     "publicKey": "str"
+    },
+    "isoStartDayOfWeek": "str"
    }
   },
-  "procura_pin": {
-   "http": 400,
-   "forma": {
-    "message": "missing or invalid search parameter"
-   }
+  "maquinas_sala_19615": {
+   "http": 200,
+   "n": 8,
+   "forma": [
+    {
+     "id": "951467",
+     "room": {
+      "id": "19615",
+      "roomName": "SQ Guia"
+     },
+     "isDryer": false,
+     "isActive": "bool",
+     "isWasher": true,
+     "controlId": "str",
+     "createdAt": "str",
+     "createdBy": "int",
+     "updatedAt": "str",
+     "updatedBy": "NoneType",
+     "isExternal": "bool",
+     "machineName": "Machine Node - 1",
+     "machineType": {
+      "id": "378",
+      "isDryer": false,
+      "isWasher": true,
+      "typeName": "SY80U"
+     },
+     "modelNumber": "str",
+     "networkNode": "str",
+     "organization": {
+      "id": "3762065",
+      "userRoleType": {
+       "id": "ORGANIZATION_FRANCHISE_OWNER"
+      },
+      "organizationName": "str"
+     },
+     "serialNumber": "str",
+     "userRoleType": {
+      "id": "ORGANIZATION_FRANCHISE_OWNER"
+     },
+     "machineNumber": "0001",
+     "machineAuditType": {
+      "id": "PRIMUS_MC10",
+      "typeName": "XControl Flex Softmount"
+     },
+     "machineAuditGroupType": {
+      "id": "MC10",
+      "typeName": "Quantum Touch Softmount"
+     },
+     "currentStatus": {
+      "id": "951467",
+      "linkQualityIndicator": "int",
+      "statusId": "AVAILABLE",
+      "canRestart": "bool",
+      "selectedCycle": {
+       "id": 4,
+       "name": "COLORS"
+      },
+      "selectedModifier": {
+       "id": 0,
+       "bundle": "int",
+       "temp": "int"
+      },
+      "uuid": "str",
+      "createdAt": "str",
+      "remainingSeconds": 0,
+      "remainingVend": "int",
+      "isDoorOpen": "bool",
+      "topoffFullyDisabled": "bool",
+      "canTopOff": "bool",
+      "displayStatus": {
+       "id": "0",
+       "error": ""
+      },
+      "roomId": "str",
+      "gatewayName": "str",
+      "controlId": "str",
+      "receivedAt": "str"
+     },
+     "ordinalValue": "int"
+    },
+    {
+     "id": "951464",
+     "room": {
+      "id": "19615",
+      "roomName": "SQ Guia"
+     },
+     "isDryer": false,
+     "isActive": "bool",
+     "isWasher": true,
+     "controlId": "str",
+     "createdAt": "str",
+     "createdBy": "int",
+     "updatedAt": "str",
+     "updatedBy": "NoneType",
+     "isExternal": "bool",
+     "machineName": "Machine Node - 2",
+     "machineType": {
+      "id": "379",
+      "isDryer": false,
+      "isWasher": true,
+      "typeName": "SY105U"
+     },
+     "modelNumber": "str",
+     "networkNode": "str",
+     "organization": {
+      "id": "3762065",
+      "userRoleType": {
+       "id": "ORGANIZATION_FRANCHISE_OWNER"
+      },
+      "organizationName": "str"
+     },
+     "serialNumber": "str",
+     "userRoleType": {
+      "id": "ORGANIZATION_FRANCHISE_OWNER"
+     },
+     "machineNumber": "0002",
+     "machineAuditType": {
+      "id": "PRIMUS_MC10",
+      "typeName": "XControl Flex Softmount"
+     },
+     "machineAuditGroupType": {
+      "id": "MC10",
+      "typeName": "Quantum Touch Softmount"
+     },
+     "currentStatus": {
+      "id": "951464",
+      "linkQualityIndicator": "int",
+      "statusId": "AVAILABLE",
+      "canRestart": "bool",
+      "selectedCycle": {
+       "id": 4,
+       "name": "COLORS"
+      },
+      "selectedModifier": {
+       "id": 0,
+       "bundle": "int",
+       "temp": "int"
+      },
+      "uuid": "str",
+      "createdAt": "str",
+      "remainingSeconds": 0,
+      "remainingVend": "int",
+      "isDoorOpen": "bool",
+      "topoffFullyDisabled": "bool",
+      "canTopOff": "bool",
+      "displayStatus": {
+       "id": "0",
+       "error": ""
+      },
+      "roomId": "str",
+      "gatewayName": "str",
+      "controlId": "str",
+      "receivedAt": "str"
+     },
+     "ordinalValue": "int"
+    },
+    "... +6"
+   ]
   },
-  "procura_locationPin": {
-   "http": 400,
+  "ciclos_primeira_maquina": {
+   "http": 200,
    "forma": {
-    "message": "missing or invalid search parameter"
-   }
-  },
-  "procura_valueCenterId": {
-   "http": 400,
-   "forma": {
-    "message": "Invalid QR Code scanned"
-   }
-  },
-  "procura_code": {
-   "http": 400,
-   "forma": {
-    "message": "missing or invalid search parameter"
+    "isSupported": "bool",
+    "isMidas": "bool",
+    "cycles": [
+     {
+      "name": "Cores",
+      "defaultTemperature": "int",
+      "description": "Uma lavagem básica para as roupas de cor do dia a dia, que ganham vincos facilmente, tais como calças de ganga. Protege vestuário de cores claras e escuras contra esbatimento de cores ou tingimento.",
+      "id": "4",
+      "enabled": "bool",
+      "temperaturesAllowed": [
+       "int",
+       "int",
+       "... +2"
+      ],
+      "temperatures": [
+       {
+        "id": 4,
+        "text": "str"
+       },
+       {
+        "id": 5,
+        "text": "str"
+       },
+       "... +2"
+      ]
+     },
+     {
+      "name": "Brancos",
+      "defaultTemperature": "int",
+      "description": "Uma lavagem profunda para tornar os tecidos brancos mais brancos. Excelente para roupa branca resistente que tem de ficar branca, como t-shirts, roupa interior, calças de ganga brancas ou toalhas de mesa.",
+      "id": "5",
+      "enabled": "bool",
+      "temperaturesAllowed": [
+       "int",
+       "int",
+       "... +4"
+      ],
+      "temperatures": [
+       {
+        "id": 4,
+        "text": "str"
+       },
+       {
+        "id": 5,
+        "text": "str"
+       },
+       "... +4"
+      ]
+     },
+     "... +4"
+    ],
+    "modifiers": [],
+    "advanced": {
+     "id": "advanced951467",
+     "mods": {
+      "prewash": "bool",
+      "extraRinse": "bool",
+      "speed": "bool",
+      "ozone": "bool",
+      "id": "mods"
+     },
+     "extras": {
+      "dispenseSoap": "bool",
+      "warmRinse": "bool",
+      "extraTime": "bool",
+      "highSpeedSpin": "bool",
+      "increasedWaterLevel": "bool",
+      "id": "extras"
+     },
+     "bundles": [
+      {
+       "name": "REGULAR",
+       "isDefault": "bool",
+       "includes": {
+        "dispenseSoap": "bool",
+        "warmRinse": "bool",
+        "prewash": "bool",
+        "extraTime": "bool",
+        "highSpeedSpin": "bool",
+        "extraRinse": "bool",
+        "increasedWaterLevel": "bool",
+        "speed": "bool",
+        "ozone": "bool",
+        "id": "includes0"
+       },
+       "id": "0",
+       "enabled": "bool"
+      }
+     ],
+     "tempInFahrenheit": "bool"
+    }
    }
   }
  },
- "salas_encontradas": 0
+ "salas_encontradas": 1
 }
