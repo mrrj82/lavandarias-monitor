@@ -11,7 +11,7 @@ HEAD = {"Content-Type": "application/json", "app": "CUSTOMER_APP_SPEED_QUEEN",
         "x-ref-app": "CUSTOMER_APP", "x-api-key": "4da79517795f579f1717d55b25fb1e9d"}
 OK_VALORES = {"id", "description", "roomName", "locationNumber", "pin", "machineNumber", "machineName",
               "isWasher", "isDryer", "typeName", "status", "statusId", "remainingSeconds", "remainingTime",
-              "price", "amount", "currency", "name", "type"}
+              "price", "amount", "currency", "name", "type", "message", "error", "statusCode"}
 
 def forma(o, chave="", prof=0):
     if prof > 6: return "..."
@@ -55,8 +55,13 @@ def main():
                                   "campos": sorted(corpo.keys()) if isinstance(corpo, dict) else None,
                                   "mensagem": (str(corpo.get("message", ""))[:160].replace(email, "<email>") if isinstance(corpo, dict) and st >= 400 else None)}
         if tok:
-            st, _, g = pedido("GET", "/geoBoundaries", token=tok, org=org, extra={"locationNumber": pin})
-            out["passos"]["procura_por_pin"] = {"http": st, "forma": forma(g)}
+            out["passos"]["lojas_da_conta"] = {"forma": forma((corpo or {}).get("customerGeoBoundaries"))}
+            g = None
+            for nome in ("locationNumber", "pin", "locationPin", "valueCenterId", "code"):
+                st, _, g1 = pedido("GET", "/geoBoundaries", token=tok, org=org, extra={nome: pin})
+                out["passos"][f"procura_{nome}"] = {"http": st, "forma": forma(g1)}
+                if st == 200 and g1:
+                    g = g1; break
             salas = []
             def achar(n):
                 if isinstance(n, list): [achar(x) for x in n]
