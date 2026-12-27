@@ -1,5 +1,5 @@
 {
- "quando": "2026-12-27T22:03:42+00:00",
+ "quando": "2026-12-27T22:04:28+00:00",
  "pin": "SQguia",
  "passos": {
   "login": {
@@ -45,10 +45,59 @@
    ],
    "mensagem": null
   },
-  "procura_por_pin": {
+  "lojas_da_conta": {
+   "forma": [
+    {
+     "id": 4864538,
+     "geoBoundary": {
+      "id": "19247"
+     },
+     "isCustomerPreferredGeoBoundary": "bool",
+     "organizationName": "str",
+     "geoBoundaryName": "str",
+     "pin": "SQGUIA"
+    },
+    {
+     "id": 3534134,
+     "geoBoundary": {
+      "id": "20539"
+     },
+     "isCustomerPreferredGeoBoundary": "bool",
+     "organizationName": "str",
+     "geoBoundaryName": "str",
+     "pin": "ALGOZ1"
+    },
+    "... +1"
+   ]
+  },
+  "procura_locationNumber": {
    "http": 400,
    "forma": {
-    "message": "str"
+    "message": "Localização não encontrada"
+   }
+  },
+  "procura_pin": {
+   "http": 400,
+   "forma": {
+    "message": "missing or invalid search parameter"
+   }
+  },
+  "procura_locationPin": {
+   "http": 400,
+   "forma": {
+    "message": "missing or invalid search parameter"
+   }
+  },
+  "procura_valueCenterId": {
+   "http": 400,
+   "forma": {
+    "message": "Invalid QR Code scanned"
+   }
+  },
+  "procura_code": {
+   "http": 400,
+   "forma": {
+    "message": "missing or invalid search parameter"
    }
   }
  },
