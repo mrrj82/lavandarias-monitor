@@ -1,21 +1,86 @@
 {
- "gerado_em": "2026-12-27T22:07:29Z",
+ "gerado_em": "2026-12-27T22:08:31Z",
  "fonte": "speedqueen",
  "lojas": [
   {
    "nome": "Speed Queen Algoz",
    "cidade": "Algoz",
-   "ok": false,
-   "erro": "RuntimeError: HTTP 401 em /rooms/20863/machines: Unauthorized",
-   "atualizado_em": null,
-   "maquinas": []
+   "ok": true,
+   "erro": null,
+   "atualizado_em": "2026-12-27T22:08:31Z",
+   "maquinas": [
+    {
+     "numero": "W1",
+     "tipo": "lavadora",
+     "estado": "disponivel",
+     "modelo": "SY180U",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null
+    },
+    {
+     "numero": "W2",
+     "tipo": "lavadora",
+     "estado": "disponivel",
+     "modelo": "SY135U",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null
+    },
+    {
+     "numero": "W3",
+     "tipo": "lavadora",
+     "estado": "disponivel",
+     "modelo": "SY105U",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null
+    },
+    {
+     "numero": "W4",
+     "tipo": "lavadora",
+     "estado": "disponivel",
+     "modelo": "SY80U",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null
+    },
+    {
+     "numero": "D5",
+     "tipo": "secadora",
+     "estado": "disponivel",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null
+    },
+    {
+     "numero": "D6",
+     "tipo": "secadora",
+     "estado": "disponivel",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null
+    },
+    {
+     "numero": "D7",
+     "tipo": "secadora",
+     "estado": "disponivel",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null
+    },
+    {
+     "numero": "D8",
+     "tipo": "secadora",
+     "estado": "disponivel",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null
+    }
+   ]
   },
   {
    "nome": "Speed Queen Guia",
    "cidade": "Albufeira",
    "ok": true,
    "erro": null,
-   "atualizado_em": "2026-12-27T22:07:29Z",
+   "atualizado_em": "2026-12-27T22:08:31Z",
    "maquinas": [
     {
      "numero": "W1",
