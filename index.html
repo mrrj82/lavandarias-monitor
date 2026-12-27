@@ -76,13 +76,16 @@ input[type=search]{min-width:220px}
   </div>
   <ul class="leg" id="leg"></ul>
   <style>
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;align-items:start}
   .card{background:var(--surface);border:1px solid var(--hair);border-radius:12px;padding:14px 16px}
   .loja .cab{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
   .loja h3{margin:0;font-size:15px;font-weight:600}
   .loja .cid{color:var(--ink2);font-size:12px}
   .tag{font-size:11px;border:1px solid var(--crit);color:var(--ink);padding:1px 8px;border-radius:999px;white-space:nowrap}
-  .maqs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+  .linhas{margin:12px 0}
+  .linhas .tit{font-size:11px;color:var(--ink2);margin:8px 0 4px}
+  .linhas .tit:first-child{margin-top:0}
+  .maqs{display:flex;flex-wrap:wrap;gap:6px;margin:0}
   .m{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font-size:10px;font-weight:600;position:relative}
   .m.lavadora{box-shadow:inset 0 -4px 0 var(--s1)}
   .m.secadora{box-shadow:inset 0 -4px 0 var(--s2)}
@@ -285,16 +288,22 @@ function renderAgora() {
     const c = h('article', 'card loja'), cab = h('div', 'cab'), t = h('div');
     t.append(h('h3', null, l.nome), h('div', 'cid', l.cidade)); cab.append(t);
     if (!l.ok) { const tg = h('span', 'tag', 'Sem leitura'); tg.title = l.erro || ''; cab.append(tg); }
-    const maqs = h('div', 'maqs');
-    l.maquinas.forEach(m => {
+    const linhasMaq = h('div', 'linhas');
+    [['lavadora', 'Lavadoras'], ['secadora', 'Secadoras']].forEach(([tp, nome]) => {
+    const dest = l.maquinas.filter(m => (m.tipo === 'lavadora' ? 'lavadora' : 'secadora') === tp);
+    if (!dest.length) return;
+    const maqs = h('div', 'maqs'); maqs.setAttribute('aria-label', nome);
+    dest.forEach(m => {
       const e = h('div', 'm ' + m.estado + ' ' + (m.tipo === 'lavadora' ? 'lavadora' : 'secadora'), m.numero);
       let tx = `${m.numero} · ${m.tipo === 'lavadora' ? 'lavadora' : 'secadora'} · ${ESTADOS[m.estado] || m.estado}`;
       if (m.estado === 'em_uso' && m.tempo_restante_min != null) tx += ` · faltam cerca de ${m.tempo_restante_min} min`;
       e.title = tx; e.setAttribute('role', 'img'); e.setAttribute('aria-label', tx); maqs.append(e);
     });
+    linhasMaq.append(h('div', 'tit', nome), maqs);
+    });
     const rod = h('div', 'rodape'), fs = contar(l, 'fora_servico');
     rod.append(h('span', null, `${contar(l, 'disponivel')} livres · ${contar(l, 'em_uso')} em uso` + (fs ? ` · ${fs} fora de serviço` : '')), h('span', null, `${l.maquinas.length} máq.`));
-    c.append(cab, maqs, rod); grid.append(c);
+    c.append(cab, linhasMaq, rod); grid.append(c);
   });
 }
 
