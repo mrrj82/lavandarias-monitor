@@ -42,7 +42,7 @@ def pedido(metodo, caminho, corpo=None, token=None, org=None, extra=None):
         return e.code, {}, {"message": str(j.get("message", ""))[:120] if isinstance(j, dict) else ""}
 
 def main():
-    email, senha = os.environ.get("SQ_EMAIL", ""), os.environ.get("SQ_PASSWORD", "")
+    email, senha = os.environ.get("SQ_EMAIL", "").strip(), os.environ.get("SQ_PASSWORD", "").strip()
     pin = sys.argv[1] if len(sys.argv) > 1 else "SQguia"
     out = {"quando": datetime.now(timezone.utc).isoformat(timespec="seconds"), "pin": pin, "passos": {}}
     if not email or not senha:
