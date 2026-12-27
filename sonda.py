@@ -52,7 +52,8 @@ def main():
         tok = next((v for k, v in hd.items() if k.lower() == "alliancels-auth-token"), None)
         org = ((corpo or {}).get("organization") or {}).get("id") if isinstance(corpo, dict) else None
         out["passos"]["login"] = {"http": st, "recebeu_token": bool(tok), "tem_organizacao": bool(org),
-                                  "campos": sorted(corpo.keys()) if isinstance(corpo, dict) else None}
+                                  "campos": sorted(corpo.keys()) if isinstance(corpo, dict) else None,
+                                  "mensagem": (str(corpo.get("message", ""))[:160].replace(email, "<email>") if isinstance(corpo, dict) and st >= 400 else None)}
         if tok:
             st, _, g = pedido("GET", "/geoBoundaries", token=tok, org=org, extra={"locationNumber": pin})
             out["passos"]["procura_por_pin"] = {"http": st, "forma": forma(g)}
