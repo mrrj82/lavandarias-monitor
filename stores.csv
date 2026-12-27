@@ -1,8 +1,8 @@
 # Uma linha por lavandaria: nome, cidade, pin. Linhas a começar por # são ignoradas.
 nome,cidade,pin
-Speed Queen Algoz,Silves,ALGOZ1
-Speed Queen Guia,Albufeira,SQGUIA
-Speed Queen Corcov,Albufeira,CORCOV
-Speed Queen Loule,Loulé,LOULE1
-Speed Queen Reside,Albufeira,RESIDE
-Speed Queen Bvista,Albufeira,BVISTA
+Algoz,Silves,ALGOZ1
+Guia,Albufeira,SQGUIA
+Corcovada,Albufeira,CORCOV
+Loulé,Loulé,LOULE1
+Residence,Albufeira,RESIDE
+Bela Vista,Albufeira,BVISTA

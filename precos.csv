@@ -3,35 +3,35 @@
 # Lavadoras: preço fixo por ciclo (deixa minutos_base vazio). Se modelo estiver vazio, vale para todas as máquinas desse tipo.
 # Exemplo de lavadora: Speed Queen Guia,lavadora,SY80U,4.50,
 loja,tipo,modelo,preco_eur,minutos_base
-Speed Queen Algoz,secadora,,3.00,18
-Speed Queen Guia,secadora,,1.50,10
-Speed Queen Algoz,lavadora,SY180U,9.00,
-Speed Queen Algoz,lavadora,SY135U,8.00,
-Speed Queen Algoz,lavadora,SY105U,6.00,
-Speed Queen Algoz,lavadora,SY80U,5.00,
-Speed Queen Guia,lavadora,SY80U,4.50,
-Speed Queen Guia,lavadora,SY105U,5.50,
-Speed Queen Guia,lavadora,SY135U,7.50,
-Speed Queen Guia,lavadora,SY180U,8.50,
-Speed Queen Corcov,lavadora,SY180U,9.00,
-Speed Queen Corcov,lavadora,SY135U,8.00,
-Speed Queen Corcov,lavadora,SY105U,6.00,
-Speed Queen Corcov,lavadora,SY80U,5.00,
-Speed Queen Corcov,secadora,,2.00,16
-Speed Queen Reside,lavadora,SY180U,9.50,
-Speed Queen Reside,lavadora,SY135U,8.00,
-Speed Queen Reside,lavadora,SY105U,6.00,
-Speed Queen Reside,lavadora,SY80U,4.50,
-Speed Queen Reside,lavadora,Frontload Washer,4.00,
-Speed Queen Reside,secadora,,1.00,10
-Speed Queen Loule,lavadora,SY180U,10.00,
-Speed Queen Loule,lavadora,SY135U,8.00,
-Speed Queen Loule,lavadora,SY105U,6.00,
-Speed Queen Loule,lavadora,SY80U,4.00,
-Speed Queen Loule,lavadora,Frontload Washer,4.00,
-Speed Queen Loule,secadora,,2.00,15
-Speed Queen Bvista,lavadora,SY80U,4.50,
-Speed Queen Bvista,lavadora,SY105U,5.50,
-Speed Queen Bvista,lavadora,SY135U,7.50,
-Speed Queen Bvista,lavadora,SY180U,8.50,
-Speed Queen Bvista,secadora,,1.50,10
+Algoz,secadora,,3.00,18
+Guia,secadora,,1.50,10
+Algoz,lavadora,SY180U,9.00,
+Algoz,lavadora,SY135U,8.00,
+Algoz,lavadora,SY105U,6.00,
+Algoz,lavadora,SY80U,5.00,
+Guia,lavadora,SY80U,4.50,
+Guia,lavadora,SY105U,5.50,
+Guia,lavadora,SY135U,7.50,
+Guia,lavadora,SY180U,8.50,
+Corcovada,lavadora,SY180U,9.00,
+Corcovada,lavadora,SY135U,8.00,
+Corcovada,lavadora,SY105U,6.00,
+Corcovada,lavadora,SY80U,5.00,
+Corcovada,secadora,,2.00,16
+Residence,lavadora,SY180U,9.50,
+Residence,lavadora,SY135U,8.00,
+Residence,lavadora,SY105U,6.00,
+Residence,lavadora,SY80U,4.50,
+Residence,lavadora,Frontload Washer,4.00,
+Residence,secadora,,1.00,10
+Loulé,lavadora,SY180U,10.00,
+Loulé,lavadora,SY135U,8.00,
+Loulé,lavadora,SY105U,6.00,
+Loulé,lavadora,SY80U,4.00,
+Loulé,lavadora,Frontload Washer,4.00,
+Loulé,secadora,,2.00,15
+Bela Vista,lavadora,SY80U,4.50,
+Bela Vista,lavadora,SY105U,5.50,
+Bela Vista,lavadora,SY135U,7.50,
+Bela Vista,lavadora,SY180U,8.50,
+Bela Vista,secadora,,1.50,10
