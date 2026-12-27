@@ -78,13 +78,13 @@ API_HEADERS = {"Content-Type": "application/json", "app": "CUSTOMER_APP_SPEED_QU
 _SESSAO: dict = {}
 
 
-def _api(metodo: str, caminho: str, corpo=None, params=None):
+def _api(metodo: str, caminho: str, corpo=None, params=None, org=None):
     """Pedido à API da app. Devolve (cabeçalhos, JSON). Levanta RuntimeError com mensagem curta."""
     h = dict(API_HEADERS)
     if _SESSAO.get("token"):
         h["alliancels-auth-token"] = _SESSAO["token"]
-    if _SESSAO.get("org"):
-        h["alliancels-organization-id"] = str(_SESSAO["org"])
+    if org or _SESSAO.get("org"):
+        h["alliancels-organization-id"] = str(org or _SESSAO["org"])
     q = {"raw": "true", **(params or {})}
     req = urllib.request.Request(f"{API_BASE}{caminho}?{urllib.parse.urlencode(q)}", method=metodo, headers=h,
                                  data=json.dumps(corpo).encode() if corpo is not None else None)
@@ -114,7 +114,7 @@ def _salas_do_pin(pin: str) -> list[dict]:
     """Salas (id e nome) da loja com este PIN. O PIN tem de estar em maiúsculas."""
     if pin.upper() not in _SESSAO["salas"]:
         _, g = _api("GET", "/geoBoundaries", params={"locationNumber": pin.upper()})
-        salas = [{"id": str(r["id"]), "nome": r.get("roomName") or ""}
+        salas = [{"id": str(r["id"]), "nome": r.get("roomName") or "", "org": (g or {}).get("id")}
                  for loc in (g or {}).get("geoBoundaries", []) for r in loc.get("rooms", []) if r.get("id")]
         if not salas:
             raise RuntimeError(f"PIN {pin.upper()} sem salas")
@@ -148,7 +148,7 @@ def fetch_location_status(pin: str) -> list[dict]:
                 _login()
             res = []
             for sala in _salas_do_pin(pin):
-                _, maqs = _api("GET", f"/rooms/{sala['id']}/machines")
+                _, maqs = _api("GET", f"/rooms/{sala['id']}/machines", org=sala.get("org"))
                 res += [_maquina(m) for m in (maqs or [])]
             return sorted(res, key=lambda x: (x["tipo"] != "lavadora", int(x["numero"][1:]) if x["numero"][1:].isdigit() else 0))
         except RuntimeError as e:
