@@ -41,12 +41,13 @@ INTERVALO_MIN = 10
 
 RAIZ = Path(__file__).resolve().parent
 LOJAS_CSV = RAIZ / "stores.csv"
+PRECOS_CSV = RAIZ / "precos.csv"
 DATA = RAIZ / "data"
 LATEST = DATA / "latest.json"
 SUFIXO = "_simulado" if FONTE == "simulada" else ""
 RESUMO = DATA / f"resumo_diario{SUFIXO}.csv"
-CAMPOS_RESUMO = ["dia", "loja", "lavagens", "secagens"]
-CAMPOS_CICLOS = ["loja", "cidade", "maquina", "tipo", "iniciado_em", "concluido_em", "duracao_min"]
+CAMPOS_RESUMO = ["dia", "loja", "lavagens", "secagens", "min_secagem", "receita_eur", "ciclos_sem_preco"]
+CAMPOS_CICLOS = ["loja", "cidade", "maquina", "tipo", "iniciado_em", "concluido_em", "duracao_min", "minutos_pagos", "prolongamentos", "modelo", "receita_eur"]
 FUSO = ZoneInfo("Europe/Lisbon")
 
 ESTADOS = {"disponivel", "em_uso", "concluido", "fora_servico", "desconhecido"}
@@ -209,17 +210,69 @@ def obter_leituras(loja: dict, anteriores: dict, agora: datetime) -> list[dict]:
 
 # ---------------------------------------------------------------- ciclos
 
+def carregar_precos() -> dict:
+    """precos.csv: loja,tipo,modelo,preco_eur,minutos_base. 'modelo' vazio vale para todas as
+    máquinas desse tipo. Secadora: paga-se por tempo (preço ÷ minutos_base por minuto).
+    Lavadora: preço fixo por ciclo (minutos_base vazio)."""
+    precos = {}
+    if PRECOS_CSV.exists():
+        with PRECOS_CSV.open(encoding="utf-8", newline="") as f:
+            linhas = [l for l in f if l.strip() and not l.lstrip().startswith("#")]
+        for r in csv.DictReader(linhas):
+            try:
+                precos[(r["loja"].strip(), r["tipo"].strip(), (r.get("modelo") or "").strip())] = (
+                    float(r["preco_eur"].replace(",", ".")), float(r["minutos_base"]) if (r.get("minutos_base") or "").strip() else None)
+            except (KeyError, ValueError):
+                continue
+    return precos
+
+
+def receita_ciclo(precos: dict, loja: str, tipo: str, modelo: str | None, minutos_pagos: float) -> float | None:
+    p = precos.get((loja, tipo, modelo or "")) or precos.get((loja, tipo, ""))
+    if not p:
+        return None
+    preco, base = p
+    if base:  # por tempo (secadoras)
+        return round(preco * minutos_pagos / base, 2) if minutos_pagos else None
+    return round(preco, 2)
+
+
 def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: datetime) -> list[dict]:
-    """Abre/fecha ciclos comparando cada máquina com a leitura anterior."""
+    """Abre/fecha ciclos comparando cada máquina com a leitura anterior.
+
+    Enquanto a máquina está em uso, vigia os minutos que faltam: se subirem mais do
+    que seria normal, o cliente acrescentou tempo (prolongamento). No fim, o ciclo
+    guarda os minutos pagos = minutos iniciais + todos os acrescentos."""
     novos = []
+    precos = carregar_precos()
     for m in leituras:
-        aberto = anteriores.get(m["numero"], {}).get("ciclo_iniciado_em")
+        ant = anteriores.get(m["numero"], {})
+        aberto = ant.get("ciclo_iniciado_em")
         estado = m["estado"]
+        resto = m.get("tempo_restante_min")
         if estado == "em_uso":
-            m["ciclo_iniciado_em"] = aberto or iso(agora)
+            if aberto:
+                inicial = ant.get("ciclo_min_iniciais")
+                extra = ant.get("ciclo_min_extra") or 0
+                prolong = ant.get("ciclo_prolongamentos") or 0
+                ultimo = ant.get("ciclo_ultimo_resto")
+                antes = ant.get("ultima_leitura_em")
+                if resto is not None and ultimo is not None and antes:
+                    decorrido = (agora - parse(antes)).total_seconds() / 60
+                    esperado = max(ultimo - decorrido, 0)
+                    if resto > esperado + 1.5:  # subiu: acrescentaram tempo
+                        extra += round(resto - esperado)
+                        prolong += 1
+                if inicial is None and resto is not None:
+                    inicial = resto
+            else:
+                inicial, extra, prolong = resto, 0, 0
+            m.update(ciclo_iniciado_em=aberto or iso(agora), ciclo_min_iniciais=inicial, ciclo_min_extra=extra,
+                     ciclo_prolongamentos=prolong, ciclo_ultimo_resto=resto if resto is not None else ant.get("ciclo_ultimo_resto"))
         elif estado in ("disponivel", "concluido"):
             if aberto:
                 minutos = round((agora - parse(aberto)).total_seconds() / 60)
+                pagos = (ant.get("ciclo_min_iniciais") or 0) + (ant.get("ciclo_min_extra") or 0)
                 novos.append(
                     {
                         "loja": loja["nome"],
@@ -229,13 +282,20 @@ def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: 
                         "iniciado_em": aberto,
                         "concluido_em": iso(agora),
                         "duracao_min": minutos,
+                        "minutos_pagos": pagos or "",
+                        "prolongamentos": ant.get("ciclo_prolongamentos") or 0,
+                        "modelo": m.get("modelo") or "",
+                        "receita_eur": receita_ciclo(precos, loja["nome"], m["tipo"], m.get("modelo"), pagos) if pagos or m["tipo"] == "lavadora" else None,
                     }
                 )
             m["ciclo_iniciado_em"] = None
         elif estado == "fora_servico":
             m["ciclo_iniciado_em"] = None  # ciclo interrompido: não conta
         else:  # desconhecido: mantém o que havia
-            m["ciclo_iniciado_em"] = aberto
+            for k in ("ciclo_iniciado_em", "ciclo_min_iniciais", "ciclo_min_extra", "ciclo_prolongamentos", "ciclo_ultimo_resto"):
+                if k in ant:
+                    m[k] = ant[k]
+        m["ultima_leitura_em"] = iso(agora)
     return novos
 
 
@@ -300,18 +360,27 @@ def atualizar_resumo(novos: list[dict]) -> None:
     if RESUMO.exists():
         with RESUMO.open(encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
-                tabela[(r["dia"], r["loja"])] = [int(r["lavagens"]), int(r["secagens"])]
+                tabela[(r["dia"], r["loja"])] = [int(r["lavagens"]), int(r["secagens"]), int(r.get("min_secagem") or 0),
+                                                 round(float(r.get("receita_eur") or 0) * 100), int(r.get("ciclos_sem_preco") or 0)]
     for c in novos:
-        linha = tabela.setdefault((dia_local(c["concluido_em"]), c["loja"]), [0, 0])
+        linha = tabela.setdefault((dia_local(c["concluido_em"]), c["loja"]), [0, 0, 0, 0, 0])
         linha[0 if c["tipo"] == "lavadora" else 1] += 1
+        if c["tipo"] == "secadora":
+            linha[2] += int(c["minutos_pagos"] or c["duracao_min"] or 0)
+        if c.get("receita_eur") is None:
+            linha[4] += 1
+        else:
+            linha[3] += round(c["receita_eur"] * 100)
     if not novos and RESUMO.exists():
-        return
+        with RESUMO.open(encoding="utf-8", newline="") as f:
+            if "ciclos_sem_preco" in (f.readline() or ""):
+                return
     tmp = RESUMO.with_suffix(".tmp")
     with tmp.open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(CAMPOS_RESUMO)
-        for (dia, loja), (lav, sec) in sorted(tabela.items()):
-            w.writerow([dia, loja, lav, sec])
+        for (dia, loja), (lav, sec, mins, cent, sem) in sorted(tabela.items()):
+            w.writerow([dia, loja, lav, sec, mins, f"{cent / 100:.2f}", sem])
     tmp.replace(RESUMO)
 
 

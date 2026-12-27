@@ -168,6 +168,7 @@ const fDia  = new Intl.DateTimeFormat('en-CA', {timeZone: FUSO, year: 'numeric',
 const fHora = new Intl.DateTimeFormat('pt-PT', {timeZone: FUSO, hour: '2-digit', minute: '2-digit'});
 const fData = new Intl.DateTimeFormat('pt-PT', {timeZone: FUSO, day: '2-digit', month: '2-digit'});
 const $ = id => document.getElementById(id);
+const eur = v => v ? new Intl.NumberFormat('pt-PT', {style: 'currency', currency: 'EUR'}).format(v) : '—';
 const nf = new Intl.NumberFormat('pt-PT', {useGrouping: 'always'});
 function h(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 function sv(tag, at, txt) { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; }
@@ -232,8 +233,8 @@ async function buscar(nome, json) {
   return null;
 }
 function paraResumo(linhas) {
-  const [cab, ...resto] = linhas, ix = n => cab.indexOf(n), iD = ix('dia'), iL = ix('loja'), iA = ix('lavagens'), iS = ix('secagens');
-  return resto.filter(r => r.length > iS && r[iD]).map(r => ({dia: r[iD], loja: r[iL], lav: +r[iA] || 0, sec: +r[iS] || 0}));
+  const [cab, ...resto] = linhas, ix = n => cab.indexOf(n), iD = ix('dia'), iL = ix('loja'), iA = ix('lavagens'), iS = ix('secagens'), iR = ix('receita_eur'), iP = ix('ciclos_sem_preco');
+  return resto.filter(r => r.length > iS && r[iD]).map(r => ({dia: r[iD], loja: r[iL], lav: +r[iA] || 0, sec: +r[iS] || 0, rec: iR >= 0 ? +r[iR] || 0 : 0, semp: iP >= 0 ? +r[iP] || 0 : 0}));
 }
 async function carregar() {
   const latest = await buscar('latest.json', true);
@@ -320,7 +321,9 @@ function renderKpis() {
   const media = decorridos ? (lav + sec) / decorridos : 0;
   const k = $('kpis'); k.textContent = '';
   const t = (rot, txt) => { const e = h('div', 'tile'); e.append(h('div', 'rot', rot), h('div', 'val', txt)); return e; };
-  k.append(t('Lavagens', nf.format(lav)), t('Secagens', nf.format(sec)), t('Total de ciclos', nf.format(lav + sec)), t('Média por dia', nf.format(Math.round(media * 10) / 10)));
+  const dm = S.resumo.filter(r => r.mes === S.mes && (!S.loja || r.loja === S.loja)), rec = dm.reduce((a, r) => a + (r.rec || 0), 0), semp = dm.reduce((a, r) => a + (r.semp || 0), 0);
+  k.append(t('Lavagens', nf.format(lav)), t('Secagens', nf.format(sec)), t('Total de ciclos', nf.format(lav + sec)), t('Média por dia', nf.format(Math.round(media * 10) / 10)), t('Receita estimada', eur(rec)));
+  if (semp) k.append(t('Ciclos sem preço', nf.format(semp)));
 }
 function escala(max) {
   const raw = max / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
@@ -379,18 +382,18 @@ function renderTabelas() {
   const td = $('tab-dias'); td.textContent = '';
   td.append(tabela(['Dia', 'Lavagens', 'Secagens', 'Total'], S.dias.map(x => [`${String(x.d).padStart(2, '0')}/${S.mes.slice(5)}`, nf.format(x.lav), nf.format(x.sec), nf.format(x.lav + x.sec)])));
   const hoje = hojeStr(), mapa = new Map(), nomes = S.loja ? [S.loja] : listaLojas();
-  const novo = () => ({lav: 0, sec: 0, hl: 0, hs: 0}); nomes.forEach(n => mapa.set(n, novo()));
+  const novo = () => ({lav: 0, sec: 0, hl: 0, hs: 0, rm: 0, rh: 0}); nomes.forEach(n => mapa.set(n, novo()));
   S.resumo.forEach(r => {
     if (S.loja && r.loja !== S.loja) return;
     let o = mapa.get(r.loja); if (!o) { o = novo(); mapa.set(r.loja, o); }
-    if (r.mes === S.mes) { o.lav += r.lav; o.sec += r.sec; }
-    if (r.dia === hoje) { o.hl += r.lav; o.hs += r.sec; }
+    if (r.mes === S.mes) { o.lav += r.lav; o.sec += r.sec; o.rm += r.rec || 0; }
+    if (r.dia === hoje) { o.hl += r.lav; o.hs += r.sec; o.rh += r.rec || 0; }
   });
   const lin = [...mapa].sort((a, b) => (b[1].lav + b[1].sec) - (a[1].lav + a[1].sec));
-  const tot = lin.reduce((a, [, o]) => ({lav: a.lav + o.lav, sec: a.sec + o.sec, hl: a.hl + o.hl, hs: a.hs + o.hs}), novo());
-  const f = o => [nf.format(o.hl) + ' · ' + nf.format(o.hs), nf.format(o.lav), nf.format(o.sec), nf.format(o.lav + o.sec)];
+  const tot = lin.reduce((a, [, o]) => ({lav: a.lav + o.lav, sec: a.sec + o.sec, hl: a.hl + o.hl, hs: a.hs + o.hs, rm: a.rm + o.rm, rh: a.rh + o.rh}), novo());
+  const f = o => [nf.format(o.hl) + ' · ' + nf.format(o.hs), nf.format(o.lav), nf.format(o.sec), nf.format(o.lav + o.sec), eur(o.rh), eur(o.rm)];
   const tl = $('tab-lojas'); tl.textContent = '';
-  tl.append(tabela(['Loja', 'Hoje (lavagens · secagens)', 'Lavagens no mês', 'Secagens no mês', 'Total no mês'], lin.map(([n, o]) => [n, ...f(o)]), [S.loja ? 'Total' : 'Total da rede', ...f(tot)]));
+  tl.append(tabela(['Loja', 'Hoje (lavagens · secagens)', 'Lavagens no mês', 'Secagens no mês', 'Total no mês', 'Receita hoje', 'Receita no mês'], lin.map(([n, o]) => [n, ...f(o)]), [S.loja ? 'Total' : 'Total da rede', ...f(tot)]));
 }
 function renderAtividade() {
   preencherFiltros(); calcularDias(); renderKpis(); renderTabelas();

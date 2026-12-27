@@ -32,3 +32,12 @@ Para ligar à app: implementar `fetch_location_status()` com o pedido real e mud
 - Como se lê de 10 em 10 minutos, início e fim de cada ciclo têm uma margem de cerca de 10 minutos, e um ciclo mais curto do que isso pode escapar.
 - O GitHub pode atrasar as execuções agendadas alguns minutos em horas de pico.
 - Resumo no terminal: `python3 collector.py --resumo 2026-12`.
+
+
+## Receita estimada e prolongamentos
+
+- `precos.csv` guarda o preço de cada tipo de máquina por loja. Secadoras: preço do bloco base e minutos do bloco
+  (ex. Algoz 3 € / 18 min). Lavadoras: preço fixo por ciclo (acrescenta uma linha por modelo, ex. SY80U).
+- A recolha lê os minutos que faltam em cada máquina. Se subirem, o cliente acrescentou tempo: soma-se aos
+  minutos pagos. A receita de uma secadora = minutos pagos × preço por minuto.
+- Ciclos sem preço em `precos.csv` aparecem como "Ciclos sem preço" e não entram na receita.

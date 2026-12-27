@@ -1,0 +1,7 @@
+# Preços por ciclo, usados para estimar a receita. Linhas a começar por # são ignoradas.
+# Secadoras pagam-se por tempo: preco_eur é o preço do bloco base e minutos_base a duração desse bloco.
+# Lavadoras: preço fixo por ciclo (deixa minutos_base vazio). Se modelo estiver vazio, vale para todas as máquinas desse tipo.
+# Exemplo de lavadora: Speed Queen Guia,lavadora,SY80U,4.50,
+loja,tipo,modelo,preco_eur,minutos_base
+Speed Queen Algoz,secadora,,3.00,18
+Speed Queen Guia,secadora,,1.50,10
