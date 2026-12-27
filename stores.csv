@@ -1,0 +1,3 @@
+# Uma linha por lavandaria: nome, cidade, pin. Linhas a começar por # são ignoradas.
+nome,cidade,pin
+Speed Queen Guia,Albufeira,SQguia
