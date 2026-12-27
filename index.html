@@ -21,6 +21,37 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{--marca:#c8102e;--marca2:#8f0b21}
+@media (prefers-color-scheme:dark){:root{--marca:#e23a55}}
+body{font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.marca{margin:-24px -20px 24px;color:#fff;background:radial-gradient(900px 220px at 85% -40%,rgba(200,16,46,.55),transparent 70%),linear-gradient(135deg,#0f0f10 0%,#1b1b1e 60%,#26181b 100%);border-bottom:3px solid var(--marca);box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.marca-in{max-width:1200px;margin:0 auto;padding:26px 20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.marca-id{display:flex;align-items:center;gap:16px}
+.marca .logo{height:48px;width:auto;display:block}
+.marca-nome{font-size:30px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;line-height:1;display:flex;align-items:center}
+.marca-nome i{display:inline-block;width:12px;height:30px;background:linear-gradient(180deg,var(--marca),var(--marca2));margin-right:14px;transform:skewX(-14deg);border-radius:2px}
+.marca-lema{font-size:12px;color:#c9c9cf;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+.marca-estado{display:flex;align-items:center;gap:8px;font-size:12px;color:#e6e6ea;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:7px 14px;border-radius:999px;letter-spacing:.04em}
+.ponto{width:8px;height:8px;border-radius:50%;background:#2ee66b;box-shadow:0 0 0 0 rgba(46,230,107,.6);animation:live 2s infinite}
+@keyframes live{70%{box-shadow:0 0 0 8px rgba(46,230,107,0)}100%{box-shadow:0 0 0 0 rgba(46,230,107,0)}}
+h1{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.tabs{background:var(--surface);border:1px solid var(--hair);padding:4px}
+.tabs button{font-weight:600;font-size:13px;padding:7px 18px}
+.tabs button[aria-selected=true]{background:var(--marca);color:#fff;box-shadow:0 2px 8px rgba(200,16,46,.35)}
+.tile{position:relative;overflow:hidden;border-radius:12px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--marca),var(--marca2))}
+.tile .rot{text-transform:uppercase;letter-spacing:.07em;font-size:11px;font-weight:600}
+.tile .val{font-size:30px;font-weight:750;letter-spacing:-.02em}
+.card{border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card.loja{display:flex;flex-direction:column;border-top:3px solid var(--marca);transition:box-shadow .2s,transform .2s}
+.card.loja:hover{box-shadow:0 8px 22px rgba(0,0,0,.10);transform:translateY(-2px)}
+.loja h3{font-size:16px;font-weight:700}
+.linhas .tit{text-transform:uppercase;letter-spacing:.08em;font-weight:600;font-size:10.5px}
+.rodape{font-weight:500;margin-top:auto}
+.linhas{margin-bottom:16px}
+.rodape-fim{margin-top:28px;padding-top:16px;border-top:1px solid var(--hair);color:var(--ink2);font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.rodape-fim b{color:var(--marca);letter-spacing:.14em;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -30,6 +61,7 @@ body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-
 .wrap{max-width:1200px;margin:0 auto;padding:24px 20px 56px}
 .topo{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;margin-bottom:16px}
 h1{font-size:22px;margin:0;font-weight:650}
+
 .sub{margin:2px 0 0;color:var(--ink2);font-size:13px}
 .tabs{display:flex;gap:4px;background:var(--wash);padding:3px;border-radius:9px}
 .tabs button{border:0;background:none;color:var(--ink2);font:inherit;padding:6px 16px;border-radius:7px;cursor:pointer}
@@ -37,6 +69,18 @@ h1{font-size:22px;margin:0;font-weight:650}
 button:focus-visible,select:focus-visible,input:focus-visible,.dia:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
 .aviso{background:var(--surface);border:1px solid var(--hair);border-left:3px solid var(--warn);padding:9px 12px;border-radius:8px;margin-bottom:16px;font-size:13px}
 </style>
+<header class="marca">
+  <div class="marca-in">
+    <div class="marca-id">
+      <img src="logo.png" alt="" class="logo" onerror="this.remove()">
+      <div>
+        <div class="marca-nome"><i></i>Speed Queen</div>
+        <div class="marca-lema">Rede de lavandarias self-service · Algarve</div>
+      </div>
+    </div>
+    <div class="marca-estado"><span class="ponto"></span><span id="marca-live">Monitorização em direto</span></div>
+  </div>
+</header>
 <header class="topo">
   <div>
     <h1>Painel de lavandarias</h1>
@@ -76,7 +120,7 @@ input[type=search]{min-width:220px}
   </div>
   <ul class="leg" id="leg"></ul>
   <style>
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;align-items:start}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;align-items:stretch}
   .card{background:var(--surface);border:1px solid var(--hair);border-radius:12px;padding:14px 16px}
   .loja .cab{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
   .loja h3{margin:0;font-size:15px;font-weight:600}
@@ -161,6 +205,7 @@ tfoot td{font-weight:600;border-bottom:0}
   <p class="nota">As leituras são de 10 em 10 minutos: a hora de início e de fim de cada ciclo tem uma margem de cerca de 10 minutos, e um ciclo mais curto do que isso pode escapar. Os dias contam-se na hora de Lisboa.</p>
 </section>
 
+<footer class="rodape-fim"><span><b>Speed Queen</b> · Painel de monitorização da rede</span><span>Estimativas com base nas leituras das máquinas, de 10 em 10 minutos</span></footer>
 </main>
 
 <script>
