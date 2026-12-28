@@ -491,6 +491,20 @@ def acumular_ocupacao(lojas_saida: list[dict], agora: datetime) -> None:
         with OCUP_HORA.open(encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
                 horaria[(r["loja"], r["tipo"], int(r["dia_semana"]), int(r["hora"]))] = [int(r["leituras"]), int(r["uso"])]
+    # uma só vez: junta as leituras anteriores ao início desta contagem (recuperadas do histórico do repositório)
+    marca, feitas_f = "ocup-retro-1", DATA / "correcoes_aplicadas.txt"
+    feitas = feitas_f.read_text(encoding="utf-8").split() if feitas_f.exists() else []
+    retro_d, retro_h = Path(__file__).with_name("retroativo") / "ocupacao_diaria.csv", Path(__file__).with_name("retroativo") / "movimento_horario.csv"
+    if marca not in feitas and not SUFIXO and retro_d.exists() and retro_h.exists():
+        with retro_d.open(encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                v = diaria.setdefault((r["dia"], r["loja"], r["tipo"]), [0, 0, 0])
+                v[0] += int(r["leituras"]); v[1] += int(r["uso"]); v[2] += int(r["fora"])
+        with retro_h.open(encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                v = horaria.setdefault((r["loja"], r["tipo"], int(r["dia_semana"]), int(r["hora"])), [0, 0])
+                v[0] += int(r["leituras"]); v[1] += int(r["uso"])
+        feitas_f.write_text("\n".join(sorted({*feitas, marca})) + "\n", encoding="utf-8")
     for l in lojas_saida:
         if not l.get("ok"):
             continue

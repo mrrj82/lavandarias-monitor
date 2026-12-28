@@ -268,7 +268,7 @@ tfoot td{font-weight:600;border-bottom:0}
     <div class="scroll" id="tab-lojas"></div>
   </div>
   <div class="card">
-    <div class="cab2"><h2>Comparação entre lojas</h2><span class="sub">Mês selecionado · a verde, a melhor loja de cada coluna</span></div>
+    <div class="cab2"><h2>Comparação entre lojas</h2><span class="sub" id="comp-nota">Mês selecionado · a verde, a melhor loja de cada coluna</span></div>
     <div class="scroll" id="tab-comp"></div>
   </div>
   <div class="card">
@@ -565,13 +565,14 @@ function renderTabelas() {
 }
 function renderComparacao() {
   const el = $('tab-comp'); el.textContent = '';
+  const d0 = S.ocupDia.map(r => r.dia).sort()[0]; $('comp-nota').textContent = 'Mês selecionado · a verde, a melhor loja de cada coluna' + (d0 ? ` · utilização medida desde ${d0.slice(8)}/${d0.slice(5, 7)}` : '');
   const nomes = listaLojas(), nu = (l, tp) => (S.latest.lojas.find(x => x.nome === l)?.maquinas || []).filter(m => m.tipo === tp).length;
   const div = (a, b) => b > 0 ? a / b : null, pct = v => v == null ? '—' : Math.round(v * 100) + ' %', n1 = v => v == null ? '—' : nf.format(Math.round(v * 10) / 10);
   const lin = nomes.map(n => {
     const rs = S.resumo.filter(r => r.mes === S.mes && r.loja === n), od = S.ocupDia.filter(r => r.mes === S.mes && r.loja === n);
     const dias = new Set([...rs.map(r => r.dia), ...od.map(r => r.dia)]).size, soma = (a, c) => a.reduce((x, r) => x + (r[c] || 0), 0);
     const lav = soma(rs, 'lav'), sec = soma(rs, 'sec'), rl = soma(rs, 'recL'), rsc = soma(rs, 'recS'), nl = nu(n, 'lavadora'), ns = nu(n, 'secadora');
-    const uso = tp => { const a = od.filter(r => r.tipo === tp); return div(soma(a, 'uso'), soma(a, 'leit')); };
+    const uso = tp => { const a = od.filter(r => r.tipo === tp); return soma(a, 'leit') < 30 ? null : div(soma(a, 'uso'), soma(a, 'leit')); };
     return [n, div(rl, nl * dias), div(rsc, ns * dias), uso('lavadora'), uso('secadora'), div(lav, nl * dias), div(sec, ns * dias), div(rl, lav), div(rsc, sec)];
   });
   const fmt = [null, eur, eur, pct, pct, n1, n1, eur, eur];
