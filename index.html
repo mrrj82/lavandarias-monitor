@@ -463,9 +463,6 @@ function renderKpis() {
   const t = (rot, txt) => { const e = h('div', 'tile'); e.append(h('div', 'rot', rot), h('div', 'val', txt)); return e; };
   const dm = S.resumo.filter(r => r.mes === S.mes && (!S.loja || r.loja === S.loja)), rec = dm.reduce((a, r) => a + (r.rec || 0), 0), semp = dm.reduce((a, r) => a + (r.semp || 0), 0);
   k.append(t('Lavagens', nf.format(lav)), t('Secagens', nf.format(sec)), t('Total de ciclos', nf.format(lav + sec)), t('Média por dia', nf.format(Math.round(media * 10) / 10)));
-  const soma = (arr, c) => arr.reduce((a, r) => a + (r[c] || 0), 0), dh = S.resumo.filter(r => r.dia === hoje && (!S.loja || r.loja === S.loja));
-  const bloco = (tit, arr) => { const g = h('div', 'rec-bloco'); g.append(h('div', 'rec-tit', tit)); const l = h('div', 'rec-linha'); l.append(t('Total', eur(soma(arr, 'rec'))), t('Lavagens', eur(soma(arr, 'recL'))), t('Secagens', eur(soma(arr, 'recS')))); g.append(l); return g; };
-  k.append(bloco('Receita hoje', dh), bloco('Receita no mês', dm));
   const lj = S.latest.lojas.filter(l => !S.loja || l.nome === S.loja), nMaq = lj.reduce((a, l) => a + l.maquinas.length, 0);
   const recHoje = S.resumo.filter(r => r.dia === hoje && (!S.loja || r.loja === S.loja)).reduce((a, r) => a + (r.rec || 0), 0);
   k.append(t('Receita hoje por máquina', eur(nMaq ? recHoje / nMaq : 0)), t('Média diária por máquina (mês)', eur(nMaq && decorridos ? rec / decorridos / nMaq : 0)));
