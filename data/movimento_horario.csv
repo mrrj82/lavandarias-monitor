@@ -1,25 +1,25 @@
 loja,tipo,dia_semana,hora,leituras,uso
 Algoz,lavadora,0,11,8,0
-Algoz,lavadora,0,12,4,0
+Algoz,lavadora,0,12,8,1
 Algoz,secadora,0,11,8,1
-Algoz,secadora,0,12,4,0
+Algoz,secadora,0,12,8,0
 Bela Vista,lavadora,0,11,12,0
-Bela Vista,lavadora,0,12,6,0
+Bela Vista,lavadora,0,12,12,0
 Bela Vista,secadora,0,11,12,1
-Bela Vista,secadora,0,12,6,0
+Bela Vista,secadora,0,12,12,0
 Corcovada,lavadora,0,11,14,5
-Corcovada,lavadora,0,12,7,6
+Corcovada,lavadora,0,12,14,12
 Corcovada,secadora,0,11,12,0
-Corcovada,secadora,0,12,6,0
+Corcovada,secadora,0,12,12,0
 Guia,lavadora,0,11,8,1
-Guia,lavadora,0,12,4,0
+Guia,lavadora,0,12,8,0
 Guia,secadora,0,11,8,0
-Guia,secadora,0,12,4,0
+Guia,secadora,0,12,8,0
 Loulé,lavadora,0,11,14,0
-Loulé,lavadora,0,12,7,0
+Loulé,lavadora,0,12,14,1
 Loulé,secadora,0,11,22,5
-Loulé,secadora,0,12,11,2
+Loulé,secadora,0,12,22,4
 Residence,lavadora,0,11,10,2
-Residence,lavadora,0,12,5,2
+Residence,lavadora,0,12,10,4
 Residence,secadora,0,11,10,0
-Residence,secadora,0,12,5,1
+Residence,secadora,0,12,10,2
