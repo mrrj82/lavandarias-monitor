@@ -109,6 +109,14 @@ body{overflow-x:hidden;background:var(--page)}
 .rec-linha .tile{margin:0}
 .rec-linha .tile:nth-child(2){--marca:#257de0}.rec-linha .tile:nth-child(3){--marca:#e8710a}
 @media (max-width:560px){.rec-linha{grid-template-columns:1fr}}
+.melhor{color:var(--good);font-weight:700}
+.calor{overflow-x:auto;padding:4px 0 8px}
+.cl-cab,.cl-lin{display:grid;grid-template-columns:36px repeat(24,minmax(14px,1fr));gap:3px;align-items:center;min-width:520px}
+.cl-cab span{font-size:10px;color:var(--ink2);text-align:left}
+.cl-dia{font-size:11px;color:var(--ink2)}
+.cl-lin{margin-top:3px}
+.cl-cel{height:22px;border-radius:4px;background:var(--wash);display:block}
+#f-tipo{margin-left:4px}
 </style>
 </head>
 <body>
@@ -259,6 +267,18 @@ tfoot td{font-weight:600;border-bottom:0}
     <div class="cab2"><h2>Por loja</h2></div>
     <div class="scroll" id="tab-lojas"></div>
   </div>
+  <div class="card">
+    <div class="cab2"><h2>Comparação entre lojas</h2><span class="sub">Mês selecionado · a verde, a melhor loja de cada coluna</span></div>
+    <div class="scroll" id="tab-comp"></div>
+  </div>
+  <div class="card">
+    <div class="cab2">
+      <h2>Utilização por hora e dia da semana</h2>
+      <label class="sub">Máquinas <select id="f-tipo"><option value="">Todas</option><option value="lavadora">Lavadoras</option><option value="secadora">Secadoras</option></select></label>
+    </div>
+    <div id="calor" class="calor"></div>
+    <p class="sub" id="calor-nota"></p>
+  </div>
   <p class="nota">As leituras são de 10 em 10 minutos. Cada lavagem ou secagem conta-se quando a máquina é vista a arrancar, com o preço da lavagem ou dos minutos de secagem pagos (os acrescentos de tempo somam só receita). Uma secagem curta pode escapar entre duas leituras. Os dias contam-se na hora de Lisboa.</p>
 </section>
 
@@ -281,7 +301,7 @@ const rnd = n => Math.floor(Math.random() * n);
 
 const ESTADOS = {disponivel: 'Livre', em_uso: 'Em uso', concluido: 'Ciclo terminado', fora_servico: 'Fora de serviço', desconhecido: 'Sem leitura'};
 const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-const S = {latest: null, resumo: [], demo: false, aba: 'agora', mes: '', loja: '', q: '', estado: 'todas', verTabela: false, dias: []};
+const S = {latest: null, resumo: [], ocupDia: [], ocupHora: [], tipo: '', demo: false, aba: 'agora', mes: '', loja: '', q: '', estado: 'todas', verTabela: false, dias: []};
 
 /* ---------- dados de demonstração (só quando não há data/latest.json) ---------- */
 const CIDADES = ['Albufeira','Lisboa','Porto','Faro','Coimbra','Braga','Setúbal','Évora','Aveiro','Leiria','Portimão','Viseu','Guimarães','Cascais','Sintra','Loulé','Lagos','Tavira','Almada','Oeiras','Amadora','Funchal'];
@@ -347,6 +367,10 @@ async function carregar() {
     S.latest = latest; S.demo = false;
     const csv = await buscar(latest.fonte === 'simulada' ? 'resumo_diario_simulado.csv' : 'resumo_diario.csv', false);
     S.resumo = csv && csv.startsWith('dia,') ? paraResumo(parseCSV(csv)) : [];
+    const suf = latest.fonte === 'simulada' ? '_simulado' : '';
+    const od = await buscar('ocupacao_diaria' + suf + '.csv', false), oh = await buscar('movimento_horario' + suf + '.csv', false);
+    S.ocupDia = od && od.startsWith('dia,') ? parseCSV(od).slice(1).filter(r => r.length >= 6).map(r => ({dia: r[0], mes: r[0].slice(0, 7), loja: r[1], tipo: r[2], leit: +r[3], uso: +r[4], fora: +r[5]})) : [];
+    S.ocupHora = oh && oh.startsWith('loja,') ? parseCSV(oh).slice(1).filter(r => r.length >= 6).map(r => ({loja: r[0], tipo: r[1], dow: +r[2], hora: +r[3], leit: +r[4], uso: +r[5]})) : [];
   } else if (!S.latest) {
     S.demo = true; S.latest = demoLatest(); S.resumo = demoResumo(S.latest.lojas);
   }
@@ -539,8 +563,49 @@ function renderTabelas() {
   const tl = $('tab-lojas'); tl.textContent = '';
   tl.append(tabela(['Loja', 'Hoje (lavagens · secagens)', 'Lavagens no mês', 'Secagens no mês', 'Total no mês', 'Hoje: lavagens', 'Hoje: secagens', 'Hoje: total', 'Mês: lavagens', 'Mês: secagens', 'Mês: total', 'Receita hoje por máquina'], lin.map(([n, o]) => [n, ...f(o)]), [S.loja ? 'Total' : 'Total da rede', ...f(tot).map((v, i) => i >= 4 && i <= 9 ? '' : v)]));
 }
+function renderComparacao() {
+  const el = $('tab-comp'); el.textContent = '';
+  const nomes = listaLojas(), nu = (l, tp) => (S.latest.lojas.find(x => x.nome === l)?.maquinas || []).filter(m => m.tipo === tp).length;
+  const div = (a, b) => b > 0 ? a / b : null, pct = v => v == null ? '—' : Math.round(v * 100) + ' %', n1 = v => v == null ? '—' : nf.format(Math.round(v * 10) / 10);
+  const lin = nomes.map(n => {
+    const rs = S.resumo.filter(r => r.mes === S.mes && r.loja === n), od = S.ocupDia.filter(r => r.mes === S.mes && r.loja === n);
+    const dias = new Set([...rs.map(r => r.dia), ...od.map(r => r.dia)]).size, soma = (a, c) => a.reduce((x, r) => x + (r[c] || 0), 0);
+    const lav = soma(rs, 'lav'), sec = soma(rs, 'sec'), rl = soma(rs, 'recL'), rsc = soma(rs, 'recS'), nl = nu(n, 'lavadora'), ns = nu(n, 'secadora');
+    const uso = tp => { const a = od.filter(r => r.tipo === tp); return div(soma(a, 'uso'), soma(a, 'leit')); };
+    return [n, div(rl, nl * dias), div(rsc, ns * dias), uso('lavadora'), uso('secadora'), div(lav, nl * dias), div(sec, ns * dias), div(rl, lav), div(rsc, sec)];
+  });
+  const fmt = [null, eur, eur, pct, pct, n1, n1, eur, eur];
+  const t = tabela(['Loja', 'Receita por lavadora por dia', 'Receita por secadora por dia', 'Utilização das lavadoras', 'Utilização das secadoras', 'Lavagens por lavadora por dia', 'Secagens por secadora por dia', 'Preço médio por lavagem', 'Preço médio por secagem'],
+    lin.map(r => r.map((v, i) => i === 0 ? v : v == null ? '—' : fmt[i](v))));
+  for (let c = 1; c < 9; c++) {
+    const vals = lin.map(r => r[c]).filter(v => v != null); if (vals.length < 2) continue;
+    const mx = Math.max(...vals); if (mx <= 0) continue;
+    t.querySelectorAll('tbody tr').forEach((tr, i) => { if (lin[i][c] === mx) tr.children[c].classList.add('melhor'); });
+  }
+  el.append(t);
+}
+function renderCalor() {
+  const el = $('calor'); el.textContent = ''; $('f-tipo').value = S.tipo;
+  const dados = S.ocupHora.filter(r => (!S.loja || r.loja === S.loja) && (!S.tipo || r.tipo === S.tipo));
+  const grelha = Array.from({length: 7}, () => Array.from({length: 24}, () => ({l: 0, u: 0})));
+  dados.forEach(r => { const g = grelha[r.dow]?.[r.hora]; if (g) { g.l += r.leit; g.u += r.uso; } });
+  const nomes = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'], total = dados.reduce((a, r) => a + r.leit, 0);
+  const max = Math.max(0.01, ...grelha.flat().filter(g => g.l >= 3).map(g => g.u / g.l));
+  const cab = h('div', 'cl-cab'); cab.append(h('span')); for (let k = 0; k < 24; k++) cab.append(h('span', null, k % 3 === 0 ? String(k) : '')); el.append(cab);
+  grelha.forEach((linha, d) => {
+    const r = h('div', 'cl-lin'); r.append(h('span', 'cl-dia', nomes[d]));
+    linha.forEach((g, k) => {
+      const c = h('span', 'cl-cel'), ok = g.l >= 3, v = ok ? g.u / g.l : 0;
+      if (ok) c.style.background = `color-mix(in srgb, var(--marca) ${Math.round(8 + 92 * v / max)}%, transparent)`;
+      c.title = ok ? `${nomes[d]} ${String(k).padStart(2, '0')}h: ${Math.round(v * 100)} % das máquinas em uso (${g.l} leituras)` : `${nomes[d]} ${String(k).padStart(2, '0')}h: ainda sem dados suficientes`;
+      r.append(c);
+    });
+    el.append(r);
+  });
+  $('calor-nota').textContent = total ? `${S.loja || 'Todas as lojas'} · percentagem de máquinas em uso em cada hora, acumulada desde que a recolha começou. Quanto mais forte a cor, mais movimento.` : 'A recolher dados: o mapa começa a ficar útil ao fim de alguns dias.';
+}
 function renderAtividade() {
-  preencherFiltros(); calcularDias(); renderKpis(); renderTabelas();
+  preencherFiltros(); calcularDias(); renderKpis(); renderTabelas(); renderComparacao(); renderCalor();
   $('chart').hidden = S.verTabela; $('tab-dias').hidden = !S.verTabela; $('btn-tab').textContent = S.verTabela ? 'Ver gráfico' : 'Ver tabela';
   desenhar();
 }
@@ -559,6 +624,7 @@ async function iniciar() {
   $('f-estado').onchange = e => { S.estado = e.target.value; renderAgora(); };
   $('f-mes').onchange = e => { S.mes = e.target.value; renderAtividade(); };
   $('f-loja').onchange = e => { S.loja = e.target.value; renderAtividade(); };
+  $('f-tipo').onchange = e => { S.tipo = e.target.value; renderCalor(); };
   $('btn-tab').onclick = () => { S.verTabela = !S.verTabela; renderAtividade(); };
   new ResizeObserver(() => { if (S.aba === 'ativ' && !S.verTabela) desenhar(); }).observe($('chart'));
   $('f-q').value = S.q; $('f-estado').value = S.estado;
