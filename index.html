@@ -103,6 +103,12 @@ body{overflow-x:hidden;background:var(--page)}
 .c-fora{background:rgba(220,60,61,.12);color:var(--ink);border-color:rgba(220,60,61,.4)}
 .rodape .tot{margin-left:auto}
 @media (max-width:820px){#stats.tiles{grid-template-columns:1fr}.marca-nome{font-size:26px}.marca-nome i{height:26px}.marca-in{padding:24px 20px}.kpi .val{font-size:34px}}
+.rec-bloco{grid-column:1/-1;background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:14px 16px}
+.rec-tit{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--ink2);margin-bottom:10px}
+.rec-linha{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rec-linha .tile{margin:0}
+.rec-linha .tile:nth-child(2){--marca:#257de0}.rec-linha .tile:nth-child(3){--marca:#e8710a}
+@media (max-width:560px){.rec-linha{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -236,7 +242,7 @@ tfoot td{font-weight:600;border-bottom:0}
   <div class="tiles" id="kpis"></div>
   <div class="card">
     <div class="cab2">
-      <h2>Ciclos concluídos por dia</h2>
+      <h2>Lavagens e secagens por dia</h2>
       <ul class="leg">
         <li><span class="sw" style="background:var(--s1)"></span>Lavagens</li>
         <li><span class="sw" style="background:var(--s2)"></span>Secagens</li>
@@ -253,7 +259,7 @@ tfoot td{font-weight:600;border-bottom:0}
     <div class="cab2"><h2>Por loja</h2></div>
     <div class="scroll" id="tab-lojas"></div>
   </div>
-  <p class="nota">As leituras são de 10 em 10 minutos: a hora de início e de fim de cada ciclo tem uma margem de cerca de 10 minutos, e um ciclo mais curto do que isso pode escapar. Os dias contam-se na hora de Lisboa.</p>
+  <p class="nota">As leituras são de 10 em 10 minutos. Cada lavagem ou secagem conta-se quando a máquina é vista a arrancar, com o preço da lavagem ou dos minutos de secagem pagos (os acrescentos de tempo somam só receita). Uma secagem curta pode escapar entre duas leituras. Os dias contam-se na hora de Lisboa.</p>
 </section>
 
 <footer class="rodape-fim"><span><b>Speed Queen</b> · Painel de monitorização da rede</span><span>Estimativas com base nas leituras das máquinas, de 10 em 10 minutos</span></footer>
@@ -298,7 +304,7 @@ function demoResumo(lojas) {
     for (let d = 0; d < 62; d++) {
       const dt = new Date(base - d * 864e5), dow = dt.getUTCDay(), f = fator * (dow === 0 || dow === 6 ? 1.35 : 1) * (d === 0 ? .6 : 1);
       const lav = Math.round((18 + rnd(14)) * f), sec = Math.round(lav * (.8 + Math.random() * .3));
-      rows.push({dia: dt.toISOString().slice(0, 10), loja: l.nome, lav, sec});
+      rows.push({dia: dt.toISOString().slice(0, 10), loja: l.nome, lav, sec, recL: lav * 6.4, recS: sec * 2.6, rec: lav * 6.4 + sec * 2.6});
     }
   });
   return rows;
@@ -332,8 +338,8 @@ async function buscar(nome, json) {
   return null;
 }
 function paraResumo(linhas) {
-  const [cab, ...resto] = linhas, ix = n => cab.indexOf(n), iD = ix('dia'), iL = ix('loja'), iA = ix('lavagens'), iS = ix('secagens'), iR = ix('receita_eur'), iP = ix('ciclos_sem_preco');
-  return resto.filter(r => r.length > iS && r[iD]).map(r => ({dia: r[iD], loja: r[iL], lav: +r[iA] || 0, sec: +r[iS] || 0, rec: iR >= 0 ? +r[iR] || 0 : 0, semp: iP >= 0 ? +r[iP] || 0 : 0}));
+  const [cab, ...resto] = linhas, ix = n => cab.indexOf(n), iD = ix('dia'), iL = ix('loja'), iA = ix('lavagens'), iS = ix('secagens'), iR = ix('receita_eur'), iP = ix('ciclos_sem_preco'), iRL = ix('receita_lav_eur'), iRS = ix('receita_sec_eur');
+  return resto.filter(r => r.length > iS && r[iD]).map(r => ({dia: r[iD], loja: r[iL], lav: +r[iA] || 0, sec: +r[iS] || 0, rec: iR >= 0 ? +r[iR] || 0 : 0, recL: iRL >= 0 ? +r[iRL] || 0 : 0, recS: iRS >= 0 ? +r[iRS] || 0 : 0, semp: iP >= 0 ? +r[iP] || 0 : 0}));
 }
 async function carregar() {
   const latest = await buscar('latest.json', true);
@@ -446,8 +452,8 @@ function preencherFiltros() {
 }
 function calcularDias() {
   const [A, M] = S.mes.split('-').map(Number), n = new Date(Date.UTC(A, M, 0)).getUTCDate();
-  S.dias = Array.from({length: n}, (_, i) => ({d: i + 1, dia: `${S.mes}-${String(i + 1).padStart(2, '0')}`, lav: 0, sec: 0}));
-  S.resumo.forEach(r => { if (r.mes !== S.mes || (S.loja && r.loja !== S.loja)) return; const x = S.dias[+r.dia.slice(8) - 1]; if (!x) return; x.lav += r.lav; x.sec += r.sec; });
+  S.dias = Array.from({length: n}, (_, i) => ({d: i + 1, dia: `${S.mes}-${String(i + 1).padStart(2, '0')}`, lav: 0, sec: 0, rl: 0, rs: 0}));
+  S.resumo.forEach(r => { if (r.mes !== S.mes || (S.loja && r.loja !== S.loja)) return; const x = S.dias[+r.dia.slice(8) - 1]; if (!x) return; x.lav += r.lav; x.sec += r.sec; x.rl += r.recL || 0; x.rs += r.recS || 0; });
 }
 function renderKpis() {
   const lav = S.dias.reduce((a, x) => a + x.lav, 0), sec = S.dias.reduce((a, x) => a + x.sec, 0), hoje = hojeStr();
@@ -456,7 +462,10 @@ function renderKpis() {
   const k = $('kpis'); k.textContent = '';
   const t = (rot, txt) => { const e = h('div', 'tile'); e.append(h('div', 'rot', rot), h('div', 'val', txt)); return e; };
   const dm = S.resumo.filter(r => r.mes === S.mes && (!S.loja || r.loja === S.loja)), rec = dm.reduce((a, r) => a + (r.rec || 0), 0), semp = dm.reduce((a, r) => a + (r.semp || 0), 0);
-  k.append(t('Lavagens', nf.format(lav)), t('Secagens', nf.format(sec)), t('Total de ciclos', nf.format(lav + sec)), t('Média por dia', nf.format(Math.round(media * 10) / 10)), t('Receita estimada', eur(rec)));
+  k.append(t('Lavagens', nf.format(lav)), t('Secagens', nf.format(sec)), t('Total de ciclos', nf.format(lav + sec)), t('Média por dia', nf.format(Math.round(media * 10) / 10)));
+  const soma = (arr, c) => arr.reduce((a, r) => a + (r[c] || 0), 0), dh = S.resumo.filter(r => r.dia === hoje && (!S.loja || r.loja === S.loja));
+  const bloco = (tit, arr) => { const g = h('div', 'rec-bloco'); g.append(h('div', 'rec-tit', tit)); const l = h('div', 'rec-linha'); l.append(t('Total', eur(soma(arr, 'rec'))), t('Lavagens', eur(soma(arr, 'recL'))), t('Secagens', eur(soma(arr, 'recS')))); g.append(l); return g; };
+  k.append(bloco('Receita hoje', dh), bloco('Receita no mês', dm));
   const lj = S.latest.lojas.filter(l => !S.loja || l.nome === S.loja), nMaq = lj.reduce((a, l) => a + l.maquinas.length, 0);
   const recHoje = S.resumo.filter(r => r.dia === hoje && (!S.loja || r.loja === S.loja)).reduce((a, r) => a + (r.rec || 0), 0);
   k.append(t('Receita hoje por máquina', eur(nMaq ? recHoje / nMaq : 0)), t('Média diária por máquina (mês)', eur(nMaq && decorridos ? rec / decorridos / nMaq : 0)));
@@ -485,7 +494,7 @@ function desenhar() {
   const max = Math.max(0, ...S.dias.map(x => x.lav + x.sec));
   if (max === 0) { box.append(h('p', 'vazio', 'Ainda não há ciclos registados neste mês.')); return; }
   const {top, step} = escala(max), Y = v => m.t + ph - v / top * ph;
-  const svg = sv('svg', {viewBox: `0 0 ${W} ${H}`, role: 'group', 'aria-label': 'Ciclos concluídos por dia: lavagens e secagens'});
+  const svg = sv('svg', {viewBox: `0 0 ${W} ${H}`, role: 'group', 'aria-label': 'Lavagens e secagens por dia'});
   for (let v = 0; v <= top; v += step) {
     svg.append(sv('line', {x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: v === 0 ? 'base' : 'grelha'}));
     svg.append(sv('text', {x: m.l - 6, y: Y(v) + 4, 'text-anchor': 'end'}, nf.format(v)));
@@ -517,21 +526,21 @@ function tabela(cols, linhas, rodape) {
 }
 function renderTabelas() {
   const td = $('tab-dias'); td.textContent = '';
-  td.append(tabela(['Dia', 'Lavagens', 'Secagens', 'Total'], S.dias.map(x => [`${String(x.d).padStart(2, '0')}/${S.mes.slice(5)}`, nf.format(x.lav), nf.format(x.sec), nf.format(x.lav + x.sec)])));
+  td.append(tabela(['Dia', 'Lavagens', 'Secagens', 'Total', 'Receita lavagens', 'Receita secagens', 'Receita total'], S.dias.map(x => [`${String(x.d).padStart(2, '0')}/${S.mes.slice(5)}`, nf.format(x.lav), nf.format(x.sec), nf.format(x.lav + x.sec), eur(x.rl), eur(x.rs), eur(x.rl + x.rs)])));
   const hoje = hojeStr(), mapa = new Map(), nomes = S.loja ? [S.loja] : listaLojas();
-  const novo = () => ({lav: 0, sec: 0, hl: 0, hs: 0, rm: 0, rh: 0, nm: 0}); nomes.forEach(n => mapa.set(n, novo()));
+  const novo = () => ({lav: 0, sec: 0, hl: 0, hs: 0, rm: 0, rh: 0, nm: 0, rml: 0, rms: 0, rhl: 0, rhs: 0}); nomes.forEach(n => mapa.set(n, novo()));
   S.resumo.forEach(r => {
     if (S.loja && r.loja !== S.loja) return;
     let o = mapa.get(r.loja); if (!o) { o = novo(); mapa.set(r.loja, o); }
-    if (r.mes === S.mes) { o.lav += r.lav; o.sec += r.sec; o.rm += r.rec || 0; }
-    if (r.dia === hoje) { o.hl += r.lav; o.hs += r.sec; o.rh += r.rec || 0; }
+    if (r.mes === S.mes) { o.lav += r.lav; o.sec += r.sec; o.rm += r.rec || 0; o.rml += r.recL || 0; o.rms += r.recS || 0; }
+    if (r.dia === hoje) { o.hl += r.lav; o.hs += r.sec; o.rh += r.rec || 0; o.rhl += r.recL || 0; o.rhs += r.recS || 0; }
   });
   mapa.forEach((o, n) => { o.nm = (S.latest.lojas.find(l => l.nome === n)?.maquinas.length) || 0; });
   const lin = [...mapa].sort((a, b) => (b[1].lav + b[1].sec) - (a[1].lav + a[1].sec));
-  const tot = lin.reduce((a, [, o]) => ({lav: a.lav + o.lav, sec: a.sec + o.sec, hl: a.hl + o.hl, hs: a.hs + o.hs, rm: a.rm + o.rm, rh: a.rh + o.rh, nm: a.nm + o.nm}), novo());
-  const f = o => [nf.format(o.hl) + ' · ' + nf.format(o.hs), nf.format(o.lav), nf.format(o.sec), nf.format(o.lav + o.sec), eur(o.rh), eur(o.rm), eur(o.nm ? o.rh / o.nm : 0)];
+  const tot = lin.reduce((a, [, o]) => ({lav: a.lav + o.lav, sec: a.sec + o.sec, hl: a.hl + o.hl, hs: a.hs + o.hs, rm: a.rm + o.rm, rh: a.rh + o.rh, nm: a.nm + o.nm, rml: a.rml + o.rml, rms: a.rms + o.rms, rhl: a.rhl + o.rhl, rhs: a.rhs + o.rhs}), novo());
+  const f = o => [nf.format(o.hl) + ' · ' + nf.format(o.hs), nf.format(o.lav), nf.format(o.sec), nf.format(o.lav + o.sec), eur(o.rhl), eur(o.rhs), eur(o.rh), eur(o.rml), eur(o.rms), eur(o.rm), eur(o.nm ? o.rh / o.nm : 0)];
   const tl = $('tab-lojas'); tl.textContent = '';
-  tl.append(tabela(['Loja', 'Hoje (lavagens · secagens)', 'Lavagens no mês', 'Secagens no mês', 'Total no mês', 'Receita hoje', 'Receita no mês', 'Receita hoje por máquina'], lin.map(([n, o]) => [n, ...f(o)]), [S.loja ? 'Total' : 'Total da rede', ...f(tot)]));
+  tl.append(tabela(['Loja', 'Hoje (lavagens · secagens)', 'Lavagens no mês', 'Secagens no mês', 'Total no mês', 'Hoje: lavagens', 'Hoje: secagens', 'Hoje: total', 'Mês: lavagens', 'Mês: secagens', 'Mês: total', 'Receita hoje por máquina'], lin.map(([n, o]) => [n, ...f(o)]), [S.loja ? 'Total' : 'Total da rede', ...f(tot)]));
 }
 function renderAtividade() {
   preencherFiltros(); calcularDias(); renderKpis(); renderTabelas();

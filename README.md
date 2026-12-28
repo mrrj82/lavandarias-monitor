@@ -48,3 +48,8 @@ Para ligar à app: implementar `fetch_location_status()` com o pedido real e mud
 - O pagamento conta-se **no arranque** da máquina, não quando acaba. Lavadora: preço fixo do modelo. Secadora: minutos que mostra ao arrancar, arredondados para cima ao bloco pago (por exemplo 10 ou 16 min) e multiplicados pelo preço do bloco.
 - Os minutos que faltam nunca sobem sozinhos. Se subirem entre duas leituras e o ciclo anterior já teria acabado, é um cliente novo (conta outro arranque, mesmo que a máquina nunca tenha aparecido livre). Se ainda tinha tempo, numa secadora é tempo acrescentado e soma só a receita desses minutos.
 - `data/ciclos-AAAA-MM.csv` tem uma linha por pagamento (`evento` = `inicio` ou `acrescimo`).
+
+## Receita por tipo e quanto tempo se guardam os dados
+
+- `resumo_diario.csv` tem, por dia e loja, a receita total e a divisão `receita_lav_eur` (lavagens) e `receita_sec_eur` (secagens).
+- Nada é apagado automaticamente: o GitHub guarda todos os ficheiros e todo o histórico das alterações enquanto o repositório existir. Crescem pouco: `resumo_diario.csv` ~ algumas dezenas de KB por ano e `ciclos-AAAA-MM.csv` ~ 100 KB por mês; o que mais pesa é o histórico das leituras (`latest.json` a cada 10 min), na ordem de 100 a 200 MB por ano.

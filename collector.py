@@ -46,7 +46,7 @@ DATA = RAIZ / "data"
 LATEST = DATA / "latest.json"
 SUFIXO = "_simulado" if FONTE == "simulada" else ""
 RESUMO = DATA / f"resumo_diario{SUFIXO}.csv"
-CAMPOS_RESUMO = ["dia", "loja", "lavagens", "secagens", "min_secagem", "receita_eur", "ciclos_sem_preco"]
+CAMPOS_RESUMO = ["dia", "loja", "lavagens", "secagens", "min_secagem", "receita_eur", "ciclos_sem_preco", "receita_lav_eur", "receita_sec_eur"]
 CAMPOS_CICLOS = ["loja", "cidade", "maquina", "tipo", "evento", "registado_em", "minutos_pagos", "modelo", "receita_eur"]
 FUSO = ZoneInfo("Europe/Lisbon")
 
@@ -425,34 +425,52 @@ def acrescentar_ciclos(novos: list[dict]) -> None:
         _escrever_ciclos(caminho, _ler_ciclos(caminho) + linhas)
 
 
+def _acumular(tabela: dict, c: dict, sinal: int) -> None:
+    """Soma (ou tira, com sinal -1) um pagamento ao resumo: [lavagens, secagens, min_secagem, cent_total, sem_preço, cent_lav, cent_sec]."""
+    linha = tabela.setdefault((dia_local(c["registado_em"]), c["loja"]), [0, 0, 0, 0, 0, 0, 0])
+    if c["evento"] == "inicio":
+        linha[0 if c["tipo"] == "lavadora" else 1] += sinal
+    if c["tipo"] == "secadora":
+        linha[2] += sinal * int(float(c["minutos_pagos"] or 0))
+    if c.get("receita_eur") in (None, ""):
+        linha[4] += sinal
+    else:
+        cent = sinal * round(float(c["receita_eur"]) * 100)
+        linha[3] += cent
+        linha[5 if c["tipo"] == "lavadora" else 6] += cent
+
+
 def atualizar_resumo(novos: list[dict], sinal: int = 1) -> None:
-    """Resumo diário por loja: é pequeno e é o que o dashboard descarrega."""
+    """Resumo diário por loja: é pequeno e é o que o dashboard descarrega.
+    Se o ficheiro vier de uma versão sem a divisão lavagens/secagens, refaz-se a partir dos ficheiros de ciclos."""
     tabela: dict[tuple[str, str], list[int]] = {}
+    refeito = False
+    cabecalho = ""
     if RESUMO.exists():
+        with RESUMO.open(encoding="utf-8", newline="") as f:
+            cabecalho = f.readline()
+    if cabecalho and "receita_lav_eur" in cabecalho:
         with RESUMO.open(encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
                 tabela[(r["dia"], r["loja"])] = [int(r["lavagens"]), int(r["secagens"]), int(r.get("min_secagem") or 0),
-                                                 round(float(r.get("receita_eur") or 0) * 100), int(r.get("ciclos_sem_preco") or 0)]
-    for c in novos:
-        linha = tabela.setdefault((dia_local(c["registado_em"]), c["loja"]), [0, 0, 0, 0, 0])
-        if c["evento"] == "inicio":
-            linha[0 if c["tipo"] == "lavadora" else 1] += sinal
-        if c["tipo"] == "secadora":
-            linha[2] += sinal * int(float(c["minutos_pagos"] or 0))
-        if c.get("receita_eur") in (None, ""):
-            linha[4] += sinal
-        else:
-            linha[3] += sinal * round(float(c["receita_eur"]) * 100)
-    if not novos and RESUMO.exists():
-        with RESUMO.open(encoding="utf-8", newline="") as f:
-            if "ciclos_sem_preco" in (f.readline() or ""):
-                return
+                                                 round(float(r.get("receita_eur") or 0) * 100), int(r.get("ciclos_sem_preco") or 0),
+                                                 round(float(r.get("receita_lav_eur") or 0) * 100), round(float(r.get("receita_sec_eur") or 0) * 100)]
+    else:
+        refeito = True  # já inclui tudo o que está nos ficheiros de ciclos (os novos também)
+        for caminho in sorted(DATA.glob(f"ciclos{SUFIXO}-*.csv")):
+            for c in _ler_ciclos(caminho):
+                _acumular(tabela, c, 1)
+    if not refeito:
+        if not novos:
+            return
+        for c in novos:
+            _acumular(tabela, c, sinal)
     tmp = RESUMO.with_suffix(".tmp")
     with tmp.open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(CAMPOS_RESUMO)
-        for (dia, loja), (lav, sec, mins, cent, sem) in sorted(tabela.items()):
-            w.writerow([dia, loja, lav, sec, mins, f"{cent / 100:.2f}", sem])
+        for (dia, loja), (lav, sec, mins, cent, sem, cl, cs) in sorted(tabela.items()):
+            w.writerow([dia, loja, lav, sec, mins, f"{cent / 100:.2f}", sem, f"{cl / 100:.2f}", f"{cs / 100:.2f}"])
     tmp.replace(RESUMO)
 
 
