@@ -41,3 +41,10 @@ Para ligar à app: implementar `fetch_location_status()` com o pedido real e mud
 - A recolha lê os minutos que faltam em cada máquina. Se subirem, o cliente acrescentou tempo: soma-se aos
   minutos pagos. A receita de uma secadora = minutos pagos × preço por minuto.
 - Ciclos sem preço em `precos.csv` aparecem como "Ciclos sem preço" e não entram na receita.
+
+
+## Como se conta (atualizado)
+
+- O pagamento conta-se **no arranque** da máquina, não quando acaba. Lavadora: preço fixo do modelo. Secadora: minutos que mostra ao arrancar, arredondados para cima ao bloco pago (por exemplo 10 ou 16 min) e multiplicados pelo preço do bloco.
+- Os minutos que faltam nunca sobem sozinhos. Se subirem entre duas leituras e o ciclo anterior já teria acabado, é um cliente novo (conta outro arranque, mesmo que a máquina nunca tenha aparecido livre). Se ainda tinha tempo, numa secadora é tempo acrescentado e soma só a receita desses minutos.
+- `data/ciclos-AAAA-MM.csv` tem uma linha por pagamento (`evento` = `inicio` ou `acrescimo`).

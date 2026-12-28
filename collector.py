@@ -47,7 +47,7 @@ LATEST = DATA / "latest.json"
 SUFIXO = "_simulado" if FONTE == "simulada" else ""
 RESUMO = DATA / f"resumo_diario{SUFIXO}.csv"
 CAMPOS_RESUMO = ["dia", "loja", "lavagens", "secagens", "min_secagem", "receita_eur", "ciclos_sem_preco"]
-CAMPOS_CICLOS = ["loja", "cidade", "maquina", "tipo", "iniciado_em", "concluido_em", "duracao_min", "minutos_pagos", "prolongamentos", "modelo", "receita_eur"]
+CAMPOS_CICLOS = ["loja", "cidade", "maquina", "tipo", "evento", "registado_em", "minutos_pagos", "modelo", "receita_eur"]
 FUSO = ZoneInfo("Europe/Lisbon")
 
 ESTADOS = {"disponivel", "em_uso", "concluido", "fora_servico", "desconhecido"}
@@ -237,31 +237,25 @@ def receita_ciclo(precos: dict, loja: str, tipo: str, modelo: str | None, minuto
     return round(preco, 2)
 
 
-def _ciclo_fechado(loja: dict, m: dict, ant: dict, aberto: str, fim: datetime, precos: list) -> dict:
-    """Linha do ciclo que acabou em `fim`, com os minutos pagos e a receita."""
-    minutos = max(round((fim - parse(aberto)).total_seconds() / 60), 0)
-    pagos = (ant.get("ciclo_min_iniciais") or 0) + (ant.get("ciclo_min_extra") or 0)
-    return {
-        "loja": loja["nome"],
-        "cidade": loja["cidade"],
-        "maquina": m["numero"],
-        "tipo": m["tipo"],
-        "iniciado_em": aberto,
-        "concluido_em": iso(fim),
-        "duracao_min": minutos,
-        "minutos_pagos": pagos or "",
-        "prolongamentos": ant.get("ciclo_prolongamentos") or 0,
-        "modelo": m.get("modelo") or "",
-        "receita_eur": receita_ciclo(precos, loja["nome"], m["tipo"], m.get("modelo"), pagos) if pagos or m["tipo"] == "lavadora" else None,
-    }
+def _base_min(precos: dict, loja: str, tipo: str, modelo: str | None) -> float | None:
+    p = precos.get((loja, tipo, modelo or "")) or precos.get((loja, tipo, ""))
+    return p[1] if p else None
+
+
+def _evento(loja: dict, m: dict, evento: str, quando: datetime, minutos, precos: dict) -> dict:
+    """Linha de um pagamento: 'inicio' (arrancou um ciclo) ou 'acrescimo' (mais tempo numa secadora)."""
+    rec = receita_ciclo(precos, loja["nome"], m["tipo"], m.get("modelo"), minutos) if (minutos or m["tipo"] == "lavadora") else None
+    return {"loja": loja["nome"], "cidade": loja["cidade"], "maquina": m["numero"], "tipo": m["tipo"], "evento": evento,
+            "registado_em": iso(quando), "minutos_pagos": minutos if (minutos and m["tipo"] == "secadora") else "", "modelo": m.get("modelo") or "", "receita_eur": rec}
 
 
 def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: datetime) -> list[dict]:
-    """Abre/fecha ciclos comparando cada máquina com a leitura anterior.
+    """Regista os pagamentos logo que se veem, sem esperar que o ciclo acabe.
 
-    Enquanto a máquina está em uso, vigia os minutos que faltam: se subirem mais do
-    que seria normal, o cliente acrescentou tempo (prolongamento). No fim, o ciclo
-    guarda os minutos pagos = minutos iniciais + todos os acrescentos."""
+    - Máquina que passa a estar em uso: 'inicio' (lavadora: preço fixo; secadora: minutos arredondados
+      para cima ao bloco pago, porque a leitura pode ter chegado já com o ciclo a meio).
+    - Os minutos que faltam nunca sobem sozinhos. Se subirem entre duas leituras: se o ciclo anterior já teria
+      acabado, é um cliente novo (outro 'inicio'); se ainda não, numa secadora é tempo acrescentado ('acrescimo')."""
     novos = []
     precos = carregar_precos()
     for m in leituras:
@@ -269,40 +263,38 @@ def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: 
         aberto = ant.get("ciclo_iniciado_em")
         estado = m["estado"]
         resto = m.get("tempo_restante_min")
+        base = _base_min(precos, loja["nome"], m["tipo"], m.get("modelo"))
+
+        def bloco(min_):  # secadora: sobe ao bloco pago mais próximo acima
+            if m["tipo"] == "secadora" and base and min_:
+                return int(-(-min_ // base) * base)
+            return min_
+
         if estado == "em_uso":
-            if aberto:
-                inicial = ant.get("ciclo_min_iniciais")
-                extra = ant.get("ciclo_min_extra") or 0
-                prolong = ant.get("ciclo_prolongamentos") or 0
-                ultimo = ant.get("ciclo_ultimo_resto")
-                antes = ant.get("ultima_leitura_em")
+            ultimo, antes = ant.get("ciclo_ultimo_resto"), ant.get("ultima_leitura_em")
+            if not aberto:
+                novos.append(_evento(loja, m, "inicio", agora, bloco(resto), precos))
+                aberto = iso(agora)
+            else:
+                if not ant.get("ciclo_pago"):  # ciclo já aberto por versões anteriores: paga-se agora
+                    novos.append(_evento(loja, m, "inicio", parse(aberto), bloco(ant.get("ciclo_min_iniciais") or resto), precos))
                 if resto is not None and ultimo is not None and antes:
                     decorrido = (agora - parse(antes)).total_seconds() / 60
                     esperado = max(ultimo - decorrido, 0)
-                    if resto > esperado + 1.5:  # os minutos subiram
-                        if decorrido >= ultimo - 0.5:
-                            # O ciclo anterior já teria acabado entre as duas leituras e arrancou outro
-                            # (uma máquina a trabalhar não aceita um novo cliente): fecha o antigo e abre um novo.
-                            fim = parse(antes) + timedelta(minutes=ultimo)
-                            novos.append(_ciclo_fechado(loja, m, ant, aberto, fim, precos))
-                            aberto, inicial, extra, prolong = iso(agora), resto, 0, 0
-                        else:  # ainda havia tempo: acrescentaram tempo (prolongamento)
-                            extra += round(resto - esperado)
-                            prolong += 1
-                if inicial is None and resto is not None:
-                    inicial = resto
-            else:
-                inicial, extra, prolong = resto, 0, 0
-            m.update(ciclo_iniciado_em=aberto or iso(agora), ciclo_min_iniciais=inicial, ciclo_min_extra=extra,
-                     ciclo_prolongamentos=prolong, ciclo_ultimo_resto=resto if resto is not None else ant.get("ciclo_ultimo_resto"))
-        elif estado in ("disponivel", "concluido"):
-            if aberto:
-                novos.append(_ciclo_fechado(loja, m, ant, aberto, agora, precos))
+                    if resto > esperado + 1.5:
+                        if decorrido >= ultimo - 0.5:  # o anterior já tinha acabado: outro cliente
+                            novos.append(_evento(loja, m, "inicio", agora, bloco(resto), precos))
+                            aberto = iso(agora)
+                        elif m["tipo"] == "secadora":
+                            extra = resto - esperado
+                            novos.append(_evento(loja, m, "acrescimo", agora, max(round(extra / base), 1) * base if base else round(extra), precos))
+            m.update(ciclo_iniciado_em=aberto, ciclo_pago=True,
+                     ciclo_ultimo_resto=resto if resto is not None else ant.get("ciclo_ultimo_resto"))
+        elif estado in ("disponivel", "concluido", "fora_servico"):
             m["ciclo_iniciado_em"] = None
-        elif estado == "fora_servico":
-            m["ciclo_iniciado_em"] = None  # ciclo interrompido: não conta
+            m["ciclo_pago"] = False
         else:  # desconhecido: mantém o que havia
-            for k in ("ciclo_iniciado_em", "ciclo_min_iniciais", "ciclo_min_extra", "ciclo_prolongamentos", "ciclo_ultimo_resto"):
+            for k in ("ciclo_iniciado_em", "ciclo_pago", "ciclo_min_iniciais", "ciclo_ultimo_resto"):
                 if k in ant:
                     m[k] = ant[k]
         m["ultima_leitura_em"] = iso(agora)
@@ -353,7 +345,7 @@ def acrescentar_ciclos(novos: list[dict]) -> None:
     """Um ficheiro por mês (ciclos-AAAA-MM.csv), só para consulta e auditoria."""
     por_mes: dict[str, list[dict]] = {}
     for c in novos:
-        por_mes.setdefault(dia_local(c["concluido_em"])[:7], []).append(c)
+        por_mes.setdefault(dia_local(c["registado_em"])[:7], []).append(c)
     for mes, linhas in por_mes.items():
         caminho = DATA / f"ciclos{SUFIXO}-{mes}.csv"
         existe = caminho.exists() and caminho.stat().st_size > 0
@@ -373,10 +365,11 @@ def atualizar_resumo(novos: list[dict]) -> None:
                 tabela[(r["dia"], r["loja"])] = [int(r["lavagens"]), int(r["secagens"]), int(r.get("min_secagem") or 0),
                                                  round(float(r.get("receita_eur") or 0) * 100), int(r.get("ciclos_sem_preco") or 0)]
     for c in novos:
-        linha = tabela.setdefault((dia_local(c["concluido_em"]), c["loja"]), [0, 0, 0, 0, 0])
-        linha[0 if c["tipo"] == "lavadora" else 1] += 1
+        linha = tabela.setdefault((dia_local(c["registado_em"]), c["loja"]), [0, 0, 0, 0, 0])
+        if c["evento"] == "inicio":
+            linha[0 if c["tipo"] == "lavadora" else 1] += 1
         if c["tipo"] == "secadora":
-            linha[2] += int(c["minutos_pagos"] or c["duracao_min"] or 0)
+            linha[2] += int(c["minutos_pagos"] or 0)
         if c.get("receita_eur") is None:
             linha[4] += 1
         else:
