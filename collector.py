@@ -27,7 +27,7 @@ import json
 import os
 import random
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -237,6 +237,25 @@ def receita_ciclo(precos: dict, loja: str, tipo: str, modelo: str | None, minuto
     return round(preco, 2)
 
 
+def _ciclo_fechado(loja: dict, m: dict, ant: dict, aberto: str, fim: datetime, precos: list) -> dict:
+    """Linha do ciclo que acabou em `fim`, com os minutos pagos e a receita."""
+    minutos = max(round((fim - parse(aberto)).total_seconds() / 60), 0)
+    pagos = (ant.get("ciclo_min_iniciais") or 0) + (ant.get("ciclo_min_extra") or 0)
+    return {
+        "loja": loja["nome"],
+        "cidade": loja["cidade"],
+        "maquina": m["numero"],
+        "tipo": m["tipo"],
+        "iniciado_em": aberto,
+        "concluido_em": iso(fim),
+        "duracao_min": minutos,
+        "minutos_pagos": pagos or "",
+        "prolongamentos": ant.get("ciclo_prolongamentos") or 0,
+        "modelo": m.get("modelo") or "",
+        "receita_eur": receita_ciclo(precos, loja["nome"], m["tipo"], m.get("modelo"), pagos) if pagos or m["tipo"] == "lavadora" else None,
+    }
+
+
 def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: datetime) -> list[dict]:
     """Abre/fecha ciclos comparando cada máquina com a leitura anterior.
 
@@ -260,9 +279,16 @@ def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: 
                 if resto is not None and ultimo is not None and antes:
                     decorrido = (agora - parse(antes)).total_seconds() / 60
                     esperado = max(ultimo - decorrido, 0)
-                    if resto > esperado + 1.5:  # subiu: acrescentaram tempo
-                        extra += round(resto - esperado)
-                        prolong += 1
+                    if resto > esperado + 1.5:  # os minutos subiram
+                        if decorrido >= ultimo - 0.5:
+                            # O ciclo anterior já teria acabado entre as duas leituras e arrancou outro
+                            # (uma máquina a trabalhar não aceita um novo cliente): fecha o antigo e abre um novo.
+                            fim = parse(antes) + timedelta(minutes=ultimo)
+                            novos.append(_ciclo_fechado(loja, m, ant, aberto, fim, precos))
+                            aberto, inicial, extra, prolong = iso(agora), resto, 0, 0
+                        else:  # ainda havia tempo: acrescentaram tempo (prolongamento)
+                            extra += round(resto - esperado)
+                            prolong += 1
                 if inicial is None and resto is not None:
                     inicial = resto
             else:
@@ -271,23 +297,7 @@ def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: 
                      ciclo_prolongamentos=prolong, ciclo_ultimo_resto=resto if resto is not None else ant.get("ciclo_ultimo_resto"))
         elif estado in ("disponivel", "concluido"):
             if aberto:
-                minutos = round((agora - parse(aberto)).total_seconds() / 60)
-                pagos = (ant.get("ciclo_min_iniciais") or 0) + (ant.get("ciclo_min_extra") or 0)
-                novos.append(
-                    {
-                        "loja": loja["nome"],
-                        "cidade": loja["cidade"],
-                        "maquina": m["numero"],
-                        "tipo": m["tipo"],
-                        "iniciado_em": aberto,
-                        "concluido_em": iso(agora),
-                        "duracao_min": minutos,
-                        "minutos_pagos": pagos or "",
-                        "prolongamentos": ant.get("ciclo_prolongamentos") or 0,
-                        "modelo": m.get("modelo") or "",
-                        "receita_eur": receita_ciclo(precos, loja["nome"], m["tipo"], m.get("modelo"), pagos) if pagos or m["tipo"] == "lavadora" else None,
-                    }
-                )
+                novos.append(_ciclo_fechado(loja, m, ant, aberto, agora, precos))
             m["ciclo_iniciado_em"] = None
         elif estado == "fora_servico":
             m["ciclo_iniciado_em"] = None  # ciclo interrompido: não conta
