@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-28T15:44:27Z",
+ "gerado_em": "2026-12-28T15:54:27Z",
  "fonte": "speedqueen",
  "lojas": [
   {
@@ -7,7 +7,7 @@
    "cidade": "Silves",
    "ok": true,
    "erro": null,
-   "atualizado_em": "2026-12-28T15:44:27Z",
+   "atualizado_em": "2026-12-28T15:54:27Z",
    "maquinas": [
     {
      "numero": "W1",
@@ -18,7 +18,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "W2",
@@ -29,7 +29,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "W3",
@@ -40,7 +40,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "W4",
@@ -51,7 +51,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "D5",
@@ -62,7 +62,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "D6",
@@ -73,7 +73,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "D7",
@@ -84,7 +84,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "D8",
@@ -95,7 +95,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     }
    ]
   },
@@ -104,7 +104,7 @@
    "cidade": "Albufeira",
    "ok": true,
    "erro": null,
-   "atualizado_em": "2026-12-28T15:44:27Z",
+   "atualizado_em": "2026-12-28T15:54:27Z",
    "maquinas": [
     {
      "numero": "W1",
@@ -115,7 +115,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "W2",
@@ -126,7 +126,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "W3",
@@ -137,7 +137,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "W4",
@@ -148,7 +148,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "D5",
@@ -156,11 +156,11 @@
      "estado": "em_uso",
      "estado_api": "IN_USE",
      "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": 20,
+     "tempo_restante_min": 11,
      "ciclo_iniciado_em": "2026-12-28T15:44:27Z",
      "ciclo_pago": true,
-     "ciclo_ultimo_resto": 20,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ciclo_ultimo_resto": 11,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "D6",
@@ -171,467 +171,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D7",
-     "tipo": "secadora",
-     "estado": "em_uso",
-     "estado_api": "IN_USE",
-     "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": 15,
-     "ciclo_iniciado_em": "2026-12-28T15:44:27Z",
-     "ciclo_pago": true,
-     "ciclo_ultimo_resto": 15,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D8",
-     "tipo": "secadora",
-     "estado": "em_uso",
-     "estado_api": "IN_USE",
-     "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": 9,
-     "ciclo_iniciado_em": "2026-12-28T15:34:27Z",
-     "ciclo_pago": true,
-     "ciclo_ultimo_resto": 9,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    }
-   ]
-  },
-  {
-   "nome": "Corcovada",
-   "cidade": "Albufeira",
-   "ok": true,
-   "erro": null,
-   "atualizado_em": "2026-12-28T15:44:27Z",
-   "maquinas": [
-    {
-     "numero": "W1",
-     "tipo": "lavadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
-     "modelo": "SY180U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "W2",
-     "tipo": "lavadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
-     "modelo": "SY180U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "W3",
-     "tipo": "lavadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
-     "modelo": "SY135U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "W4",
-     "tipo": "lavadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
-     "modelo": "SY105U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "W5",
-     "tipo": "lavadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
-     "modelo": "SY80U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "W6",
-     "tipo": "lavadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
-     "modelo": "SY80U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "W7",
-     "tipo": "lavadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
-     "modelo": "SY80U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D8",
-     "tipo": "secadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
-     "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D9",
-     "tipo": "secadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
-     "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D10",
-     "tipo": "secadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
-     "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D11",
-     "tipo": "secadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
-     "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D12",
-     "tipo": "secadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
-     "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D13",
-     "tipo": "secadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
-     "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    }
-   ]
-  },
-  {
-   "nome": "Loulé",
-   "cidade": "Loulé",
-   "ok": true,
-   "erro": null,
-   "atualizado_em": "2026-12-28T15:44:27Z",
-   "maquinas": [
-    {
-     "numero": "W3",
-     "tipo": "lavadora",
-     "estado": "fora_servico",
-     "estado_api": "UNAVAILABLE",
-     "modelo": "SY180U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "W4",
-     "tipo": "lavadora",
-     "estado": "fora_servico",
-     "estado_api": "UNAVAILABLE",
-     "modelo": "SY135U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "W5",
-     "tipo": "lavadora",
-     "estado": "fora_servico",
-     "estado_api": "UNAVAILABLE",
-     "modelo": "SY105U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "W6",
-     "tipo": "lavadora",
-     "estado": "fora_servico",
-     "estado_api": "UNAVAILABLE",
-     "modelo": "SY105U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "W7",
-     "tipo": "lavadora",
-     "estado": "fora_servico",
-     "estado_api": "UNAVAILABLE",
-     "modelo": "SY80U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "W8",
-     "tipo": "lavadora",
-     "estado": "fora_servico",
-     "estado_api": "UNAVAILABLE",
-     "modelo": "SY80U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "W250",
-     "tipo": "lavadora",
-     "estado": "fora_servico",
-     "estado_api": "UNAVAILABLE",
-     "modelo": "Frontload Washer",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D9",
-     "tipo": "secadora",
-     "estado": "fora_servico",
-     "estado_api": "UNAVAILABLE",
-     "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D10",
-     "tipo": "secadora",
-     "estado": "fora_servico",
-     "estado_api": "UNAVAILABLE",
-     "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D11",
-     "tipo": "secadora",
-     "estado": "fora_servico",
-     "estado_api": "UNAVAILABLE",
-     "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D12",
-     "tipo": "secadora",
-     "estado": "fora_servico",
-     "estado_api": "UNAVAILABLE",
-     "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D13",
-     "tipo": "secadora",
-     "estado": "fora_servico",
-     "estado_api": "UNAVAILABLE",
-     "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D14",
-     "tipo": "secadora",
-     "estado": "fora_servico",
-     "estado_api": "UNAVAILABLE",
-     "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D15",
-     "tipo": "secadora",
-     "estado": "fora_servico",
-     "estado_api": "UNAVAILABLE",
-     "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D16",
-     "tipo": "secadora",
-     "estado": "fora_servico",
-     "estado_api": "UNAVAILABLE",
-     "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D17",
-     "tipo": "secadora",
-     "estado": "fora_servico",
-     "estado_api": "UNAVAILABLE",
-     "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D18",
-     "tipo": "secadora",
-     "estado": "fora_servico",
-     "estado_api": "UNAVAILABLE",
-     "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D250",
-     "tipo": "secadora",
-     "estado": "fora_servico",
-     "estado_api": "UNAVAILABLE",
-     "modelo": "Stack Dryer",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    }
-   ]
-  },
-  {
-   "nome": "Residence",
-   "cidade": "Albufeira",
-   "ok": true,
-   "erro": null,
-   "atualizado_em": "2026-12-28T15:44:27Z",
-   "maquinas": [
-    {
-     "numero": "W1",
-     "tipo": "lavadora",
-     "estado": "em_uso",
-     "estado_api": "IN_USE",
-     "modelo": "SY180U",
-     "tempo_restante_min": 0,
-     "ciclo_iniciado_em": "2026-12-28T15:44:27Z",
-     "ciclo_pago": true,
-     "ciclo_ultimo_resto": null,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "W2",
-     "tipo": "lavadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
-     "modelo": "SY135U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "W3",
-     "tipo": "lavadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
-     "modelo": "SY105U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "W4",
-     "tipo": "lavadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
-     "modelo": "SY80U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "W5",
-     "tipo": "lavadora",
-     "estado": "em_uso",
-     "estado_api": "IN_USE",
-     "modelo": "Frontload Washer",
-     "tempo_restante_min": 42,
-     "ciclo_iniciado_em": "2026-12-28T15:44:27Z",
-     "ciclo_pago": true,
-     "ciclo_ultimo_resto": 42,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D6",
-     "tipo": "secadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
-     "modelo": "Stack Dryer",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "D7",
@@ -643,7 +183,7 @@
      "ciclo_iniciado_em": "2026-12-28T15:44:27Z",
      "ciclo_pago": true,
      "ciclo_ultimo_resto": 6,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "D8",
@@ -654,86 +194,41 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D9",
-     "tipo": "secadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
-     "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D10",
-     "tipo": "secadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
-     "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     }
    ]
   },
   {
-   "nome": "Bela Vista",
+   "nome": "Corcovada",
    "cidade": "Albufeira",
    "ok": true,
    "erro": null,
-   "atualizado_em": "2026-12-28T15:44:27Z",
+   "atualizado_em": "2026-12-28T15:54:27Z",
    "maquinas": [
     {
      "numero": "W1",
      "tipo": "lavadora",
      "estado": "disponivel",
      "estado_api": "AVAILABLE",
-     "modelo": "SY80U",
+     "modelo": "SY180U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "W2",
      "tipo": "lavadora",
      "estado": "disponivel",
      "estado_api": "AVAILABLE",
-     "modelo": "SY80U",
+     "modelo": "SY180U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "W3",
-     "tipo": "lavadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
-     "modelo": "SY80U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "W4",
-     "tipo": "lavadora",
-     "estado": "em_uso",
-     "estado_api": "IN_USE",
-     "modelo": "SY105U",
-     "tempo_restante_min": 15,
-     "ciclo_iniciado_em": "2026-12-28T15:24:27Z",
-     "ciclo_pago": true,
-     "ciclo_ultimo_resto": 15,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "W5",
      "tipo": "lavadora",
      "estado": "disponivel",
      "estado_api": "AVAILABLE",
@@ -741,30 +236,51 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "W4",
+     "tipo": "lavadora",
+     "estado": "desconhecido",
+     "estado_api": "NETWORK_ERROR",
+     "modelo": "SY105U",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "W5",
+     "tipo": "lavadora",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
+     "modelo": "SY80U",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "W6",
      "tipo": "lavadora",
-     "estado": "em_uso",
-     "estado_api": "IN_USE",
-     "modelo": "SY180U",
-     "tempo_restante_min": 17,
-     "ciclo_iniciado_em": "2026-12-28T15:24:27Z",
-     "ciclo_pago": true,
-     "ciclo_ultimo_resto": 17,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
-    },
-    {
-     "numero": "D7",
-     "tipo": "secadora",
      "estado": "disponivel",
      "estado_api": "AVAILABLE",
-     "modelo": "Tumbler 14 kg. Stack",
+     "modelo": "SY80U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "W7",
+     "tipo": "lavadora",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
+     "modelo": "SY80U",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "D8",
@@ -772,11 +288,11 @@
      "estado": "em_uso",
      "estado_api": "IN_USE",
      "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": 2,
-     "ciclo_iniciado_em": "2026-12-28T15:34:27Z",
+     "tempo_restante_min": 24,
+     "ciclo_iniciado_em": "2026-12-28T15:54:27Z",
      "ciclo_pago": true,
-     "ciclo_ultimo_resto": 2,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ciclo_ultimo_resto": 24,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "D9",
@@ -787,19 +303,18 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "D10",
      "tipo": "secadora",
-     "estado": "em_uso",
-     "estado_api": "IN_USE",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
      "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": 1,
-     "ciclo_iniciado_em": "2026-12-28T15:34:27Z",
-     "ciclo_pago": true,
-     "ciclo_ultimo_resto": 1,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "D11",
@@ -810,7 +325,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     },
     {
      "numero": "D12",
@@ -821,7 +336,490 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-28T15:44:27Z"
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D13",
+     "tipo": "secadora",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    }
+   ]
+  },
+  {
+   "nome": "Loulé",
+   "cidade": "Loulé",
+   "ok": true,
+   "erro": null,
+   "atualizado_em": "2026-12-28T15:54:27Z",
+   "maquinas": [
+    {
+     "numero": "W3",
+     "tipo": "lavadora",
+     "estado": "fora_servico",
+     "estado_api": "UNAVAILABLE",
+     "modelo": "SY180U",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "W4",
+     "tipo": "lavadora",
+     "estado": "fora_servico",
+     "estado_api": "UNAVAILABLE",
+     "modelo": "SY135U",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "W5",
+     "tipo": "lavadora",
+     "estado": "fora_servico",
+     "estado_api": "UNAVAILABLE",
+     "modelo": "SY105U",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "W6",
+     "tipo": "lavadora",
+     "estado": "fora_servico",
+     "estado_api": "UNAVAILABLE",
+     "modelo": "SY105U",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "W7",
+     "tipo": "lavadora",
+     "estado": "fora_servico",
+     "estado_api": "UNAVAILABLE",
+     "modelo": "SY80U",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "W8",
+     "tipo": "lavadora",
+     "estado": "fora_servico",
+     "estado_api": "UNAVAILABLE",
+     "modelo": "SY80U",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "W250",
+     "tipo": "lavadora",
+     "estado": "fora_servico",
+     "estado_api": "UNAVAILABLE",
+     "modelo": "Frontload Washer",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D9",
+     "tipo": "secadora",
+     "estado": "fora_servico",
+     "estado_api": "UNAVAILABLE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D10",
+     "tipo": "secadora",
+     "estado": "fora_servico",
+     "estado_api": "UNAVAILABLE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D11",
+     "tipo": "secadora",
+     "estado": "fora_servico",
+     "estado_api": "UNAVAILABLE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D12",
+     "tipo": "secadora",
+     "estado": "fora_servico",
+     "estado_api": "UNAVAILABLE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D13",
+     "tipo": "secadora",
+     "estado": "fora_servico",
+     "estado_api": "UNAVAILABLE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D14",
+     "tipo": "secadora",
+     "estado": "fora_servico",
+     "estado_api": "UNAVAILABLE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D15",
+     "tipo": "secadora",
+     "estado": "fora_servico",
+     "estado_api": "UNAVAILABLE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D16",
+     "tipo": "secadora",
+     "estado": "fora_servico",
+     "estado_api": "UNAVAILABLE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D17",
+     "tipo": "secadora",
+     "estado": "fora_servico",
+     "estado_api": "UNAVAILABLE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D18",
+     "tipo": "secadora",
+     "estado": "fora_servico",
+     "estado_api": "UNAVAILABLE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D250",
+     "tipo": "secadora",
+     "estado": "fora_servico",
+     "estado_api": "UNAVAILABLE",
+     "modelo": "Stack Dryer",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    }
+   ]
+  },
+  {
+   "nome": "Residence",
+   "cidade": "Albufeira",
+   "ok": true,
+   "erro": null,
+   "atualizado_em": "2026-12-28T15:54:27Z",
+   "maquinas": [
+    {
+     "numero": "W1",
+     "tipo": "lavadora",
+     "estado": "em_uso",
+     "estado_api": "IN_USE",
+     "modelo": "SY180U",
+     "tempo_restante_min": 28,
+     "ciclo_iniciado_em": "2026-12-28T15:44:27Z",
+     "ciclo_pago": true,
+     "ciclo_ultimo_resto": 28,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "W2",
+     "tipo": "lavadora",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
+     "modelo": "SY135U",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "W3",
+     "tipo": "lavadora",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
+     "modelo": "SY105U",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "W4",
+     "tipo": "lavadora",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
+     "modelo": "SY80U",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "W5",
+     "tipo": "lavadora",
+     "estado": "em_uso",
+     "estado_api": "IN_USE",
+     "modelo": "Frontload Washer",
+     "tempo_restante_min": 32,
+     "ciclo_iniciado_em": "2026-12-28T15:44:27Z",
+     "ciclo_pago": true,
+     "ciclo_ultimo_resto": 32,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D6",
+     "tipo": "secadora",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
+     "modelo": "Stack Dryer",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D7",
+     "tipo": "secadora",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D8",
+     "tipo": "secadora",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D9",
+     "tipo": "secadora",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D10",
+     "tipo": "secadora",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    }
+   ]
+  },
+  {
+   "nome": "Bela Vista",
+   "cidade": "Albufeira",
+   "ok": true,
+   "erro": null,
+   "atualizado_em": "2026-12-28T15:54:27Z",
+   "maquinas": [
+    {
+     "numero": "W1",
+     "tipo": "lavadora",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
+     "modelo": "SY80U",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "W2",
+     "tipo": "lavadora",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
+     "modelo": "SY80U",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "W3",
+     "tipo": "lavadora",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
+     "modelo": "SY80U",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "W4",
+     "tipo": "lavadora",
+     "estado": "em_uso",
+     "estado_api": "IN_USE",
+     "modelo": "SY105U",
+     "tempo_restante_min": 7,
+     "ciclo_iniciado_em": "2026-12-28T15:24:27Z",
+     "ciclo_pago": true,
+     "ciclo_ultimo_resto": 7,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "W5",
+     "tipo": "lavadora",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
+     "modelo": "SY135U",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "W6",
+     "tipo": "lavadora",
+     "estado": "em_uso",
+     "estado_api": "IN_USE",
+     "modelo": "SY180U",
+     "tempo_restante_min": 8,
+     "ciclo_iniciado_em": "2026-12-28T15:24:27Z",
+     "ciclo_pago": true,
+     "ciclo_ultimo_resto": 8,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D7",
+     "tipo": "secadora",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D8",
+     "tipo": "secadora",
+     "estado": "em_uso",
+     "estado_api": "IN_USE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": 10,
+     "ciclo_iniciado_em": "2026-12-28T15:54:27Z",
+     "ciclo_pago": true,
+     "ciclo_ultimo_resto": 10,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D9",
+     "tipo": "secadora",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D10",
+     "tipo": "secadora",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D11",
+     "tipo": "secadora",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
+    },
+    {
+     "numero": "D12",
+     "tipo": "secadora",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
+     "modelo": "Tumbler 14 kg. Stack",
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-28T15:54:27Z"
     }
    ]
   }
