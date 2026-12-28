@@ -33,8 +33,11 @@ jobs:
           git config user.name "recolha-bot"
           git config user.email "recolha-bot@users.noreply.github.com"
           fim=$(( $(date +%s) + 5*3600 + 30*60 ))
-          proxima=$(date +%s)
+          # leituras alinhadas ao relógio: :00, :10, :20... (mais ~5 s)
+          proxima=$(( ( $(date +%s) / 600 + 1 ) * 600 + 5 ))
           while true; do
+            agora=$(date +%s)
+            [ $proxima -gt $agora ] && sleep $(( proxima - agora ))
             python3 collector.py || echo "A recolha falhou nesta leitura"
             git add data
             if ! git diff --cached --quiet; then
@@ -44,7 +47,7 @@ jobs:
             proxima=$(( proxima + 600 ))
             agora=$(date +%s)
             [ $proxima -gt $fim ] && break
-            [ $proxima -gt $agora ] && sleep $(( proxima - agora )) || proxima=$agora
+            [ $proxima -le $agora ] && proxima=$(( ( agora / 600 + 1 ) * 600 + 5 ))
           done
           # volta a lançar-se: fica em fila e arranca quando esta terminar
           gh workflow run recolha.yml --ref "${GITHUB_REF_NAME}" || echo "Não consegui relançar; o agendamento horário retoma"
