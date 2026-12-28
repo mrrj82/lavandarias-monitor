@@ -504,7 +504,7 @@ function periodo() {
   if (S.per === 'dia') return {ini: hoje, fim: hoje, rot: `hoje, ${fmtD(hoje)}`};
   if (S.per === 'semana') {
     const d = new Date(hoje + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7);
-    const ini = d.toISOString().slice(0, 10); return {ini, fim: hoje, rot: `semana desde ${fmtD(ini)}`};
+    const ini = d.toISOString().slice(0, 10); d.setUTCDate(d.getUTCDate() + 6); const fim = d.toISOString().slice(0, 10); return {ini, fim, rot: `semana de ${fmtD(ini)} a ${fmtD(fim)}`};
   }
   if (S.per === 'ano') return {ini: ano + '-01-01', fim: ano + '-12-31', rot: ano};
   return {ini: S.mes + '-01', fim: S.mes + '-31', rot: nomeMes(S.mes)};
