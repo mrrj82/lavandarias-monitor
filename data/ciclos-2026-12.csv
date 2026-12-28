@@ -1,0 +1,4 @@
+loja,cidade,maquina,tipo,iniciado_em,concluido_em,duracao_min,minutos_pagos,prolongamentos,modelo,receita_eur
+Guia,Albufeira,W2,lavadora,2026-12-28T08:34:00Z,2026-12-28T09:04:00Z,30,27,1,SY105U,5.5
+Guia,Albufeira,W3,lavadora,2026-12-28T08:34:00Z,2026-12-28T09:03:00Z,29,29,1,SY135U,7.5
+Guia,Albufeira,W4,lavadora,2026-12-28T08:34:00Z,2026-12-28T09:02:00Z,28,27,1,SY180U,8.5
