@@ -250,7 +250,8 @@ tfoot td{font-weight:600;border-bottom:0}
   <div class="tiles" id="kpis"></div>
   <div class="card">
     <div class="cab2">
-      <h2>Lavagens e secagens por dia</h2>
+      <h2>Lavagens e secagens por loja <span class="sub" id="per-nota"></span></h2>
+      <label class="sub">Período <select id="f-per"><option value="dia">Dia</option><option value="semana">Semana</option><option value="mes">Mês</option><option value="ano">Ano</option></select></label>
       <ul class="leg">
         <li><span class="sw" style="background:var(--s1)"></span>Lavagens</li>
         <li><span class="sw" style="background:var(--s2)"></span>Secagens</li>
@@ -301,7 +302,7 @@ const rnd = n => Math.floor(Math.random() * n);
 
 const ESTADOS = {disponivel: 'Livre', em_uso: 'Em uso', concluido: 'Ciclo terminado', fora_servico: 'Fora de serviço', desconhecido: 'Sem leitura'};
 const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-const S = {latest: null, resumo: [], ocupDia: [], ocupHora: [], tipo: '', demo: false, aba: 'agora', mes: '', loja: '', q: '', estado: 'todas', verTabela: false, dias: []};
+const S = {latest: null, resumo: [], ocupDia: [], ocupHora: [], tipo: '', demo: false, aba: 'agora', mes: '', loja: '', q: '', estado: 'todas', verTabela: false, per: 'mes', dias: []};
 
 /* ---------- dados de demonstração (só quando não há data/latest.json) ---------- */
 const CIDADES = ['Albufeira','Lisboa','Porto','Faro','Coimbra','Braga','Setúbal','Évora','Aveiro','Leiria','Portimão','Viseu','Guimarães','Cascais','Sintra','Loulé','Lagos','Tavira','Almada','Oeiras','Amadora','Funchal'];
@@ -498,10 +499,24 @@ function escala(max) {
   return {top: Math.ceil(max / step) * step, step};
 }
 function arred(x, y, w, hh, r) { r = Math.min(r, hh, w / 2); return `M${x},${y + hh}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + hh}Z`; }
+function periodo() {
+  const hoje = hojeStr(), ano = S.mes.slice(0, 4), fmtD = d => `${d.slice(8)}/${d.slice(5, 7)}`;
+  if (S.per === 'dia') return {ini: hoje, fim: hoje, rot: `hoje, ${fmtD(hoje)}`};
+  if (S.per === 'semana') {
+    const d = new Date(hoje + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7);
+    const ini = d.toISOString().slice(0, 10); return {ini, fim: hoje, rot: `semana desde ${fmtD(ini)}`};
+  }
+  if (S.per === 'ano') return {ini: ano + '-01-01', fim: ano + '-12-31', rot: ano};
+  return {ini: S.mes + '-01', fim: S.mes + '-31', rot: nomeMes(S.mes)};
+}
+function porLoja() {
+  const p = periodo(), mapa = new Map(listaLojas().map(n => [n, {nome: n, lav: 0, sec: 0, ms: 0, rec: 0}]));
+  S.resumo.forEach(r => { if (r.dia < p.ini || r.dia > p.fim) return; const o = mapa.get(r.loja); if (o) { o.lav += r.lav; o.sec += r.sec; o.ms += r.minS || 0; o.rec += r.rec || 0; } });
+  return {itens: [...mapa.values()], rot: p.rot};
+}
 function mostrarDica(x, cx, W) {
   const d = $('dica'); d.textContent = '';
-  const [, M] = S.mes.split('-').map(Number);
-  d.append(h('div', 'dt', `${x.d} de ${MESES[M - 1]}`));
+  d.append(h('div', 'dt', x.nome));
   [['var(--s1)', x.lav, 'lavagens'], ['var(--s2)', x.sec, 'secagens'], ['var(--ink2)', x.lav + x.sec, 'no total']].forEach(([c, v, n]) => {
     const l = h('div', 'lin'), k = h('span', 'ch'); k.style.background = c; l.append(k, h('strong', null, nf.format(v)), h('span', 'nm', n)); d.append(l);
   });
@@ -510,27 +525,26 @@ function mostrarDica(x, cx, W) {
 }
 function desenhar() {
   const box = $('chart'); box.textContent = ''; $('dica').hidden = true;
+  const {itens, rot} = porLoja(); $('per-nota').textContent = '· ' + rot;
   if (S.verTabela) return;
-  const W = Math.max(300, box.clientWidth || 640), H = 280, m = {l: 38, r: 6, t: 10, b: 26}, pw = W - m.l - m.r, ph = H - m.t - m.b;
-  const max = Math.max(0, ...S.dias.map(x => x.lav + x.sec));
-  if (max === 0) { box.append(h('p', 'vazio', 'Ainda não há ciclos registados neste mês.')); return; }
+  const W = Math.max(300, box.clientWidth || 640), H = 290, m = {l: 38, r: 6, t: 10, b: 42}, pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const max = Math.max(0, ...itens.map(x => x.lav + x.sec));
+  if (max === 0) { box.append(h('p', 'vazio', 'Ainda não há ciclos registados neste período.')); return; }
   const {top, step} = escala(max), Y = v => m.t + ph - v / top * ph;
-  const svg = sv('svg', {viewBox: `0 0 ${W} ${H}`, role: 'group', 'aria-label': 'Lavagens e secagens por dia'});
+  const svg = sv('svg', {viewBox: `0 0 ${W} ${H}`, role: 'group', 'aria-label': 'Lavagens e secagens por loja'});
   for (let v = 0; v <= top; v += step) {
     svg.append(sv('line', {x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: v === 0 ? 'base' : 'grelha'}));
     svg.append(sv('text', {x: m.l - 6, y: Y(v) + 4, 'text-anchor': 'end'}, nf.format(v)));
   }
-  const n = S.dias.length, slot = pw / n, bw = Math.min(24, Math.max(3, slot - 4)), base = m.t + ph;
-  const passo = slot >= 22 ? 1 : slot >= 12 ? 2 : 5;
-  S.dias.forEach((x, i) => {
+  const n = itens.length, slot = pw / n, bw = Math.min(48, Math.max(10, slot - 14)), base = m.t + ph;
+  itens.forEach((x, i) => {
     const cx = m.l + slot * (i + .5), x0 = cx - bw / 2;
-    const g = sv('g', {class: 'dia', tabindex: '0', role: 'img', 'aria-label': `${x.d} de ${nomeMes(S.mes)}: ${x.lav} lavagens, ${x.sec} secagens`});
+    const g = sv('g', {class: 'dia', tabindex: '0', role: 'img', 'aria-label': `${x.nome}: ${x.lav} lavagens, ${x.sec} secagens`});
     g.append(sv('rect', {class: 'hit', x: m.l + slot * i, y: m.t, width: slot, height: ph}));
     const hL = x.lav / top * ph, hS = x.sec / top * ph;
     if (x.lav > 0) g.append(sv('path', {class: 'seg', fill: 'var(--s1)', d: x.sec === 0 ? arred(x0, base - hL, bw, hL, 4) : `M${x0},${base}V${base - hL}H${x0 + bw}V${base}Z`}));
     if (x.sec > 0) g.append(sv('path', {class: 'seg', fill: 'var(--s2)', d: arred(x0, base - hL - hS, bw, x.lav > 0 ? Math.max(hS - 2, .5) : hS, 4)}));
-    const mostra = passo === 1 || (passo === 2 ? x.d % 2 === 1 : (x.d === 1 || x.d % 5 === 0));
-    if (mostra) svg.append(sv('text', {x: cx, y: H - 8, 'text-anchor': 'middle'}, String(x.d)));
+    x.nome.split(' ').slice(0, 2).forEach((p, k) => svg.append(sv('text', {x: cx, y: H - 24 + k * 13, 'text-anchor': 'middle'}, p)));
     const on = () => mostrarDica(x, cx, W), off = () => { $('dica').hidden = true; };
     g.addEventListener('pointerenter', on); g.addEventListener('pointermove', on); g.addEventListener('focus', on);
     g.addEventListener('pointerleave', off); g.addEventListener('blur', off);
@@ -547,7 +561,7 @@ function tabela(cols, linhas, rodape) {
 }
 function renderTabelas() {
   const td = $('tab-dias'); td.textContent = '';
-  td.append(tabela(['Dia', 'Lavagens', 'Secagens', 'Min. secados', 'Total', 'Receita lavagens', 'Receita secagens', 'Receita total'], S.dias.map(x => [`${String(x.d).padStart(2, '0')}/${S.mes.slice(5)}`, nf.format(x.lav), nf.format(x.sec), nf.format(x.ms || 0), nf.format(x.lav + x.sec), eur(x.rl), eur(x.rs), eur(x.rl + x.rs)])));
+  const pl = porLoja(); td.append(tabela(['Loja', 'Lavagens', 'Secagens', 'Total de ciclos', 'Min. secados', 'Receita total'], pl.itens.map(x => [x.nome, nf.format(x.lav), nf.format(x.sec), nf.format(x.lav + x.sec), nf.format(x.ms), eur(x.rec)])));
   const hoje = hojeStr(), mapa = new Map(), nomes = S.loja ? [S.loja] : listaLojas();
   const novo = () => ({lav: 0, sec: 0, hl: 0, hs: 0, rm: 0, rh: 0, nm: 0, rml: 0, rms: 0, rhl: 0, rhs: 0}); nomes.forEach(n => mapa.set(n, novo()));
   S.resumo.forEach(r => {
@@ -606,7 +620,7 @@ function renderCalor() {
   $('calor-nota').textContent = total ? `${S.loja || 'Todas as lojas'} · percentagem de máquinas em uso em cada hora, acumulada desde que a recolha começou. Quanto mais forte a cor, mais movimento.` : 'A recolher dados: o mapa começa a ficar útil ao fim de alguns dias.';
 }
 function renderAtividade() {
-  preencherFiltros(); calcularDias(); renderKpis(); renderTabelas(); renderComparacao(); renderCalor();
+  $('f-per').value = S.per; preencherFiltros(); calcularDias(); renderKpis(); renderTabelas(); renderComparacao(); renderCalor();
   $('chart').hidden = S.verTabela; $('tab-dias').hidden = !S.verTabela; $('btn-tab').textContent = S.verTabela ? 'Ver gráfico' : 'Ver tabela';
   desenhar();
 }
@@ -623,6 +637,7 @@ async function iniciar() {
   $('tab-agora').onclick = () => aba('agora'); $('tab-ativ').onclick = () => aba('ativ');
   $('f-q').oninput = e => { S.q = e.target.value; renderAgora(); };
   $('f-estado').onchange = e => { S.estado = e.target.value; renderAgora(); };
+  $('f-per').onchange = e => { S.per = e.target.value; renderAtividade(); };
   $('f-mes').onchange = e => { S.mes = e.target.value; renderAtividade(); };
   $('f-loja').onchange = e => { S.loja = e.target.value; renderAtividade(); };
   $('f-tipo').onchange = e => { S.tipo = e.target.value; renderCalor(); };
