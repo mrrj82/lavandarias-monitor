@@ -358,8 +358,8 @@ async function buscar(nome, json) {
   return null;
 }
 function paraResumo(linhas) {
-  const [cab, ...resto] = linhas, ix = n => cab.indexOf(n), iD = ix('dia'), iL = ix('loja'), iA = ix('lavagens'), iS = ix('secagens'), iR = ix('receita_eur'), iP = ix('ciclos_sem_preco'), iRL = ix('receita_lav_eur'), iRS = ix('receita_sec_eur');
-  return resto.filter(r => r.length > iS && r[iD]).map(r => ({dia: r[iD], loja: r[iL], lav: +r[iA] || 0, sec: +r[iS] || 0, rec: iR >= 0 ? +r[iR] || 0 : 0, recL: iRL >= 0 ? +r[iRL] || 0 : 0, recS: iRS >= 0 ? +r[iRS] || 0 : 0, semp: iP >= 0 ? +r[iP] || 0 : 0}));
+  const [cab, ...resto] = linhas, ix = n => cab.indexOf(n), iD = ix('dia'), iL = ix('loja'), iA = ix('lavagens'), iS = ix('secagens'), iR = ix('receita_eur'), iP = ix('ciclos_sem_preco'), iRL = ix('receita_lav_eur'), iRS = ix('receita_sec_eur'), iM = ix('min_secagem');
+  return resto.filter(r => r.length > iS && r[iD]).map(r => ({dia: r[iD], loja: r[iL], lav: +r[iA] || 0, sec: +r[iS] || 0, rec: iR >= 0 ? +r[iR] || 0 : 0, recL: iRL >= 0 ? +r[iRL] || 0 : 0, recS: iRS >= 0 ? +r[iRS] || 0 : 0, semp: iP >= 0 ? +r[iP] || 0 : 0, minS: iM >= 0 ? +r[iM] || 0 : 0}));
 }
 async function carregar() {
   const latest = await buscar('latest.json', true);
@@ -477,7 +477,7 @@ function preencherFiltros() {
 function calcularDias() {
   const [A, M] = S.mes.split('-').map(Number), n = new Date(Date.UTC(A, M, 0)).getUTCDate();
   S.dias = Array.from({length: n}, (_, i) => ({d: i + 1, dia: `${S.mes}-${String(i + 1).padStart(2, '0')}`, lav: 0, sec: 0, rl: 0, rs: 0}));
-  S.resumo.forEach(r => { if (r.mes !== S.mes || (S.loja && r.loja !== S.loja)) return; const x = S.dias[+r.dia.slice(8) - 1]; if (!x) return; x.lav += r.lav; x.sec += r.sec; x.rl += r.recL || 0; x.rs += r.recS || 0; });
+  S.resumo.forEach(r => { if (r.mes !== S.mes || (S.loja && r.loja !== S.loja)) return; const x = S.dias[+r.dia.slice(8) - 1]; if (!x) return; x.lav += r.lav; x.sec += r.sec; x.ms = (x.ms || 0) + (r.minS || 0); x.rl += r.recL || 0; x.rs += r.recS || 0; });
 }
 function renderKpis() {
   const lav = S.dias.reduce((a, x) => a + x.lav, 0), sec = S.dias.reduce((a, x) => a + x.sec, 0), hoje = hojeStr();
@@ -486,7 +486,7 @@ function renderKpis() {
   const k = $('kpis'); k.textContent = '';
   const t = (rot, txt) => { const e = h('div', 'tile'); e.append(h('div', 'rot', rot), h('div', 'val', txt)); return e; };
   const dm = S.resumo.filter(r => r.mes === S.mes && (!S.loja || r.loja === S.loja)), rec = dm.reduce((a, r) => a + (r.rec || 0), 0), semp = dm.reduce((a, r) => a + (r.semp || 0), 0);
-  k.append(t('Lavagens', nf.format(lav)), t('Secagens', nf.format(sec)), t('Total de ciclos', nf.format(lav + sec)), t('Média por dia', nf.format(Math.round(media * 10) / 10)));
+  k.append(t('Lavagens', nf.format(lav)), t('Secagens', nf.format(sec)), t('Total de ciclos', nf.format(lav + sec)), t('Minutos secados', nf.format(S.dias.reduce((a, x) => a + (x.ms || 0), 0))), t('Média por dia', nf.format(Math.round(media * 10) / 10)));
   const lj = S.latest.lojas.filter(l => !S.loja || l.nome === S.loja), nMaq = lj.reduce((a, l) => a + l.maquinas.length, 0);
   const recHoje = S.resumo.filter(r => r.dia === hoje && (!S.loja || r.loja === S.loja)).reduce((a, r) => a + (r.rec || 0), 0);
   k.append(t('Receita hoje por máquina', eur(nMaq ? recHoje / nMaq : 0)), t('Média diária por máquina (mês)', eur(nMaq && decorridos ? rec / decorridos / nMaq : 0)));
@@ -547,7 +547,7 @@ function tabela(cols, linhas, rodape) {
 }
 function renderTabelas() {
   const td = $('tab-dias'); td.textContent = '';
-  td.append(tabela(['Dia', 'Lavagens', 'Secagens', 'Total', 'Receita lavagens', 'Receita secagens', 'Receita total'], S.dias.map(x => [`${String(x.d).padStart(2, '0')}/${S.mes.slice(5)}`, nf.format(x.lav), nf.format(x.sec), nf.format(x.lav + x.sec), eur(x.rl), eur(x.rs), eur(x.rl + x.rs)])));
+  td.append(tabela(['Dia', 'Lavagens', 'Secagens', 'Min. secados', 'Total', 'Receita lavagens', 'Receita secagens', 'Receita total'], S.dias.map(x => [`${String(x.d).padStart(2, '0')}/${S.mes.slice(5)}`, nf.format(x.lav), nf.format(x.sec), nf.format(x.ms || 0), nf.format(x.lav + x.sec), eur(x.rl), eur(x.rs), eur(x.rl + x.rs)])));
   const hoje = hojeStr(), mapa = new Map(), nomes = S.loja ? [S.loja] : listaLojas();
   const novo = () => ({lav: 0, sec: 0, hl: 0, hs: 0, rm: 0, rh: 0, nm: 0, rml: 0, rms: 0, rhl: 0, rhs: 0}); nomes.forEach(n => mapa.set(n, novo()));
   S.resumo.forEach(r => {
@@ -571,12 +571,12 @@ function renderComparacao() {
   const lin = nomes.map(n => {
     const rs = S.resumo.filter(r => r.mes === S.mes && r.loja === n), od = S.ocupDia.filter(r => r.mes === S.mes && r.loja === n);
     const dias = new Set([...rs.map(r => r.dia), ...od.map(r => r.dia)]).size, soma = (a, c) => a.reduce((x, r) => x + (r[c] || 0), 0);
-    const lav = soma(rs, 'lav'), sec = soma(rs, 'sec'), rl = soma(rs, 'recL'), rsc = soma(rs, 'recS'), nl = nu(n, 'lavadora'), ns = nu(n, 'secadora');
+    const lav = soma(rs, 'lav'), sec = soma(rs, 'sec'), rl = soma(rs, 'recL'), rsc = soma(rs, 'recS'), ms = soma(rs, 'minS'), nl = nu(n, 'lavadora'), ns = nu(n, 'secadora');
     const uso = tp => { const a = od.filter(r => r.tipo === tp); return soma(a, 'leit') < 30 ? null : div(soma(a, 'uso'), soma(a, 'leit')); };
-    return [n, div(rl, nl * dias), div(rsc, ns * dias), uso('lavadora'), uso('secadora'), div(lav, nl * dias), div(sec, ns * dias), div(rl, lav), div(rsc, sec)];
+    return [n, div(rl, nl * dias), div(rsc, ns * dias), uso('lavadora'), uso('secadora'), div(lav, nl * dias), div(ms, ns * dias), div(rl, lav), div(rsc, ms / 10)];
   });
-  const fmt = [null, eur, eur, pct, pct, n1, n1, eur, eur];
-  const t = tabela(['Loja', 'Receita por lavadora por dia', 'Receita por secadora por dia', 'Utilização das lavadoras', 'Utilização das secadoras', 'Lavagens por lavadora por dia', 'Secagens por secadora por dia', 'Preço médio por lavagem', 'Preço médio por secagem'],
+  const fmt = [null, eur, eur, pct, pct, n1, v => nf.format(Math.round(v)), eur, eur];
+  const t = tabela(['Loja', 'Receita por lavadora por dia', 'Receita por secadora por dia', 'Utilização das lavadoras', 'Utilização das secadoras', 'Lavagens por lavadora por dia', 'Minutos secados por secadora por dia', 'Preço médio por lavagem', 'Receita por 10 min de secagem'],
     lin.map(r => r.map((v, i) => i === 0 ? v : v == null ? '—' : fmt[i](v))));
   for (let c = 1; c < 9; c++) {
     const vals = lin.map(r => r[c]).filter(v => v != null); if (vals.length < 2) continue;
