@@ -1,10 +1,15 @@
-loja,cidade,maquina,tipo,iniciado_em,concluido_em,duracao_min,minutos_pagos,prolongamentos,modelo,receita_eur
-Guia,Albufeira,W2,lavadora,2026-12-28T08:34:00Z,2026-12-28T09:04:00Z,30,27,1,SY105U,5.5
-Guia,Albufeira,W3,lavadora,2026-12-28T08:34:00Z,2026-12-28T09:03:00Z,29,29,1,SY135U,7.5
-Guia,Albufeira,W4,lavadora,2026-12-28T08:34:00Z,2026-12-28T09:02:00Z,28,27,1,SY180U,8.5
+loja,cidade,maquina,tipo,evento,registado_em,minutos_pagos,modelo,receita_eur
+Guia,Albufeira,W2,lavadora,inicio,2026-12-28T08:34:00Z,,SY105U,5.5
+Guia,Albufeira,W3,lavadora,inicio,2026-12-28T08:34:00Z,,SY135U,7.5
+Guia,Albufeira,W4,lavadora,inicio,2026-12-28T08:34:00Z,,SY180U,8.5
 Algoz,Silves,W3,lavadora,inicio,2026-12-28T08:54:00Z,,SY105U,6.0
 Guia,Albufeira,D5,secadora,inicio,2026-12-28T09:14:00Z,30,Tumbler 14 kg. Stack,4.5
 Guia,Albufeira,D8,secadora,inicio,2026-12-28T09:14:00Z,30,Tumbler 14 kg. Stack,4.5
 Bela Vista,Albufeira,W3,lavadora,inicio,2026-12-28T09:04:00Z,,SY80U,4.5
-Bela Vista,Albufeira,W3,lavadora,inicio,2026-12-28T09:14:00Z,,SY80U,4.5
 Bela Vista,Albufeira,W6,lavadora,inicio,2026-12-28T08:54:00Z,,SY180U,8.5
+Algoz,Silves,W1,lavadora,inicio,2026-12-28T09:34:00Z,,SY180U,9.0
+Algoz,Silves,W2,lavadora,inicio,2026-12-28T09:34:00Z,,SY135U,8.0
+Algoz,Silves,W4,lavadora,inicio,2026-12-28T08:34:00Z,,SY80U,5.0
+Corcovada,Albufeira,W1,lavadora,inicio,2026-12-28T09:34:00Z,,SY180U,9.0
+Corcovada,Albufeira,W2,lavadora,inicio,2026-12-28T09:34:00Z,,SY180U,9.0
+Corcovada,Albufeira,W3,lavadora,inicio,2026-12-28T09:34:00Z,,SY135U,8.0
