@@ -1,25 +1,169 @@
 loja,tipo,dia_semana,hora,leituras,uso
-Algoz,lavadora,0,11,8,0
-Algoz,lavadora,0,12,8,1
-Algoz,secadora,0,11,8,1
-Algoz,secadora,0,12,8,0
-Bela Vista,lavadora,0,11,12,0
-Bela Vista,lavadora,0,12,12,0
-Bela Vista,secadora,0,11,12,1
-Bela Vista,secadora,0,12,12,0
-Corcovada,lavadora,0,11,14,5
-Corcovada,lavadora,0,12,14,12
-Corcovada,secadora,0,11,12,0
-Corcovada,secadora,0,12,12,0
-Guia,lavadora,0,11,8,1
-Guia,lavadora,0,12,8,0
-Guia,secadora,0,11,8,0
-Guia,secadora,0,12,8,0
-Loulé,lavadora,0,11,14,0
-Loulé,lavadora,0,12,14,1
-Loulé,secadora,0,11,22,5
-Loulé,secadora,0,12,22,4
-Residence,lavadora,0,11,10,2
-Residence,lavadora,0,12,10,4
-Residence,secadora,0,11,10,0
-Residence,secadora,0,12,10,2
+Algoz,lavadora,0,0,4,0
+Algoz,lavadora,0,1,4,0
+Algoz,lavadora,0,2,4,0
+Algoz,lavadora,0,3,8,0
+Algoz,lavadora,0,4,4,0
+Algoz,lavadora,0,5,4,0
+Algoz,lavadora,0,6,4,0
+Algoz,lavadora,0,8,16,4
+Algoz,lavadora,0,9,21,13
+Algoz,lavadora,0,10,24,15
+Algoz,lavadora,0,11,24,5
+Algoz,lavadora,0,12,12,4
+Algoz,lavadora,6,22,20,0
+Algoz,lavadora,6,23,8,0
+Algoz,secadora,0,0,4,0
+Algoz,secadora,0,1,4,0
+Algoz,secadora,0,2,4,0
+Algoz,secadora,0,3,8,0
+Algoz,secadora,0,4,4,0
+Algoz,secadora,0,5,4,0
+Algoz,secadora,0,6,4,0
+Algoz,secadora,0,8,16,0
+Algoz,secadora,0,9,24,2
+Algoz,secadora,0,10,24,4
+Algoz,secadora,0,11,24,5
+Algoz,secadora,0,12,12,0
+Algoz,secadora,6,22,20,0
+Algoz,secadora,6,23,8,0
+Bela Vista,lavadora,0,0,6,0
+Bela Vista,lavadora,0,1,6,0
+Bela Vista,lavadora,0,2,6,0
+Bela Vista,lavadora,0,3,12,0
+Bela Vista,lavadora,0,4,6,0
+Bela Vista,lavadora,0,5,6,0
+Bela Vista,lavadora,0,6,6,0
+Bela Vista,lavadora,0,8,24,1
+Bela Vista,lavadora,0,9,35,8
+Bela Vista,lavadora,0,10,36,7
+Bela Vista,lavadora,0,11,36,2
+Bela Vista,lavadora,0,12,18,0
+Bela Vista,lavadora,6,22,12,0
+Bela Vista,lavadora,6,23,12,0
+Bela Vista,secadora,0,0,6,0
+Bela Vista,secadora,0,1,6,0
+Bela Vista,secadora,0,2,6,0
+Bela Vista,secadora,0,3,12,0
+Bela Vista,secadora,0,4,6,0
+Bela Vista,secadora,0,5,6,0
+Bela Vista,secadora,0,6,6,0
+Bela Vista,secadora,0,8,24,0
+Bela Vista,secadora,0,9,36,2
+Bela Vista,secadora,0,10,36,3
+Bela Vista,secadora,0,11,36,5
+Bela Vista,secadora,0,12,18,0
+Bela Vista,secadora,6,22,12,0
+Bela Vista,secadora,6,23,12,0
+Corcovada,lavadora,0,0,7,0
+Corcovada,lavadora,0,1,7,0
+Corcovada,lavadora,0,2,7,0
+Corcovada,lavadora,0,3,14,0
+Corcovada,lavadora,0,4,7,0
+Corcovada,lavadora,0,5,7,0
+Corcovada,lavadora,0,6,7,0
+Corcovada,lavadora,0,8,27,0
+Corcovada,lavadora,0,9,42,9
+Corcovada,lavadora,0,10,41,11
+Corcovada,lavadora,0,11,42,9
+Corcovada,lavadora,0,12,21,17
+Corcovada,lavadora,6,22,21,0
+Corcovada,lavadora,6,23,14,0
+Corcovada,secadora,0,0,6,0
+Corcovada,secadora,0,1,6,0
+Corcovada,secadora,0,2,6,0
+Corcovada,secadora,0,3,12,0
+Corcovada,secadora,0,4,6,0
+Corcovada,secadora,0,5,6,0
+Corcovada,secadora,0,6,6,0
+Corcovada,secadora,0,8,24,0
+Corcovada,secadora,0,9,36,0
+Corcovada,secadora,0,10,36,5
+Corcovada,secadora,0,11,36,1
+Corcovada,secadora,0,12,18,1
+Corcovada,secadora,6,22,18,0
+Corcovada,secadora,6,23,12,0
+Guia,lavadora,0,0,4,0
+Guia,lavadora,0,1,4,0
+Guia,lavadora,0,2,4,0
+Guia,lavadora,0,3,8,0
+Guia,lavadora,0,4,4,0
+Guia,lavadora,0,5,4,0
+Guia,lavadora,0,6,4,0
+Guia,lavadora,0,8,16,9
+Guia,lavadora,0,9,24,2
+Guia,lavadora,0,10,24,4
+Guia,lavadora,0,11,24,4
+Guia,lavadora,0,12,12,1
+Guia,lavadora,6,22,24,0
+Guia,lavadora,6,23,8,0
+Guia,secadora,0,0,4,0
+Guia,secadora,0,1,4,0
+Guia,secadora,0,2,4,0
+Guia,secadora,0,3,8,0
+Guia,secadora,0,4,4,0
+Guia,secadora,0,5,4,0
+Guia,secadora,0,6,4,0
+Guia,secadora,0,8,16,0
+Guia,secadora,0,9,24,7
+Guia,secadora,0,10,24,5
+Guia,secadora,0,11,24,0
+Guia,secadora,0,12,12,0
+Guia,secadora,6,22,24,0
+Guia,secadora,6,23,8,0
+Loulé,lavadora,0,0,7,0
+Loulé,lavadora,0,1,7,0
+Loulé,lavadora,0,2,7,0
+Loulé,lavadora,0,3,14,0
+Loulé,lavadora,0,4,7,0
+Loulé,lavadora,0,5,7,0
+Loulé,lavadora,0,6,7,0
+Loulé,lavadora,0,8,28,0
+Loulé,lavadora,0,9,42,1
+Loulé,lavadora,0,10,42,13
+Loulé,lavadora,0,11,42,10
+Loulé,lavadora,0,12,21,2
+Loulé,lavadora,6,22,7,0
+Loulé,lavadora,6,23,14,0
+Loulé,secadora,0,0,11,0
+Loulé,secadora,0,1,11,0
+Loulé,secadora,0,2,11,0
+Loulé,secadora,0,3,22,0
+Loulé,secadora,0,4,11,0
+Loulé,secadora,0,5,11,0
+Loulé,secadora,0,6,11,0
+Loulé,secadora,0,8,44,0
+Loulé,secadora,0,9,66,0
+Loulé,secadora,0,10,66,3
+Loulé,secadora,0,11,66,12
+Loulé,secadora,0,12,33,5
+Loulé,secadora,6,22,11,0
+Loulé,secadora,6,23,22,0
+Residence,lavadora,0,0,5,0
+Residence,lavadora,0,1,5,0
+Residence,lavadora,0,2,5,0
+Residence,lavadora,0,3,10,0
+Residence,lavadora,0,4,5,0
+Residence,lavadora,0,5,5,0
+Residence,lavadora,0,6,5,0
+Residence,lavadora,0,8,20,0
+Residence,lavadora,0,9,30,1
+Residence,lavadora,0,10,30,8
+Residence,lavadora,0,11,30,2
+Residence,lavadora,0,12,15,8
+Residence,lavadora,6,22,15,0
+Residence,lavadora,6,23,10,0
+Residence,secadora,0,0,5,0
+Residence,secadora,0,1,5,0
+Residence,secadora,0,2,5,0
+Residence,secadora,0,3,10,0
+Residence,secadora,0,4,5,0
+Residence,secadora,0,5,5,0
+Residence,secadora,0,6,5,0
+Residence,secadora,0,8,20,0
+Residence,secadora,0,9,30,0
+Residence,secadora,0,10,30,3
+Residence,secadora,0,11,30,4
+Residence,secadora,0,12,15,3
+Residence,secadora,6,22,15,0
+Residence,secadora,6,23,10,0
