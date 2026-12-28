@@ -537,7 +537,7 @@ function renderTabelas() {
   const tot = lin.reduce((a, [, o]) => ({lav: a.lav + o.lav, sec: a.sec + o.sec, hl: a.hl + o.hl, hs: a.hs + o.hs, rm: a.rm + o.rm, rh: a.rh + o.rh, nm: a.nm + o.nm, rml: a.rml + o.rml, rms: a.rms + o.rms, rhl: a.rhl + o.rhl, rhs: a.rhs + o.rhs}), novo());
   const f = o => [nf.format(o.hl) + ' · ' + nf.format(o.hs), nf.format(o.lav), nf.format(o.sec), nf.format(o.lav + o.sec), eur(o.rhl), eur(o.rhs), eur(o.rh), eur(o.rml), eur(o.rms), eur(o.rm), eur(o.nm ? o.rh / o.nm : 0)];
   const tl = $('tab-lojas'); tl.textContent = '';
-  tl.append(tabela(['Loja', 'Hoje (lavagens · secagens)', 'Lavagens no mês', 'Secagens no mês', 'Total no mês', 'Hoje: lavagens', 'Hoje: secagens', 'Hoje: total', 'Mês: lavagens', 'Mês: secagens', 'Mês: total', 'Receita hoje por máquina'], lin.map(([n, o]) => [n, ...f(o)]), [S.loja ? 'Total' : 'Total da rede', ...f(tot)]));
+  tl.append(tabela(['Loja', 'Hoje (lavagens · secagens)', 'Lavagens no mês', 'Secagens no mês', 'Total no mês', 'Hoje: lavagens', 'Hoje: secagens', 'Hoje: total', 'Mês: lavagens', 'Mês: secagens', 'Mês: total', 'Receita hoje por máquina'], lin.map(([n, o]) => [n, ...f(o)]), [S.loja ? 'Total' : 'Total da rede', ...f(tot).map((v, i) => i >= 4 && i <= 9 ? '' : v)]));
 }
 function renderAtividade() {
   preencherFiltros(); calcularDias(); renderKpis(); renderTabelas();
