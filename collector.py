@@ -46,6 +46,8 @@ DATA = RAIZ / "data"
 LATEST = DATA / "latest.json"
 SUFIXO = "_simulado" if FONTE == "simulada" else ""
 RESUMO = DATA / f"resumo_diario{SUFIXO}.csv"
+OCUP_DIA = DATA / f"ocupacao_diaria{SUFIXO}.csv"
+OCUP_HORA = DATA / f"movimento_horario{SUFIXO}.csv"
 CAMPOS_RESUMO = ["dia", "loja", "lavagens", "secagens", "min_secagem", "receita_eur", "ciclos_sem_preco", "receita_lav_eur", "receita_sec_eur"]
 CAMPOS_CICLOS = ["loja", "cidade", "maquina", "tipo", "evento", "registado_em", "minutos_pagos", "modelo", "receita_eur"]
 FUSO = ZoneInfo("Europe/Lisbon")
@@ -474,6 +476,48 @@ def atualizar_resumo(novos: list[dict], sinal: int = 1) -> None:
     tmp.replace(RESUMO)
 
 
+def acumular_ocupacao(lojas_saida: list[dict], agora: datetime) -> None:
+    """Conta, a cada leitura, quantas máquinas há e quantas estão em uso (por loja e tipo).
+    ocupacao_diaria.csv: por dia. movimento_horario.csv: acumulado por dia da semana e hora (0 = segunda)."""
+    local = agora.astimezone(FUSO)
+    dia, dow, hora = local.strftime("%Y-%m-%d"), local.weekday(), local.hour
+    diaria: dict[tuple, list[int]] = {}
+    horaria: dict[tuple, list[int]] = {}
+    if OCUP_DIA.exists():
+        with OCUP_DIA.open(encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                diaria[(r["dia"], r["loja"], r["tipo"])] = [int(r["leituras"]), int(r["uso"]), int(r["fora"])]
+    if OCUP_HORA.exists():
+        with OCUP_HORA.open(encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                horaria[(r["loja"], r["tipo"], int(r["dia_semana"]), int(r["hora"]))] = [int(r["leituras"]), int(r["uso"])]
+    for l in lojas_saida:
+        if not l.get("ok"):
+            continue
+        for m in l["maquinas"]:
+            est, t = m["estado"], m["tipo"]
+            d = diaria.setdefault((dia, l["nome"], t), [0, 0, 0])
+            if est == "fora_servico":
+                d[2] += 1
+            elif est != "desconhecido":
+                h = horaria.setdefault((l["nome"], t, dow, hora), [0, 0])
+                d[0] += 1
+                h[0] += 1
+                if est == "em_uso":
+                    d[1] += 1
+                    h[1] += 1
+    for caminho, campos, linhas in (
+        (OCUP_DIA, ["dia", "loja", "tipo", "leituras", "uso", "fora"], [[k[0], k[1], k[2], *v] for k, v in sorted(diaria.items())]),
+        (OCUP_HORA, ["loja", "tipo", "dia_semana", "hora", "leituras", "uso"], [[k[0], k[1], k[2], k[3], *v] for k, v in sorted(horaria.items())]),
+    ):
+        tmp = caminho.with_suffix(".tmp")
+        with tmp.open("w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(campos)
+            w.writerows(linhas)
+        tmp.replace(caminho)
+
+
 # ---------------------------------------------------------------- recolha
 
 def recolher() -> int:
@@ -504,6 +548,7 @@ def recolher() -> int:
         lojas_saida.append(registo)
 
     escrever_json(LATEST, {"gerado_em": iso(agora), "fonte": FONTE, "lojas": lojas_saida})
+    acumular_ocupacao(lojas_saida, agora)
     aplicar_correcoes()
     acrescentar_ciclos(ciclos_novos)
     atualizar_resumo(ciclos_novos)
