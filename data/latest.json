@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-28T08:00:34Z",
+ "gerado_em": "2026-12-28T08:34:00Z",
  "fonte": "speedqueen",
  "lojas": [
   {
@@ -7,7 +7,7 @@
    "cidade": "Silves",
    "ok": true,
    "erro": null,
-   "atualizado_em": "2026-12-28T08:00:34Z",
+   "atualizado_em": "2026-12-28T08:34:00Z",
    "maquinas": [
     {
      "numero": "W1",
@@ -16,7 +16,7 @@
      "modelo": "SY180U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W2",
@@ -25,7 +25,7 @@
      "modelo": "SY135U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W3",
@@ -34,16 +34,20 @@
      "modelo": "SY105U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W4",
      "tipo": "lavadora",
-     "estado": "disponivel",
+     "estado": "em_uso",
      "modelo": "SY80U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "tempo_restante_min": 26,
+     "ciclo_iniciado_em": "2026-12-28T08:34:00Z",
+     "ciclo_min_iniciais": 26,
+     "ciclo_min_extra": 0,
+     "ciclo_prolongamentos": 0,
+     "ciclo_ultimo_resto": 26,
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D5",
@@ -52,7 +56,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D6",
@@ -61,7 +65,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D7",
@@ -70,7 +74,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D8",
@@ -79,7 +83,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     }
    ]
   },
@@ -88,7 +92,7 @@
    "cidade": "Albufeira",
    "ok": true,
    "erro": null,
-   "atualizado_em": "2026-12-28T08:00:34Z",
+   "atualizado_em": "2026-12-28T08:34:00Z",
    "maquinas": [
     {
      "numero": "W1",
@@ -97,34 +101,46 @@
      "modelo": "SY80U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W2",
      "tipo": "lavadora",
-     "estado": "disponivel",
+     "estado": "em_uso",
      "modelo": "SY105U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "tempo_restante_min": 24,
+     "ciclo_iniciado_em": "2026-12-28T08:34:00Z",
+     "ciclo_min_iniciais": 24,
+     "ciclo_min_extra": 0,
+     "ciclo_prolongamentos": 0,
+     "ciclo_ultimo_resto": 24,
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W3",
      "tipo": "lavadora",
-     "estado": "disponivel",
+     "estado": "em_uso",
      "modelo": "SY135U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "tempo_restante_min": 27,
+     "ciclo_iniciado_em": "2026-12-28T08:34:00Z",
+     "ciclo_min_iniciais": 27,
+     "ciclo_min_extra": 0,
+     "ciclo_prolongamentos": 0,
+     "ciclo_ultimo_resto": 27,
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W4",
      "tipo": "lavadora",
-     "estado": "disponivel",
+     "estado": "em_uso",
      "modelo": "SY180U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "tempo_restante_min": 25,
+     "ciclo_iniciado_em": "2026-12-28T08:34:00Z",
+     "ciclo_min_iniciais": 25,
+     "ciclo_min_extra": 0,
+     "ciclo_prolongamentos": 0,
+     "ciclo_ultimo_resto": 25,
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D5",
@@ -133,7 +149,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D6",
@@ -142,7 +158,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D7",
@@ -151,7 +167,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D8",
@@ -160,7 +176,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     }
    ]
   },
@@ -169,7 +185,7 @@
    "cidade": "Albufeira",
    "ok": true,
    "erro": null,
-   "atualizado_em": "2026-12-28T08:00:34Z",
+   "atualizado_em": "2026-12-28T08:34:00Z",
    "maquinas": [
     {
      "numero": "W1",
@@ -178,7 +194,7 @@
      "modelo": "SY180U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W2",
@@ -187,7 +203,7 @@
      "modelo": "SY180U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W3",
@@ -196,7 +212,7 @@
      "modelo": "SY135U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W4",
@@ -205,16 +221,16 @@
      "modelo": "SY105U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W5",
      "tipo": "lavadora",
-     "estado": "desconhecido",
+     "estado": "disponivel",
      "modelo": "SY80U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W6",
@@ -223,7 +239,7 @@
      "modelo": "SY80U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W7",
@@ -232,7 +248,7 @@
      "modelo": "SY80U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D8",
@@ -241,7 +257,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D9",
@@ -250,7 +266,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D10",
@@ -259,7 +275,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D11",
@@ -268,7 +284,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D12",
@@ -277,7 +293,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D13",
@@ -286,7 +302,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     }
    ]
   },
@@ -295,7 +311,7 @@
    "cidade": "Loulé",
    "ok": true,
    "erro": null,
-   "atualizado_em": "2026-12-28T08:00:34Z",
+   "atualizado_em": "2026-12-28T08:34:00Z",
    "maquinas": [
     {
      "numero": "W3",
@@ -304,7 +320,7 @@
      "modelo": "SY180U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W4",
@@ -313,7 +329,7 @@
      "modelo": "SY135U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W5",
@@ -322,7 +338,7 @@
      "modelo": "SY105U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W6",
@@ -331,7 +347,7 @@
      "modelo": "SY105U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W7",
@@ -340,7 +356,7 @@
      "modelo": "SY80U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W8",
@@ -349,7 +365,7 @@
      "modelo": "SY80U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W250",
@@ -358,7 +374,7 @@
      "modelo": "Frontload Washer",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D9",
@@ -367,7 +383,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D10",
@@ -376,7 +392,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D11",
@@ -385,7 +401,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D12",
@@ -394,7 +410,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D13",
@@ -403,7 +419,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D14",
@@ -412,7 +428,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D15",
@@ -421,7 +437,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D16",
@@ -430,7 +446,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D17",
@@ -439,7 +455,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D18",
@@ -448,7 +464,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D250",
@@ -457,7 +473,7 @@
      "modelo": "Stack Dryer",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     }
    ]
   },
@@ -466,7 +482,7 @@
    "cidade": "Albufeira",
    "ok": true,
    "erro": null,
-   "atualizado_em": "2026-12-28T08:00:34Z",
+   "atualizado_em": "2026-12-28T08:34:00Z",
    "maquinas": [
     {
      "numero": "W1",
@@ -475,7 +491,7 @@
      "modelo": "SY180U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W2",
@@ -484,7 +500,7 @@
      "modelo": "SY135U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W3",
@@ -493,7 +509,7 @@
      "modelo": "SY105U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W4",
@@ -502,7 +518,7 @@
      "modelo": "SY80U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W5",
@@ -511,7 +527,7 @@
      "modelo": "Frontload Washer",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D6",
@@ -520,7 +536,7 @@
      "modelo": "Stack Dryer",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D7",
@@ -529,7 +545,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D8",
@@ -538,7 +554,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D9",
@@ -547,7 +563,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D10",
@@ -556,7 +572,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     }
    ]
   },
@@ -565,7 +581,7 @@
    "cidade": "Albufeira",
    "ok": true,
    "erro": null,
-   "atualizado_em": "2026-12-28T08:00:34Z",
+   "atualizado_em": "2026-12-28T08:34:00Z",
    "maquinas": [
     {
      "numero": "W1",
@@ -574,7 +590,7 @@
      "modelo": "SY80U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W2",
@@ -583,7 +599,7 @@
      "modelo": "SY80U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W3",
@@ -592,7 +608,7 @@
      "modelo": "SY80U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W4",
@@ -601,7 +617,7 @@
      "modelo": "SY105U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W5",
@@ -610,7 +626,7 @@
      "modelo": "SY135U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "W6",
@@ -619,7 +635,7 @@
      "modelo": "SY180U",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D7",
@@ -628,7 +644,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D8",
@@ -637,7 +653,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D9",
@@ -646,7 +662,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D10",
@@ -655,7 +671,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D11",
@@ -664,7 +680,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     },
     {
      "numero": "D12",
@@ -673,7 +689,7 @@
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
-     "ultima_leitura_em": "2026-12-28T08:00:34Z"
+     "ultima_leitura_em": "2026-12-28T08:34:00Z"
     }
    ]
   }
