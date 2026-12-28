@@ -573,12 +573,12 @@ function renderComparacao() {
     const dias = new Set([...rs.map(r => r.dia), ...od.map(r => r.dia)]).size, soma = (a, c) => a.reduce((x, r) => x + (r[c] || 0), 0);
     const lav = soma(rs, 'lav'), sec = soma(rs, 'sec'), rl = soma(rs, 'recL'), rsc = soma(rs, 'recS'), ms = soma(rs, 'minS'), nl = nu(n, 'lavadora'), ns = nu(n, 'secadora');
     const uso = tp => { const a = od.filter(r => r.tipo === tp); return soma(a, 'leit') < 30 ? null : div(soma(a, 'uso'), soma(a, 'leit')); };
-    return [n, div(rl, nl * dias), div(rsc, ns * dias), uso('lavadora'), uso('secadora'), div(lav, nl * dias), div(ms, ns * dias), div(rl, lav), div(rsc, ms / 10)];
+    return [n, div(rl, nl * dias), div(rsc, ns * dias), uso('lavadora'), uso('secadora'), div(lav, nl * dias), div(ms, ns * dias), div(rl, lav), div(rsc, ms / 10), ms, rl + rsc];
   });
-  const fmt = [null, eur, eur, pct, pct, n1, v => nf.format(Math.round(v)), eur, eur];
-  const t = tabela(['Loja', 'Receita por lavadora por dia', 'Receita por secadora por dia', 'Utilização das lavadoras', 'Utilização das secadoras', 'Lavagens por lavadora por dia', 'Minutos secados por secadora por dia', 'Preço médio por lavagem', 'Receita por 10 min de secagem'],
+  const fmt = [null, eur, eur, pct, pct, n1, v => nf.format(Math.round(v)), eur, eur, v => nf.format(v), eur];
+  const t = tabela(['Loja', 'Receita por lavadora por dia', 'Receita por secadora por dia', 'Utilização das lavadoras', 'Utilização das secadoras', 'Lavagens por lavadora por dia', 'Minutos secados por secadora por dia', 'Preço médio por lavagem', 'Receita por 10 min de secagem', 'Total de minutos secados', 'Receita total'],
     lin.map(r => r.map((v, i) => i === 0 ? v : v == null ? '—' : fmt[i](v))));
-  for (let c = 1; c < 9; c++) {
+  for (let c = 1; c < 11; c++) {
     const vals = lin.map(r => r[c]).filter(v => v != null); if (vals.length < 2) continue;
     const mx = Math.max(...vals); if (mx <= 0) continue;
     t.querySelectorAll('tbody tr').forEach((tr, i) => { if (lin[i][c] === mx) tr.children[c].classList.add('melhor'); });
