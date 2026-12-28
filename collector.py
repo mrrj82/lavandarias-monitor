@@ -270,10 +270,16 @@ def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: 
                 return int(-(-min_ // base) * base)
             return min_
 
+        pago = True
         if estado == "em_uso":
+            if resto is not None and resto <= 0:  # ao arrancar, a app mostra 0 até carregar o tempo
+                resto = None
             ultimo, antes = ant.get("ciclo_ultimo_resto"), ant.get("ultima_leitura_em")
             if not aberto:
-                novos.append(_evento(loja, m, "inicio", agora, bloco(resto), precos))
+                if m["tipo"] == "secadora" and resto is None:
+                    pago = False  # sem saber os minutos pagos, espera pela leitura seguinte
+                else:
+                    novos.append(_evento(loja, m, "inicio", agora, bloco(resto), precos))
                 aberto = iso(agora)
             else:
                 if not ant.get("ciclo_pago"):  # aberto por versões anteriores: paga-se agora (só se foi visto a sério)
@@ -297,7 +303,7 @@ def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: 
                             else:  # ainda tinha tempo: acrescentaram tempo
                                 extra = resto - esperado
                                 novos.append(_evento(loja, m, "acrescimo", agora, max(round(extra / base), 1) * base if base else round(extra), precos))
-            m.update(ciclo_iniciado_em=aberto, ciclo_pago=True,
+            m.update(ciclo_iniciado_em=aberto, ciclo_pago=pago,
                      ciclo_ultimo_resto=resto if resto is not None else ant.get("ciclo_ultimo_resto"))
         elif estado in ("disponivel", "concluido", "fora_servico"):
             if aberto and not ant.get("ciclo_pago"):  # acabou antes de ser contado (estado antigo)
@@ -310,6 +316,11 @@ def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: 
             for k in ("ciclo_iniciado_em", "ciclo_pago", "ciclo_min_iniciais", "ciclo_ultimo_resto"):
                 if k in ant:
                     m[k] = ant[k]
+            if aberto and not ant.get("ciclo_pago"):  # ciclo por pagar de uma versão antiga: regista-se já
+                ini = ant.get("ciclo_min_iniciais")
+                if m["tipo"] == "lavadora" and (ini is None or ini >= 15):
+                    novos.append(_evento(loja, m, "inicio", parse(aberto), None, precos))
+                    m["ciclo_pago"] = True
         m["ultima_leitura_em"] = iso(agora)
     return novos
 
@@ -354,6 +365,56 @@ def dia_local(utc_iso: str) -> str:
     return parse(utc_iso).astimezone(FUSO).strftime("%Y-%m-%d")
 
 
+def _ler_ciclos(caminho: Path) -> list[dict]:
+    """Lê um ficheiro de ciclos, também o formato antigo (uma linha por ciclo acabado) e linhas misturadas."""
+    if not caminho.exists():
+        return []
+    with caminho.open(encoding="utf-8", newline="") as f:
+        linhas = list(csv.reader(f))[1:]
+    saida = []
+    for r in linhas:
+        if len(r) == len(CAMPOS_CICLOS):
+            saida.append(dict(zip(CAMPOS_CICLOS, r)))
+        elif len(r) == 11:  # antigo: loja,cidade,maquina,tipo,iniciado_em,concluido_em,duracao,minutos,prolong,modelo,receita
+            saida.append({"loja": r[0], "cidade": r[1], "maquina": r[2], "tipo": r[3], "evento": "inicio", "registado_em": r[4],
+                          "minutos_pagos": r[7] if r[3] == "secadora" else "", "modelo": r[9], "receita_eur": r[10]})
+    return saida
+
+
+def _escrever_ciclos(caminho: Path, linhas: list[dict]) -> None:
+    tmp = caminho.with_suffix(".tmp")
+    with tmp.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=CAMPOS_CICLOS, lineterminator="\n")
+        w.writeheader()
+        w.writerows(linhas)
+    tmp.replace(caminho)
+
+
+def aplicar_correcoes() -> None:
+    """correcoes.csv (id,acao,loja,maquina,registado_em): 'apagar' tira um pagamento registado por engano.
+    Cada correção aplica-se uma só vez (data/correcoes_aplicadas.txt)."""
+    ficheiro = Path(__file__).with_name("correcoes.csv")
+    feitas_f = DATA / "correcoes_aplicadas.txt"
+    if not ficheiro.exists():
+        return
+    feitas = set(feitas_f.read_text(encoding="utf-8").split()) if feitas_f.exists() else set()
+    with ficheiro.open(encoding="utf-8", newline="") as f:
+        pedidos = [r for r in csv.DictReader(l for l in f if l.strip() and not l.lstrip().startswith("#"))]
+    for r in pedidos:
+        if r.get("id") in feitas or r.get("acao") != "apagar":
+            continue
+        caminho = DATA / f"ciclos{SUFIXO}-{dia_local(r['registado_em'])[:7]}.csv"
+        linhas = _ler_ciclos(caminho)
+        alvo = next((c for c in linhas if (c["loja"], c["maquina"], c["registado_em"]) == (r["loja"], r["maquina"], r["registado_em"])), None)
+        if alvo:
+            linhas.remove(alvo)
+            _escrever_ciclos(caminho, linhas)
+            atualizar_resumo([alvo], sinal=-1)
+            print(f"[CORREÇÃO] {r['id']}: pagamento apagado")
+        feitas.add(r["id"])
+    feitas_f.write_text("\n".join(sorted(feitas)) + "\n", encoding="utf-8")
+
+
 def acrescentar_ciclos(novos: list[dict]) -> None:
     """Um ficheiro por mês (ciclos-AAAA-MM.csv), só para consulta e auditoria."""
     por_mes: dict[str, list[dict]] = {}
@@ -361,15 +422,10 @@ def acrescentar_ciclos(novos: list[dict]) -> None:
         por_mes.setdefault(dia_local(c["registado_em"])[:7], []).append(c)
     for mes, linhas in por_mes.items():
         caminho = DATA / f"ciclos{SUFIXO}-{mes}.csv"
-        existe = caminho.exists() and caminho.stat().st_size > 0
-        with caminho.open("a", encoding="utf-8", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=CAMPOS_CICLOS, lineterminator="\n")
-            if not existe:
-                w.writeheader()
-            w.writerows(linhas)
+        _escrever_ciclos(caminho, _ler_ciclos(caminho) + linhas)
 
 
-def atualizar_resumo(novos: list[dict]) -> None:
+def atualizar_resumo(novos: list[dict], sinal: int = 1) -> None:
     """Resumo diário por loja: é pequeno e é o que o dashboard descarrega."""
     tabela: dict[tuple[str, str], list[int]] = {}
     if RESUMO.exists():
@@ -380,13 +436,13 @@ def atualizar_resumo(novos: list[dict]) -> None:
     for c in novos:
         linha = tabela.setdefault((dia_local(c["registado_em"]), c["loja"]), [0, 0, 0, 0, 0])
         if c["evento"] == "inicio":
-            linha[0 if c["tipo"] == "lavadora" else 1] += 1
+            linha[0 if c["tipo"] == "lavadora" else 1] += sinal
         if c["tipo"] == "secadora":
-            linha[2] += int(c["minutos_pagos"] or 0)
-        if c.get("receita_eur") is None:
-            linha[4] += 1
+            linha[2] += sinal * int(float(c["minutos_pagos"] or 0))
+        if c.get("receita_eur") in (None, ""):
+            linha[4] += sinal
         else:
-            linha[3] += round(c["receita_eur"] * 100)
+            linha[3] += sinal * round(float(c["receita_eur"]) * 100)
     if not novos and RESUMO.exists():
         with RESUMO.open(encoding="utf-8", newline="") as f:
             if "ciclos_sem_preco" in (f.readline() or ""):
@@ -430,6 +486,7 @@ def recolher() -> int:
         lojas_saida.append(registo)
 
     escrever_json(LATEST, {"gerado_em": iso(agora), "fonte": FONTE, "lojas": lojas_saida})
+    aplicar_correcoes()
     acrescentar_ciclos(ciclos_novos)
     atualizar_resumo(ciclos_novos)
     print(f"{len(ciclos_novos)} ciclos novos; {falhas} loja(s) com falha.")

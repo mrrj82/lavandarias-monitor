@@ -1,0 +1,3 @@
+# Correções únicas a pagamentos registados por engano. acao=apagar tira a linha e acerta o resumo.
+id,acao,loja,maquina,registado_em
+bv-w3-duplicado,apagar,Bela Vista,W3,2026-12-28T09:14:00Z
