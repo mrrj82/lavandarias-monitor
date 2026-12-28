@@ -1,0 +1,13 @@
+loja,tipo,dia_semana,hora,leituras,uso
+Algoz,lavadora,0,11,4,0
+Algoz,secadora,0,11,4,1
+Bela Vista,lavadora,0,11,6,0
+Bela Vista,secadora,0,11,6,1
+Corcovada,lavadora,0,11,7,2
+Corcovada,secadora,0,11,6,0
+Guia,lavadora,0,11,4,1
+Guia,secadora,0,11,4,0
+Loulé,lavadora,0,11,7,0
+Loulé,secadora,0,11,11,2
+Residence,lavadora,0,11,5,0
+Residence,secadora,0,11,5,0
