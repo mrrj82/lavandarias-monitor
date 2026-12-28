@@ -33,6 +33,7 @@ body{font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;-webkit-f
 .marca-nome i{display:inline-block;width:12px;height:30px;background:linear-gradient(180deg,var(--marca),var(--marca2));margin-right:14px;transform:skewX(-14deg);border-radius:2px}
 .marca-lema{font-size:12px;color:#c9c9cf;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
 .marca-estado{display:flex;align-items:center;gap:8px;font-size:12px;color:#e6e6ea;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:7px 14px;border-radius:999px;letter-spacing:.04em}
+.ev-aviso .ponto{background:#f5a623;animation:none}.ev-erro .ponto{background:#ff4d4f;animation:none}.ev-erro{border-color:rgba(255,77,79,.6)!important}
 .ponto{width:8px;height:8px;border-radius:50%;background:#2ee66b;box-shadow:0 0 0 0 rgba(46,230,107,.6);animation:live 2s infinite}
 @keyframes live{70%{box-shadow:0 0 0 8px rgba(46,230,107,0)}100%{box-shadow:0 0 0 0 rgba(46,230,107,0)}}
 h1{font-size:20px;font-weight:700;letter-spacing:-.01em}
@@ -349,7 +350,18 @@ async function carregar() {
 /* ---------- vista "Agora" ---------- */
 function contar(l, e) { return l.maquinas.filter(m => m.estado === e).length; }
 function tile(rot, val) { const t = h('div', 'tile'); t.append(h('div', 'rot', rot), h('div', 'val', nf.format(val))); return t; }
+function estadoLeitura() {
+  const el = $('marca-live'), pt = document.querySelector('.marca-estado'); if (!el || !S.latest) return;
+  if (S.demo) { el.textContent = 'Dados de demonstração'; pt.className = 'marca-estado ev-aviso'; return; }
+  const min = Math.max(0, Math.round((Date.now() - new Date(S.latest.gerado_em)) / 60000));
+  const tempo = min < 60 ? `há ${min} min` : `há ${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')} min`;
+  if (min <= 25) { el.textContent = `Em direto · última leitura ${tempo}`; pt.className = 'marca-estado ev-ok'; }
+  else if (min <= 60) { el.textContent = `Leitura atrasada · ${tempo}`; pt.className = 'marca-estado ev-aviso'; }
+  else { el.textContent = `Sem leituras ${tempo}`; pt.className = 'marca-estado ev-erro'; }
+}
+setInterval(estadoLeitura, 30000);
 function renderAviso() {
+  estadoLeitura();
   const a = $('aviso'), f = S.latest.fonte;
   if (S.demo) { a.textContent = 'Dados de demonstração: o painel ainda não está ligado à recolha real.'; a.hidden = false; }
   else if (f === 'simulada') { a.textContent = 'A recolha já funciona, mas a fonte ainda é simulada: os números não são reais.'; a.hidden = false; }
