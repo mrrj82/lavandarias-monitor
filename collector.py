@@ -123,7 +123,7 @@ def _salas_do_pin(pin: str) -> list[dict]:
     return _SESSAO["salas"][pin.upper()]
 
 
-ESTADO_API = {"AVAILABLE": "disponivel", "": "disponivel", "IN_USE": "em_uso", "PARTIAL_VEND": "em_uso",
+ESTADO_API = {"AVAILABLE": "disponivel", "": "disponivel", "COMPLETE": "concluido", "END_OF_CYCLE": "concluido", "CYCLE_COMPLETE": "concluido", "IN_USE": "em_uso", "PARTIAL_VEND": "em_uso",
               "READY_TO_START": "em_uso", "OUT_OF_ORDER": "fora_servico", "ERROR": "fora_servico",
               "UNAVAILABLE": "fora_servico", "OFFLINE": "desconhecido", "NETWORK_ERROR": "desconhecido"}
 
