@@ -234,6 +234,8 @@ input[type=search]{min-width:220px}
 .dica strong{font-weight:600;font-variant-numeric:tabular-nums}
 .dica .nm{color:var(--ink2)}
 .scroll{overflow-x:auto}
+.comp-tit{margin:16px 0 4px;font-size:13px;font-weight:700;color:var(--ink)}
+.comp-tit:first-child{margin-top:4px}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
@@ -584,22 +586,26 @@ function renderTabelas() {
 function renderComparacao() {
   const el = $('tab-comp'); el.textContent = '';
   const nomes = listaLojas(), nu = (l, tp) => (S.latest.lojas.find(x => x.nome === l)?.maquinas || []).filter(m => m.tipo === tp).length;
-  const div = (a, b) => b > 0 ? a / b : null, pct = v => v == null ? '—' : Math.round(v * 100) + ' %', n1 = v => v == null ? '—' : nf.format(Math.round(v * 10) / 10);
+  const div = (a, b) => b > 0 ? a / b : null, n1 = v => nf.format(Math.round(v * 10) / 10), n0 = v => nf.format(Math.round(v));
   const lin = nomes.map(n => {
-    const rs = S.resumo.filter(r => r.mes === S.mes && r.loja === n), od = S.ocupDia.filter(r => r.mes === S.mes && r.loja === n);
-    const dias = new Set([...rs.map(r => r.dia), ...od.map(r => r.dia)]).size, soma = (a, c) => a.reduce((x, r) => x + (r[c] || 0), 0);
-    const lav = soma(rs, 'lav'), sec = soma(rs, 'sec'), rl = soma(rs, 'recL'), rsc = soma(rs, 'recS'), ms = soma(rs, 'minS'), nl = nu(n, 'lavadora'), ns = nu(n, 'secadora');
-    return [n, div(rl, nl * dias), div(rsc, ns * dias), div(lav, nl * dias), div(ms, ns * dias), div(rl, lav), div(rsc, ms / 10), ms, rl + rsc];
+    const rs = S.resumo.filter(r => r.mes === S.mes && r.loja === n);
+    const dias = new Set(rs.map(r => r.dia)).size, soma = c => rs.reduce((x, r) => x + (r[c] || 0), 0);
+    const lav = soma('lav'), sec = soma('sec'), rl = soma('recL'), rsc = soma('recS'), ms = soma('minS'), nl = nu(n, 'lavadora'), ns = nu(n, 'secadora');
+    return {n, lav: [lav, div(lav, nl * dias), rl, div(rl, nl * dias), div(rl, lav)], sec: [sec, ms, div(ms, ns * dias), rsc, div(rsc, ns * dias), div(rsc, ms / 10)], tot: [rl, rsc, rl + rsc]};
   });
-  const fmt = [null, eur, eur, n1, v => nf.format(Math.round(v)), eur, eur, v => nf.format(v), eur];
-  const t = tabela(['Loja', 'Receita por lavadora por dia', 'Receita por secadora por dia', 'Lavagens por lavadora por dia', 'Minutos secados por secadora por dia', 'Preço médio por lavagem', 'Receita por 10 min de secagem', 'Total de minutos secados', 'Receita total'],
-    lin.map(r => r.map((v, i) => i === 0 ? v : v == null ? '—' : fmt[i](v))));
-  for (let c = 1; c < 9; c++) {
-    const vals = lin.map(r => r[c]).filter(v => v != null); if (vals.length < 2) continue;
-    const mx = Math.max(...vals); if (mx <= 0) continue;
-    t.querySelectorAll('tbody tr').forEach((tr, i) => { if (lin[i][c] === mx) tr.children[c].classList.add('melhor'); });
-  }
-  el.append(t);
+  const bloco = (titulo, cols, fmt, k) => {
+    el.append(h('h3', 'comp-tit', titulo));
+    const t = tabela(['Loja', ...cols], lin.map(r => [r.n, ...r[k].map((v, i) => v == null ? '—' : fmt[i](v))]));
+    cols.forEach((_, c) => {
+      const vals = lin.map(r => r[k][c]).filter(v => v != null); if (vals.length < 2) return;
+      const mx = Math.max(...vals); if (mx <= 0) return;
+      t.querySelectorAll('tbody tr').forEach((tr, i) => { if (lin[i][k][c] === mx) tr.children[c + 1].classList.add('melhor'); });
+    });
+    el.append(h('div', 'scroll').appendChild(t).parentNode);
+  };
+  bloco('Lavadoras', ['Lavagens no mês', 'Lavagens por lavadora por dia', 'Receita das lavagens', 'Receita por lavadora por dia', 'Preço médio por lavagem'], [n0, n1, eur, eur, eur], 'lav');
+  bloco('Secadoras', ['Secagens no mês', 'Minutos secados', 'Minutos por secadora por dia', 'Receita das secagens', 'Receita por secadora por dia', 'Receita por 10 min de secagem'], [n0, n0, n0, eur, eur, eur], 'sec');
+  bloco('Total da loja', ['Receita das lavagens', 'Receita das secagens', 'Receita total'], [eur, eur, eur], 'tot');
 }
 function renderCalor() {
   const el = $('calor'); el.textContent = ''; $('f-tipo').value = S.tipo;
