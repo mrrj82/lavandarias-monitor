@@ -1,20 +1,3 @@
 # Correções únicas a pagamentos registados por engano. acao=apagar tira a linha e acerta o resumo.
 id,acao,loja,maquina,registado_em
 bv-w3-duplicado,apagar,Bela Vista,W3,2026-12-28T09:14:00Z
-sec-contador-1,apagar,Residence,D7,2026-12-28T11:34:00Z
-sec-contador-2,apagar,Residence,D8,2026-12-28T11:34:00Z
-sec-contador-3,apagar,Residence,D9,2026-12-28T12:44:00Z
-sec-contador-4,apagar,Residence,D7,2026-12-28T13:24:00Z
-sec-contador-5,apagar,Loulé,D9,2026-12-28T14:04:00Z
-sec-contador-6,apagar,Loulé,D10,2026-12-28T14:04:00Z
-sec-contador-7,apagar,Bela Vista,D7,2026-12-28T17:24:27Z
-sec-contador-8,apagar,Bela Vista,D9,2026-12-28T17:44:27Z
-sec-contador-9,apagar,Guia,D8,2026-12-28T18:24:27Z
-sec-contador-10,apagar,Guia,D8,2026-12-28T21:14:56Z
-sec-contador-11,apagar,Guia,D6,2026-12-29T10:40:05Z
-sec-contador-12,apagar,Guia,D7,2026-12-29T10:40:05Z
-sec-contador-13,apagar,Guia,D5,2026-12-29T11:10:05Z
-sec-contador-14,apagar,Guia,D6,2026-12-29T11:20:05Z
-sec-contador-15,apagar,Guia,D7,2026-12-29T11:20:05Z
-sec-contador-16,apagar,Algoz,D6,2026-12-29T11:50:05Z
-sec-contador-17,apagar,Algoz,D7,2026-12-29T11:50:05Z

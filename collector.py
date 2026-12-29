@@ -297,16 +297,16 @@ def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: 
                             novos.append(_evento(loja, m, "inicio", agora, None, precos))
                             aberto = iso(agora)
                     else:
-                        # O contador da secadora também anda mais devagar que o relógio (ex.: 22 -> 19 em 10 min),
-                        # por isso só conta como novo pagamento se os minutos SUBIREM de forma clara em relação
-                        # à leitura anterior (mesma regra da lavadora).
-                        if resto > ultimo + 3:
+                        # O contador da secadora anda ao ritmo do relógio (±2 min). Se, depois de descontar o tempo
+                        # decorrido, sobrar mais do que isso, foi acrescentado crédito: conta-se ao minuto.
+                        esperado = max(ultimo - decorrido, 0)
+                        extra = resto - esperado
+                        if extra >= 3:
                             if decorrido >= ultimo:  # o anterior já teria acabado: outro cliente
-                                novos.append(_evento(loja, m, "inicio", agora, bloco(resto), precos))
+                                novos.append(_evento(loja, m, "inicio", agora, round(resto), precos))
                                 aberto = iso(agora)
-                            else:  # ainda tinha tempo: acrescentaram tempo
-                                extra = resto - ultimo
-                                novos.append(_evento(loja, m, "acrescimo", agora, max(round(extra / base), 1) * base if base else round(extra), precos))
+                            else:  # ainda tinha tempo: acrescentaram crédito
+                                novos.append(_evento(loja, m, "acrescimo", agora, round(extra), precos))
             m.update(ciclo_iniciado_em=aberto, ciclo_pago=pago,
                      ciclo_ultimo_resto=resto if resto is not None else ant.get("ciclo_ultimo_resto"))
         elif estado in ("disponivel", "concluido", "fora_servico"):
