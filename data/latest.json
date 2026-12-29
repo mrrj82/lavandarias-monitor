@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-29T10:40:05Z",
+ "gerado_em": "2026-12-29T10:50:05Z",
  "fonte": "speedqueen",
  "lojas": [
   {
@@ -7,7 +7,7 @@
    "cidade": "Silves",
    "ok": true,
    "erro": null,
-   "atualizado_em": "2026-12-29T10:40:05Z",
+   "atualizado_em": "2026-12-29T10:50:05Z",
    "maquinas": [
     {
      "numero": "W1",
@@ -18,30 +18,31 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W2",
      "tipo": "lavadora",
      "estado": "em_uso",
-     "estado_api": "READY_TO_START",
+     "estado_api": "IN_USE",
      "modelo": "SY135U",
-     "tempo_restante_min": 0,
+     "tempo_restante_min": 34,
      "ciclo_iniciado_em": "2026-12-29T10:40:05Z",
      "ciclo_pago": true,
-     "ciclo_ultimo_resto": null,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ciclo_ultimo_resto": 34,
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W3",
      "tipo": "lavadora",
-     "estado": "disponivel",
-     "estado_api": "AVAILABLE",
+     "estado": "em_uso",
+     "estado_api": "IN_USE",
      "modelo": "SY105U",
-     "tempo_restante_min": null,
-     "ciclo_iniciado_em": null,
-     "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "tempo_restante_min": 35,
+     "ciclo_iniciado_em": "2026-12-29T10:50:05Z",
+     "ciclo_pago": true,
+     "ciclo_ultimo_resto": 35,
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W4",
@@ -52,7 +53,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D5",
@@ -63,7 +64,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D6",
@@ -74,7 +75,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D7",
@@ -85,7 +86,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D8",
@@ -96,7 +97,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     }
    ]
   },
@@ -105,7 +106,7 @@
    "cidade": "Albufeira",
    "ok": true,
    "erro": null,
-   "atualizado_em": "2026-12-29T10:40:05Z",
+   "atualizado_em": "2026-12-29T10:50:05Z",
    "maquinas": [
     {
      "numero": "W1",
@@ -116,7 +117,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W2",
@@ -124,11 +125,11 @@
      "estado": "em_uso",
      "estado_api": "IN_USE",
      "modelo": "SY105U",
-     "tempo_restante_min": 9,
+     "tempo_restante_min": 3,
      "ciclo_iniciado_em": "2026-12-29T10:20:05Z",
      "ciclo_pago": true,
-     "ciclo_ultimo_resto": 9,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ciclo_ultimo_resto": 3,
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W3",
@@ -139,7 +140,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W4",
@@ -147,11 +148,11 @@
      "estado": "em_uso",
      "estado_api": "IN_USE",
      "modelo": "SY180U",
-     "tempo_restante_min": 22,
+     "tempo_restante_min": 12,
      "ciclo_iniciado_em": "2026-12-29T10:30:05Z",
      "ciclo_pago": true,
-     "ciclo_ultimo_resto": 22,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ciclo_ultimo_resto": 12,
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D5",
@@ -162,31 +163,29 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D6",
      "tipo": "secadora",
-     "estado": "em_uso",
-     "estado_api": "IN_USE",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
      "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": 8,
-     "ciclo_iniciado_em": "2026-12-29T10:40:05Z",
-     "ciclo_pago": true,
-     "ciclo_ultimo_resto": 8,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D7",
      "tipo": "secadora",
-     "estado": "em_uso",
-     "estado_api": "IN_USE",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
      "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": 7,
-     "ciclo_iniciado_em": "2026-12-29T10:40:05Z",
-     "ciclo_pago": true,
-     "ciclo_ultimo_resto": 7,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D8",
@@ -197,7 +196,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     }
    ]
   },
@@ -206,7 +205,7 @@
    "cidade": "Albufeira",
    "ok": true,
    "erro": null,
-   "atualizado_em": "2026-12-29T10:40:05Z",
+   "atualizado_em": "2026-12-29T10:50:05Z",
    "maquinas": [
     {
      "numero": "W1",
@@ -217,7 +216,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W2",
@@ -228,7 +227,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W3",
@@ -239,7 +238,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W4",
@@ -250,7 +249,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W5",
@@ -261,7 +260,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W6",
@@ -272,7 +271,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W7",
@@ -283,7 +282,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D8",
@@ -294,7 +293,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D9",
@@ -305,18 +304,18 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D10",
      "tipo": "secadora",
-     "estado": "concluido",
-     "estado_api": "COMPLETE",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
      "modelo": "Tumbler 14 kg. Stack",
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D11",
@@ -327,19 +326,18 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D12",
      "tipo": "secadora",
-     "estado": "em_uso",
-     "estado_api": "IN_USE",
+     "estado": "disponivel",
+     "estado_api": "AVAILABLE",
      "modelo": "Tumbler 14 kg. Stack",
-     "tempo_restante_min": 3,
-     "ciclo_iniciado_em": "2026-12-29T10:30:05Z",
-     "ciclo_pago": true,
-     "ciclo_ultimo_resto": 3,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "tempo_restante_min": null,
+     "ciclo_iniciado_em": null,
+     "ciclo_pago": false,
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D13",
@@ -350,7 +348,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     }
    ]
   },
@@ -359,7 +357,7 @@
    "cidade": "Loulé",
    "ok": true,
    "erro": null,
-   "atualizado_em": "2026-12-29T10:40:05Z",
+   "atualizado_em": "2026-12-29T10:50:05Z",
    "maquinas": [
     {
      "numero": "W3",
@@ -370,7 +368,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W4",
@@ -381,7 +379,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W5",
@@ -392,7 +390,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W6",
@@ -403,7 +401,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W7",
@@ -414,7 +412,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W8",
@@ -425,7 +423,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W250",
@@ -436,7 +434,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D9",
@@ -447,7 +445,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D10",
@@ -458,7 +456,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D11",
@@ -469,7 +467,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D12",
@@ -480,7 +478,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D13",
@@ -491,7 +489,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D14",
@@ -502,7 +500,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D15",
@@ -513,7 +511,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D16",
@@ -524,7 +522,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D17",
@@ -535,7 +533,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D18",
@@ -546,7 +544,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D250",
@@ -557,7 +555,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     }
    ]
   },
@@ -566,7 +564,7 @@
    "cidade": "Albufeira",
    "ok": true,
    "erro": null,
-   "atualizado_em": "2026-12-29T10:40:05Z",
+   "atualizado_em": "2026-12-29T10:50:05Z",
    "maquinas": [
     {
      "numero": "W1",
@@ -577,7 +575,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W2",
@@ -588,7 +586,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W3",
@@ -599,7 +597,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W4",
@@ -610,7 +608,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W5",
@@ -621,7 +619,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D6",
@@ -632,7 +630,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D7",
@@ -643,7 +641,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D8",
@@ -654,7 +652,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D9",
@@ -665,7 +663,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D10",
@@ -676,7 +674,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     }
    ]
   },
@@ -685,7 +683,7 @@
    "cidade": "Albufeira",
    "ok": true,
    "erro": null,
-   "atualizado_em": "2026-12-29T10:40:05Z",
+   "atualizado_em": "2026-12-29T10:50:05Z",
    "maquinas": [
     {
      "numero": "W1",
@@ -696,7 +694,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W2",
@@ -707,7 +705,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W3",
@@ -715,11 +713,11 @@
      "estado": "em_uso",
      "estado_api": "IN_USE",
      "modelo": "SY80U",
-     "tempo_restante_min": 16,
+     "tempo_restante_min": 8,
      "ciclo_iniciado_em": "2026-12-29T10:20:05Z",
      "ciclo_pago": true,
-     "ciclo_ultimo_resto": 16,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ciclo_ultimo_resto": 8,
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W4",
@@ -727,11 +725,11 @@
      "estado": "em_uso",
      "estado_api": "IN_USE",
      "modelo": "SY105U",
-     "tempo_restante_min": 19,
+     "tempo_restante_min": 9,
      "ciclo_iniciado_em": "2026-12-29T10:30:05Z",
      "ciclo_pago": true,
-     "ciclo_ultimo_resto": 19,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ciclo_ultimo_resto": 9,
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W5",
@@ -742,7 +740,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "W6",
@@ -753,7 +751,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D7",
@@ -764,7 +762,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D8",
@@ -775,7 +773,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D9",
@@ -786,7 +784,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D10",
@@ -797,7 +795,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D11",
@@ -808,7 +806,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     },
     {
      "numero": "D12",
@@ -819,7 +817,7 @@
      "tempo_restante_min": null,
      "ciclo_iniciado_em": null,
      "ciclo_pago": false,
-     "ultima_leitura_em": "2026-12-29T10:40:05Z"
+     "ultima_leitura_em": "2026-12-29T10:50:05Z"
     }
    ]
   }
