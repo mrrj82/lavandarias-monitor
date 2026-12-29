@@ -247,6 +247,8 @@ def _base_min(precos: dict, loja: str, tipo: str, modelo: str | None) -> float |
 def _evento(loja: dict, m: dict, evento: str, quando: datetime, minutos, precos: dict) -> dict:
     """Linha de um pagamento: 'inicio' (arrancou um ciclo) ou 'acrescimo' (mais tempo numa secadora)."""
     rec = receita_ciclo(precos, loja["nome"], m["tipo"], m.get("modelo"), minutos) if (minutos or m["tipo"] == "lavadora") else None
+    if rec is not None and m["tipo"] == "secadora":
+        rec = max(round(rec * 2) / 2, 0.5)  # as moedas dão múltiplos de 0,50 €
     return {"loja": loja["nome"], "cidade": loja["cidade"], "maquina": m["numero"], "tipo": m["tipo"], "evento": evento,
             "registado_em": iso(quando), "minutos_pagos": minutos if (minutos and m["tipo"] == "secadora") else "", "modelo": m.get("modelo") or "", "receita_eur": rec}
 
@@ -281,7 +283,10 @@ def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: 
                 if m["tipo"] == "secadora" and resto is None:
                     pago = False  # sem saber os minutos pagos, espera pela leitura seguinte
                 else:
-                    novos.append(_evento(loja, m, "inicio", agora, bloco(resto), precos))
+                    # arrancou algures desde a leitura anterior: já gastou, em média, metade desse intervalo
+                    interv = (agora - parse(ant["ultima_leitura_em"])).total_seconds() / 60 if ant.get("ultima_leitura_em") else 10
+                    comp = min(max(interv, 0), 10) / 2
+                    novos.append(_evento(loja, m, "inicio", agora, round(resto + comp) if resto is not None else None, precos))
                 aberto = iso(agora)
             else:
                 if not ant.get("ciclo_pago"):  # aberto por versões anteriores: paga-se agora (só se foi visto a sério)
@@ -303,7 +308,8 @@ def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: 
                         extra = resto - esperado
                         if extra >= 3:
                             if decorrido >= ultimo:  # o anterior já teria acabado: outro cliente
-                                novos.append(_evento(loja, m, "inicio", agora, round(resto), precos))
+                                comp = min(max(decorrido - ultimo, 0), 10) / 2
+                                novos.append(_evento(loja, m, "inicio", agora, round(resto + comp), precos))
                                 aberto = iso(agora)
                             else:  # ainda tinha tempo: acrescentaram crédito
                                 novos.append(_evento(loja, m, "acrescimo", agora, round(extra), precos))
