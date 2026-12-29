@@ -253,6 +253,19 @@ def _evento(loja: dict, m: dict, evento: str, quando: datetime, minutos, precos:
             "registado_em": iso(quando), "minutos_pagos": minutos if (minutos and m["tipo"] == "secadora") else "", "modelo": m.get("modelo") or "", "receita_eur": rec}
 
 
+def _minutos_arranque(resto, comp, base):
+    """Minutos pagos no arranque de uma secadora. O arranque custa pelo menos um bloco. Se o que se vê é compatível com
+    k blocos inteiros (cartão), conta-se k blocos; senão há moedas à mistura e conta-se ao minuto (resto + tempo já gasto)."""
+    base = base or 0
+    if resto is None:
+        return None
+    if base:
+        k = max(-(-resto // base), 1)
+        if k * base - 10 <= resto <= k * base + 2:
+            return int(k * base)
+    return max(round(resto + comp), base)
+
+
 def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: datetime) -> list[dict]:
     """Regista os pagamentos logo que se veem, sem esperar que o ciclo acabe.
 
@@ -286,7 +299,7 @@ def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: 
                     # arrancou algures desde a leitura anterior: já gastou, em média, metade desse intervalo
                     interv = (agora - parse(ant["ultima_leitura_em"])).total_seconds() / 60 if ant.get("ultima_leitura_em") else 10
                     comp = min(max(interv, 0), 10) / 2
-                    novos.append(_evento(loja, m, "inicio", agora, max(round(resto + comp), base or 0) if resto is not None else None, precos))
+                    novos.append(_evento(loja, m, "inicio", agora, _minutos_arranque(resto, comp, base), precos))
                 aberto = iso(agora)
             else:
                 if not ant.get("ciclo_pago"):  # aberto por versões anteriores: paga-se agora (só se foi visto a sério)
@@ -309,7 +322,7 @@ def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: 
                         if extra >= 3:
                             if decorrido >= ultimo:  # o anterior já teria acabado: outro cliente
                                 comp = min(max(decorrido - ultimo, 0), 10) / 2
-                                novos.append(_evento(loja, m, "inicio", agora, max(round(resto + comp), base or 0), precos))
+                                novos.append(_evento(loja, m, "inicio", agora, _minutos_arranque(resto, comp, base), precos))
                                 aberto = iso(agora)
                             else:  # ainda tinha tempo: acrescentaram crédito
                                 novos.append(_evento(loja, m, "acrescimo", agora, round(extra), precos))
@@ -403,7 +416,7 @@ def _escrever_ciclos(caminho: Path, linhas: list[dict]) -> None:
 def migrar_secadoras() -> None:
     """Uma só vez: refaz os pagamentos das secadoras (até ao corte) com a regra ao minuto, a partir das leituras guardadas
     em retroativo/secadoras.json. As lavagens não se mexem."""
-    marca, feitas_f = "secadoras-v2", DATA / "correcoes_aplicadas.txt"
+    marca, feitas_f = "secadoras-v3", DATA / "correcoes_aplicadas.txt"
     feitas = feitas_f.read_text(encoding="utf-8").split() if feitas_f.exists() else []
     fonte = Path(__file__).with_name("retroativo") / "secadoras.json"
     if marca in feitas or SUFIXO or not fonte.exists():
