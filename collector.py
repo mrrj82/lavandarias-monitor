@@ -286,7 +286,7 @@ def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: 
                     # arrancou algures desde a leitura anterior: já gastou, em média, metade desse intervalo
                     interv = (agora - parse(ant["ultima_leitura_em"])).total_seconds() / 60 if ant.get("ultima_leitura_em") else 10
                     comp = min(max(interv, 0), 10) / 2
-                    novos.append(_evento(loja, m, "inicio", agora, round(resto + comp) if resto is not None else None, precos))
+                    novos.append(_evento(loja, m, "inicio", agora, max(round(resto + comp), base or 0) if resto is not None else None, precos))
                 aberto = iso(agora)
             else:
                 if not ant.get("ciclo_pago"):  # aberto por versões anteriores: paga-se agora (só se foi visto a sério)
@@ -309,7 +309,7 @@ def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: 
                         if extra >= 3:
                             if decorrido >= ultimo:  # o anterior já teria acabado: outro cliente
                                 comp = min(max(decorrido - ultimo, 0), 10) / 2
-                                novos.append(_evento(loja, m, "inicio", agora, round(resto + comp), precos))
+                                novos.append(_evento(loja, m, "inicio", agora, max(round(resto + comp), base or 0), precos))
                                 aberto = iso(agora)
                             else:  # ainda tinha tempo: acrescentaram crédito
                                 novos.append(_evento(loja, m, "acrescimo", agora, round(extra), precos))
