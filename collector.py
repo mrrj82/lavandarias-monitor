@@ -400,6 +400,39 @@ def _escrever_ciclos(caminho: Path, linhas: list[dict]) -> None:
     tmp.replace(caminho)
 
 
+def migrar_secadoras() -> None:
+    """Uma só vez: refaz os pagamentos das secadoras (até ao corte) com a regra ao minuto, a partir das leituras guardadas
+    em retroativo/secadoras.json. As lavagens não se mexem."""
+    marca, feitas_f = "secadoras-v2", DATA / "correcoes_aplicadas.txt"
+    feitas = feitas_f.read_text(encoding="utf-8").split() if feitas_f.exists() else []
+    fonte = Path(__file__).with_name("retroativo") / "secadoras.json"
+    if marca in feitas or SUFIXO or not fonte.exists():
+        return
+    corte = "2026-12-29T12:15:00Z"
+    dados = json.loads(fonte.read_text(encoding="utf-8"))
+    ant: dict[str, dict] = {}
+    novos: list[dict] = []
+    for quando, lojas in dados["leituras"]:
+        agora = parse(quando)
+        for nome, maquinas in lojas.items():
+            leituras = [{"numero": n, "tipo": "secadora", "estado": e, "modelo": mo, "tempo_restante_min": r} for n, e, mo, r in maquinas]
+            novos += processar_ciclos({"nome": nome, "cidade": dados["cidades"].get(nome, "")}, leituras, ant.get(nome, {}), agora)
+            ant[nome] = {m["numero"]: m for m in leituras}
+    por_mes: dict[str, list[dict]] = {}
+    for c in novos:
+        por_mes.setdefault(dia_local(c["registado_em"])[:7], []).append(c)
+    for caminho in sorted(DATA.glob("ciclos-*.csv")):
+        mes = caminho.stem.split("-", 1)[1]
+        linhas = [c for c in _ler_ciclos(caminho) if not (c["tipo"] == "secadora" and c["registado_em"] < corte)]
+        _escrever_ciclos(caminho, sorted(linhas + por_mes.pop(mes, []), key=lambda c: c["registado_em"]))
+    for mes, extra in por_mes.items():
+        _escrever_ciclos(DATA / f"ciclos-{mes}.csv", sorted(extra, key=lambda c: c["registado_em"]))
+    RESUMO.write_text("dia,loja\n", encoding="utf-8")  # força a refazer o resumo a partir dos ciclos
+    atualizar_resumo([])
+    feitas_f.write_text("\n".join(sorted({*feitas, marca})) + "\n", encoding="utf-8")
+    print(f"[MIGRAÇÃO] secadoras refeitas: {len(novos)} pagamentos")
+
+
 def aplicar_correcoes() -> None:
     """correcoes.csv (id,acao,loja,maquina,registado_em): 'apagar' tira um pagamento registado por engano.
     Cada correção aplica-se uma só vez (data/correcoes_aplicadas.txt)."""
@@ -571,6 +604,7 @@ def recolher() -> int:
 
     escrever_json(LATEST, {"gerado_em": iso(agora), "fonte": FONTE, "lojas": lojas_saida})
     acumular_ocupacao(lojas_saida, agora)
+    migrar_secadoras()
     aplicar_correcoes()
     acrescentar_ciclos(ciclos_novos)
     atualizar_resumo(ciclos_novos)
