@@ -213,24 +213,40 @@ def obter_leituras(loja: dict, anteriores: dict, agora: datetime) -> list[dict]:
 # ---------------------------------------------------------------- ciclos
 
 def carregar_precos() -> dict:
-    """precos.csv: loja,tipo,modelo,preco_eur,minutos_base. 'modelo' vazio vale para todas as
-    máquinas desse tipo. Secadora: paga-se por tempo (preço ÷ minutos_base por minuto).
-    Lavadora: preço fixo por ciclo (minutos_base vazio)."""
-    precos = {}
+    """precos.csv: loja,tipo,modelo,preco_eur,minutos_base[,desde,confirmado_em]. 'modelo' vazio vale para todas as
+    máquinas desse tipo. Secadora: paga-se por tempo (preço ÷ minutos_base por minuto). Lavadora: preço fixo por ciclo
+    (minutos_base vazio). Cada chave pode ter várias linhas com datas 'desde' diferentes: vale a mais recente que já
+    tenha começado no dia do pagamento."""
+    precos: dict = {}
     if PRECOS_CSV.exists():
         with PRECOS_CSV.open(encoding="utf-8", newline="") as f:
             linhas = [l for l in f if l.strip() and not l.lstrip().startswith("#")]
         for r in csv.DictReader(linhas):
             try:
-                precos[(r["loja"].strip(), r["tipo"].strip(), (r.get("modelo") or "").strip())] = (
-                    float(r["preco_eur"].replace(",", ".")), float(r["minutos_base"]) if (r.get("minutos_base") or "").strip() else None)
+                chave = (r["loja"].strip(), r["tipo"].strip(), (r.get("modelo") or "").strip())
+                precos.setdefault(chave, []).append(((r.get("desde") or "").strip(), float(r["preco_eur"].replace(",", ".")),
+                                                    float(r["minutos_base"]) if (r.get("minutos_base") or "").strip() else None))
             except (KeyError, ValueError):
                 continue
+        for v in precos.values():
+            v.sort(key=lambda x: x[0])
     return precos
 
 
-def receita_ciclo(precos: dict, loja: str, tipo: str, modelo: str | None, minutos_pagos: float) -> float | None:
-    p = precos.get((loja, tipo, modelo or "")) or precos.get((loja, tipo, ""))
+def _preco_em(precos: dict, loja: str, tipo: str, modelo: str | None, dia: str | None):
+    """(preço, minutos_base) em vigor nesse dia (AAAA-MM-DD); sem dia, o mais recente."""
+    for chave in ((loja, tipo, modelo or ""), (loja, tipo, "")):
+        linhas = precos.get(chave)
+        if linhas:
+            ok = [l for l in linhas if dia is None or not l[0] or l[0] <= dia]
+            if ok:
+                return ok[-1][1], ok[-1][2]
+            return linhas[0][1], linhas[0][2]
+    return None
+
+
+def receita_ciclo(precos: dict, loja: str, tipo: str, modelo: str | None, minutos_pagos: float, dia: str | None = None) -> float | None:
+    p = _preco_em(precos, loja, tipo, modelo, dia)
     if not p:
         return None
     preco, base = p
@@ -239,14 +255,14 @@ def receita_ciclo(precos: dict, loja: str, tipo: str, modelo: str | None, minuto
     return round(preco, 2)
 
 
-def _base_min(precos: dict, loja: str, tipo: str, modelo: str | None) -> float | None:
-    p = precos.get((loja, tipo, modelo or "")) or precos.get((loja, tipo, ""))
+def _base_min(precos: dict, loja: str, tipo: str, modelo: str | None, dia: str | None = None) -> float | None:
+    p = _preco_em(precos, loja, tipo, modelo, dia)
     return p[1] if p else None
 
 
 def _evento(loja: dict, m: dict, evento: str, quando: datetime, minutos, precos: dict) -> dict:
     """Linha de um pagamento: 'inicio' (arrancou um ciclo) ou 'acrescimo' (mais tempo numa secadora)."""
-    rec = receita_ciclo(precos, loja["nome"], m["tipo"], m.get("modelo"), minutos) if (minutos or m["tipo"] == "lavadora") else None
+    rec = receita_ciclo(precos, loja["nome"], m["tipo"], m.get("modelo"), minutos, dia_local(iso(quando))) if (minutos or m["tipo"] == "lavadora") else None
     if rec is not None and m["tipo"] == "secadora":
         rec = max(round(rec * 2) / 2, 0.5)  # as moedas dão múltiplos de 0,50 €
     return {"loja": loja["nome"], "cidade": loja["cidade"], "maquina": m["numero"], "tipo": m["tipo"], "evento": evento,
@@ -280,7 +296,7 @@ def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: 
         aberto = ant.get("ciclo_iniciado_em")
         estado = m["estado"]
         resto = m.get("tempo_restante_min")
-        base = _base_min(precos, loja["nome"], m["tipo"], m.get("modelo"))
+        base = _base_min(precos, loja["nome"], m["tipo"], m.get("modelo"), dia_local(iso(agora)))
 
         def bloco(min_):  # secadora: sobe ao bloco pago mais próximo acima
             if m["tipo"] == "secadora" and base and min_:

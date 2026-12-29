@@ -129,6 +129,15 @@ h1{font-size:22px;margin:0;font-weight:650}
 
 .sub{margin:2px 0 0;color:var(--ink2);font-size:13px}
 .tabs{display:flex;gap:4px;background:var(--wash);padding:3px;border-radius:9px}
+.tabs button.dir{margin-left:14px;border-left:1px solid var(--hair);border-radius:0 7px 7px 0}
+.preco-lj{margin:0 0 12px}
+.preco-lj h3{margin:0 0 2px;font-size:15px}
+.preco-lj .chip-c{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--wash);color:var(--ink2);margin:0 0 8px}
+.preco-lj .chip-c.rever{background:#fff3cd;color:#7a5b00}
+.preco-lj .fut{font-size:12px;color:#7a5b00;margin:6px 0 0}
+.preco-lj table{width:100%;table-layout:fixed}
+.preco-lj td,.preco-lj th{white-space:normal;padding:8px 6px}
+.preco-lj td:last-child,.preco-lj th:last-child{text-align:right}
 .tabs button{border:0;background:none;color:var(--ink2);font:inherit;padding:6px 16px;border-radius:7px;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--hair)}
 button:focus-visible,select:focus-visible,input:focus-visible,.dia:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
@@ -154,6 +163,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,.dia:focus-visible
   <nav class="tabs" role="tablist" aria-label="Vistas">
     <button role="tab" id="tab-agora" aria-selected="true" aria-controls="v-agora">Agora</button>
     <button role="tab" id="tab-ativ" aria-selected="false" aria-controls="v-ativ">Atividade</button>
+    <button role="tab" id="tab-precos" class="dir" aria-selected="false" aria-controls="v-precos">Preços</button>
   </nav>
 </header>
 <div id="aviso" class="aviso" hidden></div>
@@ -247,6 +257,10 @@ td{font-variant-numeric:tabular-nums}
 tfoot td{font-weight:600;border-bottom:0}
 .nota{color:var(--ink2);font-size:12px;margin:14px 2px 0}
 </style>
+<section id="v-precos" role="tabpanel" aria-labelledby="tab-precos" hidden>
+  <p class="sub" id="precos-nota"></p>
+  <div id="precos-lista"></div>
+</section>
 <section id="v-ativ" role="tabpanel" aria-labelledby="tab-ativ" hidden>
   <div class="filtros">
     <label>Período <select id="f-per"><option value="dia">Dia</option><option value="semana">Semana</option><option value="mes">Mês</option><option value="ano">Ano</option></select></label>
@@ -304,7 +318,7 @@ const rnd = n => Math.floor(Math.random() * n);
 
 const ESTADOS = {disponivel: 'Livre', em_uso: 'Em uso', concluido: 'Ciclo terminado', fora_servico: 'Fora de serviço', desconhecido: 'Sem leitura'};
 const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-const S = {latest: null, resumo: [], ocupDia: [], ocupHora: [], tipo: '', demo: false, aba: 'agora', mes: '', loja: '', q: '', estado: 'todas', verTabela: false, per: 'dia', lojaCalor: '', dias: []};
+const S = {latest: null, resumo: [], ocupDia: [], ocupHora: [], tipo: '', demo: false, aba: 'agora', mes: '', loja: '', q: '', estado: 'todas', verTabela: false, precos: [], per: 'dia', lojaCalor: '', dias: []};
 
 /* ---------- dados de demonstração (só quando não há data/latest.json) ---------- */
 const CIDADES = ['Albufeira','Lisboa','Porto','Faro','Coimbra','Braga','Setúbal','Évora','Aveiro','Leiria','Portimão','Viseu','Guimarães','Cascais','Sintra','Loulé','Lagos','Tavira','Almada','Oeiras','Amadora','Funchal'];
@@ -376,6 +390,11 @@ async function carregar() {
     S.ocupHora = oh && oh.startsWith('loja,') ? parseCSV(oh).slice(1).filter(r => r.length >= 6).map(r => ({loja: r[0], tipo: r[1], dow: +r[2], hora: +r[3], leit: +r[4], uso: +r[5]})) : [];
   } else if (!S.latest) {
     S.demo = true; S.latest = demoLatest(); S.resumo = demoResumo(S.latest.lojas);
+  }
+  const pc = await buscar('../precos.csv', false);
+  if (pc) {
+    const l = parseCSV(pc.split('\n').filter(x => x.trim() && !x.trim().startsWith('#')).join('\n')), cab = l[0] || [], ix = n => cab.indexOf(n);
+    S.precos = l.slice(1).filter(r => r.length > 4).map(r => ({loja: r[ix('loja')], tipo: r[ix('tipo')], modelo: r[ix('modelo')] || '', preco: +r[ix('preco_eur')], base: +r[ix('minutos_base')] || 0, desde: ix('desde') >= 0 ? r[ix('desde')] || '' : '', conf: ix('confirmado_em') >= 0 ? r[ix('confirmado_em')] || '' : ''}));
   }
   S.resumo.forEach(r => { r.mes = r.dia.slice(0, 7); });
 }
@@ -618,16 +637,42 @@ function renderAtividade() {
   desenhar();
 }
 
+/* ---------- vista "Preços" ---------- */
+function renderPrecos() {
+  const el = $('precos-lista'); el.textContent = '';
+  const hoje = hojeStr(), fd = d => d ? `${d.slice(8)}/${d.slice(5, 7)}/${d.slice(0, 4)}` : '', eur2 = v => eur(v);
+  $('precos-nota').textContent = 'Preços usados no cálculo da receita. Quando um preço muda, a mudança é registada com a data a partir da qual vale; os ciclos anteriores mantêm o preço antigo.';
+  if (!S.precos.length) { el.append(h('p', 'vazio', 'Não foi possível carregar a tabela de preços.')); return; }
+  const lojas = [...new Set(S.precos.map(p => p.loja))].sort((a, b) => a.localeCompare(b, 'pt'));
+  lojas.forEach(n => {
+    const linhas = S.precos.filter(p => p.loja === n), grupos = new Map();
+    linhas.forEach(p => { const k = p.tipo + '|' + p.modelo; (grupos.get(k) || grupos.set(k, []).get(k)).push(p); });
+    const atual = [], futuras = [];
+    grupos.forEach(g => { g.sort((a, b) => (a.desde || '').localeCompare(b.desde || '')); const ok = g.filter(p => !p.desde || p.desde <= hoje); if (ok.length) atual.push(ok[ok.length - 1]); g.filter(p => p.desde && p.desde > hoje).forEach(p => futuras.push(p)); });
+    const conf = linhas.map(p => p.conf).filter(Boolean).sort().pop() || '', dias = conf ? Math.floor((new Date(hoje) - new Date(conf)) / 86400000) : null;
+    const card = h('div', 'card preco-lj'); card.append(h('h3', null, n));
+    const chip = h('span', 'chip-c' + (dias === null || dias > 30 ? ' rever' : ''), conf ? `Confirmado em ${fd(conf)}${dias > 30 ? ' · a rever' : ''}` : 'Por confirmar'); card.append(chip);
+    const lav = atual.filter(p => p.tipo === 'lavadora').sort((a, b) => a.preco - b.preco), sec = atual.filter(p => p.tipo === 'secadora');
+    const lin = [];
+    lav.forEach(p => lin.push(['Lavadora ' + p.modelo + (p.desde ? ' (desde ' + fd(p.desde) + ')' : ''), eur2(p.preco) + ' por ciclo']));
+    sec.forEach(p => lin.push(['Secadora' + (p.desde ? ' (desde ' + fd(p.desde) + ')' : ''), `${eur2(p.preco)} por ${nf.format(p.base)} min · ${eur2(p.preco / p.base)}/min`]));
+    card.append(tabela(['Máquina', 'Preço'], lin));
+    futuras.sort((a, b) => a.desde.localeCompare(b.desde)).forEach(p => card.append(h('p', 'fut', `A partir de ${fd(p.desde)}: ${p.tipo === 'lavadora' ? 'Lavadora ' + p.modelo : 'Secadora'} passa a ${eur2(p.preco)}${p.base ? ' por ' + nf.format(p.base) + ' min' : ''}`)));
+    el.append(card);
+  });
+}
+
 /* ---------- ligação ---------- */
-function render() { renderAviso(); renderAgora(); if (S.aba === 'ativ') renderAtividade(); }
+function render() { renderAviso(); renderAgora(); if (S.aba === 'ativ') renderAtividade(); if (S.aba === 'precos') renderPrecos(); }
 function aba(a) {
   S.aba = a;
-  $('v-agora').hidden = a !== 'agora'; $('v-ativ').hidden = a !== 'ativ';
-  $('tab-agora').setAttribute('aria-selected', a === 'agora'); $('tab-ativ').setAttribute('aria-selected', a === 'ativ');
+  $('v-agora').hidden = a !== 'agora'; $('v-ativ').hidden = a !== 'ativ'; $('v-precos').hidden = a !== 'precos';
+  $('tab-agora').setAttribute('aria-selected', a === 'agora'); $('tab-ativ').setAttribute('aria-selected', a === 'ativ'); $('tab-precos').setAttribute('aria-selected', a === 'precos');
   if (a === 'ativ') renderAtividade();
+  if (a === 'precos') renderPrecos();
 }
 async function iniciar() {
-  $('tab-agora').onclick = () => aba('agora'); $('tab-ativ').onclick = () => aba('ativ');
+  $('tab-agora').onclick = () => aba('agora'); $('tab-ativ').onclick = () => aba('ativ'); $('tab-precos').onclick = () => aba('precos');
   $('f-q').oninput = e => { S.q = e.target.value; renderAgora(); };
   $('f-estado').onchange = e => { S.estado = e.target.value; renderAgora(); };
   $('f-per').onchange = e => { S.per = e.target.value; renderAtividade(); };
