@@ -297,13 +297,15 @@ def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: 
                             novos.append(_evento(loja, m, "inicio", agora, None, precos))
                             aberto = iso(agora)
                     else:
-                        esperado = max(ultimo - decorrido, 0)
-                        if resto > esperado + 3 and resto > ultimo - decorrido * 0.5:
-                            if decorrido >= ultimo:  # o anterior já tinha acabado: outro cliente
+                        # O contador da secadora também anda mais devagar que o relógio (ex.: 22 -> 19 em 10 min),
+                        # por isso só conta como novo pagamento se os minutos SUBIREM de forma clara em relação
+                        # à leitura anterior (mesma regra da lavadora).
+                        if resto > ultimo + 3:
+                            if decorrido >= ultimo:  # o anterior já teria acabado: outro cliente
                                 novos.append(_evento(loja, m, "inicio", agora, bloco(resto), precos))
                                 aberto = iso(agora)
                             else:  # ainda tinha tempo: acrescentaram tempo
-                                extra = resto - esperado
+                                extra = resto - ultimo
                                 novos.append(_evento(loja, m, "acrescimo", agora, max(round(extra / base), 1) * base if base else round(extra), precos))
             m.update(ciclo_iniciado_em=aberto, ciclo_pago=pago,
                      ciclo_ultimo_resto=resto if resto is not None else ant.get("ciclo_ultimo_resto"))
