@@ -276,9 +276,10 @@ def _minutos_arranque(resto, comp, base):
     if resto is None:
         return None
     if base:
-        k = max(-(-resto // base), 1)
-        if k * base - 10 <= resto <= k * base + 2:
-            return int(k * base)
+        k0 = max(-(-resto // base), 1)
+        for k in (k0, k0 - 1):  # o contador pode mostrar 1-2 min a mais do que o bloco pago (ex.: 37 para 2 blocos de 18)
+            if k >= 1 and k * base - 10 <= resto <= k * base + 2:
+                return int(k * base)
     return max(round(resto + comp), base)
 
 
