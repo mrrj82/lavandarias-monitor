@@ -38,14 +38,14 @@ jobs:
           while true; do
             agora=$(date +%s)
             [ $proxima -gt $agora ] && sleep $(( proxima - agora ))
-            python3 collector.py || echo "A recolha falhou nesta leitura"
+            timeout 240 python3 collector.py || echo "A recolha falhou nesta leitura"
             gravar=0
             [ $(( (proxima / 300) % 2 )) -eq 0 ] && gravar=1
             [ $(( proxima + 300 )) -gt $fim ] && gravar=1
             git add data
             if [ $gravar -eq 1 ] && ! git diff --cached --quiet; then
               git commit -q -m "dados $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-              git pull --rebase -q && git push -q || echo "Não foi possível gravar nesta leitura"
+              timeout 120 git pull --rebase -q && timeout 120 git push -q || echo "Não foi possível gravar nesta leitura"
             fi
             proxima=$(( proxima + 300 ))
             agora=$(date +%s)
