@@ -613,6 +613,24 @@ def acumular_ocupacao(lojas_saida: list[dict], agora: datetime) -> None:
 
 # ---------------------------------------------------------------- recolha
 
+def registar_leituras(lojas: list[dict], agora: datetime) -> None:
+    """Só para auditoria: guarda cada leitura (também as de :05, :15...) das máquinas em uso ou concluídas, durante 5 dias.
+    Não entra em nenhuma conta."""
+    caminho = DATA / f"leituras_recentes{SUFIXO}.csv"
+    corte = iso(agora - timedelta(days=5))
+    linhas = []
+    if caminho.exists():
+        with caminho.open(encoding="utf-8", newline="") as f:
+            linhas = [l for l in f.read().splitlines()[1:] if l and l[:20] >= corte]
+    for lj in lojas:
+        if not lj.get("ok"):
+            continue
+        for m in lj["maquinas"]:
+            if m.get("estado") in ("em_uso", "concluido"):
+                linhas.append(f"{iso(agora)},{lj['nome']},{m['numero']},{m['tipo']},{m['estado']},{'' if m.get('tempo_restante_min') is None else m['tempo_restante_min']}")
+    caminho.write_text("ts,loja,maquina,tipo,estado,resto_min\n" + "\n".join(linhas) + "\n", encoding="utf-8")
+
+
 def recolher() -> int:
     DATA.mkdir(exist_ok=True)
     agora = agora_utc()
@@ -642,6 +660,10 @@ def recolher() -> int:
 
     escrever_json(LATEST, {"gerado_em": iso(agora), "fonte": FONTE, "lojas": lojas_saida})
     acumular_ocupacao(lojas_saida, agora)
+    try:
+        registar_leituras(lojas_saida, agora)
+    except Exception as exc:  # auditoria: nunca pode estragar a recolha
+        print(f"[AVISO] leituras recentes: {exc}")
     migrar_secadoras()
     aplicar_correcoes()
     acrescentar_ciclos(ciclos_novos)
