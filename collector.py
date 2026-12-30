@@ -464,7 +464,7 @@ def migrar_secadoras() -> None:
 
 
 def aplicar_correcoes() -> None:
-    """correcoes.csv (id,acao,loja,maquina,registado_em): 'apagar' tira um pagamento registado por engano.
+    """correcoes.csv (id,acao,loja,maquina,registado_em): 'apagar' tira um pagamento registado por engano; 'ajustar' (colunas extra minutos,receita) corrige o valor.
     Cada correção aplica-se uma só vez (data/correcoes_aplicadas.txt)."""
     ficheiro = Path(__file__).with_name("correcoes.csv")
     feitas_f = DATA / "correcoes_aplicadas.txt"
@@ -474,12 +474,19 @@ def aplicar_correcoes() -> None:
     with ficheiro.open(encoding="utf-8", newline="") as f:
         pedidos = [r for r in csv.DictReader(l for l in f if l.strip() and not l.lstrip().startswith("#"))]
     for r in pedidos:
-        if r.get("id") in feitas or r.get("acao") != "apagar":
+        if r.get("id") in feitas or r.get("acao") not in ("apagar", "ajustar"):
             continue
         caminho = DATA / f"ciclos{SUFIXO}-{dia_local(r['registado_em'])[:7]}.csv"
         linhas = _ler_ciclos(caminho)
         alvo = next((c for c in linhas if (c["loja"], c["maquina"], c["registado_em"]) == (r["loja"], r["maquina"], r["registado_em"])), None)
-        if alvo:
+        if alvo and r["acao"] == "ajustar":  # troca os minutos e a receita do pagamento (colunas minutos,receita)
+            novo = dict(alvo, minutos_pagos=r["minutos"], receita_eur=r["receita"])
+            linhas[linhas.index(alvo)] = novo
+            _escrever_ciclos(caminho, linhas)
+            atualizar_resumo([alvo], sinal=-1)
+            atualizar_resumo([novo], sinal=1)
+            print(f"[CORREÇÃO] {r['id']}: pagamento ajustado")
+        elif alvo:
             linhas.remove(alvo)
             _escrever_ciclos(caminho, linhas)
             atualizar_resumo([alvo], sinal=-1)

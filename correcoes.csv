@@ -1,3 +1,7 @@
 # Correções únicas a pagamentos registados por engano. acao=apagar tira a linha e acerta o resumo.
-id,acao,loja,maquina,registado_em
-bv-w3-duplicado,apagar,Bela Vista,W3,2026-12-28T09:14:00Z
+# acao=ajustar troca os minutos e a receita da linha (colunas minutos e receita).
+id,acao,loja,maquina,registado_em,minutos,receita
+bv-w3-duplicado,apagar,Bela Vista,W3,2026-12-28T09:14:00Z,,
+algoz-d8-0930,ajustar,Algoz,D8,2026-12-30T09:00:05Z,36,6.0
+algoz-d6-acresc-0930,apagar,Algoz,D6,2026-12-30T09:30:05Z,,
+algoz-d6-acresc-0950,apagar,Algoz,D6,2026-12-30T09:50:05Z,,
