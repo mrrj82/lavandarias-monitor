@@ -278,7 +278,8 @@ def _minutos_arranque(resto, comp, base):
     if base:
         k0 = max(-(-resto // base), 1)
         for k in (k0, k0 - 1):  # o contador pode mostrar 1-2 min a mais do que o bloco pago (ex.: 37 para 2 blocos de 18)
-            if k >= 1 and k * base - 10 <= resto <= k * base + 2:
+            # a janela de baixo é o tempo que pode ter passado desde o arranque (= intervalo entre leituras = 2*comp)
+            if k >= 1 and k * base - max(2 * comp, 2) <= resto <= k * base + 2:
                 return int(k * base)
     return max(round(resto + comp), base)
 
