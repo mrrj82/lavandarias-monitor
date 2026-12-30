@@ -565,11 +565,17 @@ def acumular_ocupacao(lojas_saida: list[dict], agora: datetime) -> None:
     if OCUP_DIA.exists():
         with OCUP_DIA.open(encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
-                diaria[(r["dia"], r["loja"], r["tipo"])] = [int(r["leituras"]), int(r["uso"]), int(r["fora"])]
+                try:
+                    diaria[(r["dia"], r["loja"], r["tipo"])] = [int(r["leituras"]), int(r["uso"]), int(r["fora"])]
+                except (TypeError, ValueError):
+                    continue  # linha incompleta: ignora em vez de parar a recolha
     if OCUP_HORA.exists():
         with OCUP_HORA.open(encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
-                horaria[(r["loja"], r["tipo"], int(r["dia_semana"]), int(r["hora"]))] = [int(r["leituras"]), int(r["uso"])]
+                try:
+                    horaria[(r["loja"], r["tipo"], int(r["dia_semana"]), int(r["hora"]))] = [int(r["leituras"]), int(r["uso"])]
+                except (TypeError, ValueError):
+                    continue
     # uma só vez: junta as leituras anteriores ao início desta contagem (recuperadas do histórico do repositório)
     marca, feitas_f = "ocup-retro-1", DATA / "correcoes_aplicadas.txt"
     feitas = feitas_f.read_text(encoding="utf-8").split() if feitas_f.exists() else []

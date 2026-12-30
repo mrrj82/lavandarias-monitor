@@ -32,6 +32,7 @@ jobs:
         run: |
           git config user.name "recolha-bot"
           git config user.email "recolha-bot@users.noreply.github.com"
+          git checkout -B main  # as execuções agendadas arrancam sem ramo (HEAD solto) e não conseguiam gravar
           fim=$(( $(date +%s) + 5*3600 + 30*60 ))
           # leituras alinhadas ao relógio: :00, :05, :10... (mais ~5 s); grava-se só nas que caem em :X0
           proxima=$(( ( $(date +%s) / 300 + 1 ) * 300 + 5 ))
@@ -45,7 +46,7 @@ jobs:
             git add data
             if [ $gravar -eq 1 ] && ! git diff --cached --quiet; then
               git commit -q -m "dados $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-              timeout 120 git pull --rebase -q && timeout 120 git push -q || echo "Não foi possível gravar nesta leitura"
+              timeout 120 git pull --rebase -q origin main && timeout 120 git push -q origin HEAD:main || echo "Não foi possível gravar nesta leitura"
             fi
             proxima=$(( proxima + 300 ))
             agora=$(date +%s)

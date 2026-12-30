@@ -1,0 +1,40 @@
+name: Vigia da recolha
+# Corre de 15 em 15 minutos. Se a última gravação tiver mais de 25 minutos, cancela a recolha presa, lança uma nova
+# e marca esta execução como falhada (o GitHub envia email ao dono do repositório quando um workflow falha).
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  vigiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar a última leitura
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          idade=$(python3 - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          d = json.load(open("data/latest.json"))
+          t = datetime.fromisoformat(d["gerado_em"].replace("Z", "+00:00"))
+          print(int((datetime.now(timezone.utc) - t).total_seconds() // 60))
+          PY
+          )
+          echo "Última leitura gravada há ${idade} min"
+          if [ "$idade" -le 25 ]; then exit 0; fi
+          echo "::warning::Recolha parada há ${idade} min: a reiniciar"
+          for id in $(gh run list --workflow recolha.yml --status in_progress --json databaseId --jq '.[].databaseId'); do
+            gh run cancel "$id" || true
+          done
+          sleep 15
+          gh workflow run recolha.yml --ref main
+          echo "Recolha reiniciada"
+          exit 1
