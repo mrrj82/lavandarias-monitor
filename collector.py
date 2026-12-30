@@ -341,8 +341,7 @@ def processar_ciclos(loja: dict, leituras: list[dict], anteriores: dict, agora: 
                                 comp = min(max(decorrido - ultimo, 0), 10) / 2
                                 novos.append(_evento(loja, m, "inicio", agora, _minutos_arranque(resto, comp, base), precos))
                                 aberto = iso(agora)
-                            elif resto > ultimo + 1:  # ainda tinha tempo e o contador SUBIU: acrescentaram crédito
-                                # (se só desceu menos do que o relógio, a máquina esteve parada, p. ex. porta aberta: não é pagamento)
+                            else:  # ainda tinha tempo: acrescentaram crédito
                                 novos.append(_evento(loja, m, "acrescimo", agora, round(extra), precos))
             m.update(ciclo_iniciado_em=aberto, ciclo_pago=pago,
                      ciclo_ultimo_resto=resto if resto is not None else ant.get("ciclo_ultimo_resto"))

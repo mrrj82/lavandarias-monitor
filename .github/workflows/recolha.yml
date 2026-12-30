@@ -1,7 +1,7 @@
 name: Recolha
 
 # O agendador do GitHub falha muitas execuções (nas últimas horas só correu ~1 em cada 5).
-# Por isso cada execução fica a trabalhar até ~5h30 e lê de 10 em 10 minutos por si própria;
+# Por isso cada execução fica a trabalhar até ~5h30 e lê de 5 em 5 minutos por si própria (grava no repositório de 10 em 10, para não passar o limite de publicações do Pages);
 # no fim volta a lançar-se sozinha. O agendamento de hora a hora serve só de rede de segurança.
 # Também podes correr à mão: separador Actions -> Recolha -> Run workflow.
 on:
@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Recolher de 10 em 10 minutos
+      - name: Recolher de 5 em 5 minutos
         env:
           SQ_EMAIL: ${{ secrets.SQ_EMAIL }}
           SQ_PASSWORD: ${{ secrets.SQ_PASSWORD }}
@@ -33,21 +33,24 @@ jobs:
           git config user.name "recolha-bot"
           git config user.email "recolha-bot@users.noreply.github.com"
           fim=$(( $(date +%s) + 5*3600 + 30*60 ))
-          # leituras alinhadas ao relógio: :00, :10, :20... (mais ~5 s)
-          proxima=$(( ( $(date +%s) / 600 + 1 ) * 600 + 5 ))
+          # leituras alinhadas ao relógio: :00, :05, :10... (mais ~5 s); grava-se só nas que caem em :X0
+          proxima=$(( ( $(date +%s) / 300 + 1 ) * 300 + 5 ))
           while true; do
             agora=$(date +%s)
             [ $proxima -gt $agora ] && sleep $(( proxima - agora ))
             python3 collector.py || echo "A recolha falhou nesta leitura"
+            gravar=0
+            [ $(( (proxima / 300) % 2 )) -eq 0 ] && gravar=1
+            [ $(( proxima + 300 )) -gt $fim ] && gravar=1
             git add data
-            if ! git diff --cached --quiet; then
+            if [ $gravar -eq 1 ] && ! git diff --cached --quiet; then
               git commit -q -m "dados $(date -u +%Y-%m-%dT%H:%M:%SZ)"
               git pull --rebase -q && git push -q || echo "Não foi possível gravar nesta leitura"
             fi
-            proxima=$(( proxima + 600 ))
+            proxima=$(( proxima + 300 ))
             agora=$(date +%s)
             [ $proxima -gt $fim ] && break
-            [ $proxima -le $agora ] && proxima=$(( ( agora / 600 + 1 ) * 600 + 5 ))
+            [ $proxima -le $agora ] && proxima=$(( ( agora / 300 + 1 ) * 300 + 5 ))
           done
           # volta a lançar-se: fica em fila e arranca quando esta terminar
           gh workflow run recolha.yml --ref "${GITHUB_REF_NAME}" || echo "Não consegui relançar; o agendamento horário retoma"
