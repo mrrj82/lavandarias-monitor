@@ -2,6 +2,17 @@ algoz-d6-acresc-0930
 algoz-d6-acresc-0950
 algoz-d8-0930
 bv-w3-duplicado
+jan30-algoz-d7-1200
+jan30-algoz-d8-1050
+jan30-algoz-d8-1140
+jan30-bela-d7-1145
+jan30-bela-d7-1200
+jan30-bela-d8-1200
+jan30-corcovada-d10-1120
+jan30-corcovada-d10-1150
+jan30-corcovada-d8-1105
+jan30-corcovada-d9-1145
+jan30-residence-d9-1100
 ocup-retro-1
 secadoras-v2
 secadoras-v3
