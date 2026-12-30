@@ -1254,3 +1254,35 @@ ts,loja,maquina,tipo,estado,resto_min
 2026-12-30T17:40:05Z,Residence,D7,secadora,em_uso,8
 2026-12-30T17:40:05Z,Bela Vista,D10,secadora,em_uso,18
 2026-12-30T17:40:05Z,Bela Vista,D12,secadora,em_uso,15
+2026-12-30T17:45:05Z,Algoz,D5,secadora,em_uso,6
+2026-12-30T17:45:05Z,Algoz,D8,secadora,em_uso,10
+2026-12-30T17:45:05Z,Guia,W3,lavadora,em_uso,11
+2026-12-30T17:45:05Z,Guia,W4,lavadora,em_uso,24
+2026-12-30T17:45:05Z,Guia,D5,secadora,em_uso,12
+2026-12-30T17:45:05Z,Guia,D6,secadora,em_uso,3
+2026-12-30T17:45:05Z,Guia,D7,secadora,em_uso,7
+2026-12-30T17:45:05Z,Guia,D8,secadora,em_uso,24
+2026-12-30T17:45:05Z,Loulé,W6,lavadora,em_uso,7
+2026-12-30T17:45:05Z,Loulé,W7,lavadora,em_uso,7
+2026-12-30T17:45:05Z,Loulé,W8,lavadora,em_uso,6
+2026-12-30T17:45:05Z,Loulé,D12,secadora,em_uso,6
+2026-12-30T17:45:05Z,Loulé,D15,secadora,em_uso,8
+2026-12-30T17:45:05Z,Residence,D6,secadora,em_uso,44
+2026-12-30T17:45:05Z,Residence,D7,secadora,em_uso,2
+2026-12-30T17:45:05Z,Bela Vista,D10,secadora,em_uso,12
+2026-12-30T17:45:05Z,Bela Vista,D12,secadora,em_uso,10
+2026-12-30T17:50:05Z,Algoz,D5,secadora,concluido,
+2026-12-30T17:50:05Z,Algoz,D8,secadora,em_uso,5
+2026-12-30T17:50:05Z,Guia,W3,lavadora,em_uso,8
+2026-12-30T17:50:05Z,Guia,W4,lavadora,em_uso,19
+2026-12-30T17:50:05Z,Guia,D5,secadora,em_uso,6
+2026-12-30T17:50:05Z,Guia,D7,secadora,em_uso,1
+2026-12-30T17:50:05Z,Guia,D8,secadora,em_uso,18
+2026-12-30T17:50:05Z,Loulé,W6,lavadora,em_uso,4
+2026-12-30T17:50:05Z,Loulé,W7,lavadora,em_uso,5
+2026-12-30T17:50:05Z,Loulé,W8,lavadora,concluido,
+2026-12-30T17:50:05Z,Loulé,D12,secadora,em_uso,2
+2026-12-30T17:50:05Z,Loulé,D15,secadora,em_uso,3
+2026-12-30T17:50:05Z,Residence,D6,secadora,em_uso,44
+2026-12-30T17:50:05Z,Bela Vista,D10,secadora,em_uso,7
+2026-12-30T17:50:05Z,Bela Vista,D12,secadora,em_uso,6
