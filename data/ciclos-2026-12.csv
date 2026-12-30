@@ -625,15 +625,13 @@ Bela Vista,Albufeira,D8,secadora,inicio,2026-12-30T08:20:05Z,10,Tumbler 14 kg. S
 Bela Vista,Albufeira,W6,lavadora,inicio,2026-12-30T08:40:05Z,,SY180U,8.5
 Algoz,Silves,W3,lavadora,inicio,2026-12-30T08:50:05Z,,SY105U,6.0
 Bela Vista,Albufeira,W1,lavadora,inicio,2026-12-30T08:50:05Z,,SY80U,4.5
-Algoz,Silves,D8,secadora,inicio,2026-12-30T09:00:05Z,42,Tumbler 14 kg. Stack,7.0
+Algoz,Silves,D8,secadora,inicio,2026-12-30T09:00:05Z,36,Tumbler 14 kg. Stack,6.0
 Algoz,Silves,D6,secadora,inicio,2026-12-30T09:20:05Z,36,Tumbler 14 kg. Stack,6.0
 Guia,Albufeira,D8,secadora,inicio,2026-12-30T09:20:05Z,30,Tumbler 14 kg. Stack,4.5
-Algoz,Silves,D6,secadora,acrescimo,2026-12-30T09:30:05Z,9,Tumbler 14 kg. Stack,1.5
 Guia,Albufeira,W3,lavadora,inicio,2026-12-30T09:30:05Z,,SY135U,7.5
 Bela Vista,Albufeira,D8,secadora,inicio,2026-12-30T09:30:05Z,10,Tumbler 14 kg. Stack,1.5
 Bela Vista,Albufeira,D11,secadora,inicio,2026-12-30T09:30:05Z,20,Tumbler 14 kg. Stack,3.0
 Algoz,Silves,D5,secadora,inicio,2026-12-30T09:40:06Z,18,Tumbler 14 kg. Stack,3.0
-Algoz,Silves,D6,secadora,acrescimo,2026-12-30T09:50:05Z,4,Tumbler 14 kg. Stack,0.5
 Guia,Albufeira,D8,secadora,inicio,2026-12-30T09:50:05Z,10,Tumbler 14 kg. Stack,1.5
 Guia,Albufeira,D7,secadora,inicio,2026-12-30T10:00:05Z,10,Tumbler 14 kg. Stack,1.5
 Guia,Albufeira,D8,secadora,inicio,2026-12-30T10:00:05Z,30,Tumbler 14 kg. Stack,4.5
@@ -675,3 +673,6 @@ Corcovada,Albufeira,W2,lavadora,inicio,2026-12-30T11:10:05Z,,SY180U,9.0
 Corcovada,Albufeira,W6,lavadora,inicio,2026-12-30T11:10:05Z,,SY80U,5.0
 Corcovada,Albufeira,D12,secadora,inicio,2026-12-30T11:10:05Z,16,Tumbler 14 kg. Stack,2.0
 Bela Vista,Albufeira,D10,secadora,acrescimo,2026-12-30T11:10:05Z,10,Tumbler 14 kg. Stack,1.5
+Corcovada,Albufeira,W1,lavadora,inicio,2026-12-30T11:15:05Z,,SY180U,9.0
+Algoz,Silves,D7,secadora,inicio,2026-12-30T11:20:05Z,36,Tumbler 14 kg. Stack,6.0
+Corcovada,Albufeira,D10,secadora,inicio,2026-12-30T11:20:05Z,32,Tumbler 14 kg. Stack,4.0
