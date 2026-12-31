@@ -53,3 +53,7 @@ Para ligar à app: implementar `fetch_location_status()` com o pedido real e mud
 
 - `resumo_diario.csv` tem, por dia e loja, a receita total e a divisão `receita_lav_eur` (lavagens) e `receita_sec_eur` (secagens).
 - Nada é apagado automaticamente: o GitHub guarda todos os ficheiros e todo o histórico das alterações enquanto o repositório existir. Crescem pouco: `resumo_diario.csv` ~ algumas dezenas de KB por ano e `ciclos-AAAA-MM.csv` ~ 100 KB por mês; o que mais pesa é o histórico das leituras (`latest.json` a cada 10 min), na ordem de 100 a 200 MB por ano.
+
+## Máquinas para animais (Frontload)
+Loulé W250 e Residence W5 são máquinas para animais. Mantêm-se sempre na recolha (ciclos, receita e ocupação) para
+permitir avaliar mais tarde se compensa ter uma. Não apagar nem filtrar estes dados. Preço atual: 4,00 € por ciclo.
