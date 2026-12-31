@@ -81,7 +81,7 @@ Algoz,lavadora,3,7,48,0
 Algoz,lavadora,3,8,48,0
 Algoz,lavadora,3,9,48,20
 Algoz,lavadora,3,10,48,11
-Algoz,lavadora,3,11,12,5
+Algoz,lavadora,3,11,20,9
 Algoz,lavadora,6,22,20,0
 Algoz,lavadora,6,23,8,0
 Algoz,secadora,0,0,4,0
@@ -166,7 +166,7 @@ Algoz,secadora,3,7,48,4
 Algoz,secadora,3,8,48,0
 Algoz,secadora,3,9,48,2
 Algoz,secadora,3,10,48,15
-Algoz,secadora,3,11,12,0
+Algoz,secadora,3,11,20,0
 Algoz,secadora,6,22,20,0
 Algoz,secadora,6,23,8,0
 Bela Vista,lavadora,0,0,6,0
@@ -251,7 +251,7 @@ Bela Vista,lavadora,3,7,72,0
 Bela Vista,lavadora,3,8,72,0
 Bela Vista,lavadora,3,9,72,22
 Bela Vista,lavadora,3,10,72,31
-Bela Vista,lavadora,3,11,18,9
+Bela Vista,lavadora,3,11,30,15
 Bela Vista,lavadora,6,22,12,0
 Bela Vista,lavadora,6,23,12,0
 Bela Vista,secadora,0,0,6,0
@@ -336,7 +336,7 @@ Bela Vista,secadora,3,7,72,0
 Bela Vista,secadora,3,8,72,0
 Bela Vista,secadora,3,9,72,0
 Bela Vista,secadora,3,10,72,23
-Bela Vista,secadora,3,11,18,6
+Bela Vista,secadora,3,11,30,8
 Bela Vista,secadora,6,22,12,0
 Bela Vista,secadora,6,23,12,0
 Corcovada,lavadora,0,0,7,0
@@ -421,7 +421,7 @@ Corcovada,lavadora,3,7,84,0
 Corcovada,lavadora,3,8,84,0
 Corcovada,lavadora,3,9,84,15
 Corcovada,lavadora,3,10,83,32
-Corcovada,lavadora,3,11,20,5
+Corcovada,lavadora,3,11,34,9
 Corcovada,lavadora,6,22,21,0
 Corcovada,lavadora,6,23,14,0
 Corcovada,secadora,0,0,6,0
@@ -506,7 +506,7 @@ Corcovada,secadora,3,7,72,0
 Corcovada,secadora,3,8,72,0
 Corcovada,secadora,3,9,72,0
 Corcovada,secadora,3,10,72,10
-Corcovada,secadora,3,11,18,6
+Corcovada,secadora,3,11,30,12
 Corcovada,secadora,6,22,18,0
 Corcovada,secadora,6,23,12,0
 Guia,lavadora,0,0,4,0
@@ -591,7 +591,7 @@ Guia,lavadora,3,7,48,0
 Guia,lavadora,3,8,48,0
 Guia,lavadora,3,9,48,9
 Guia,lavadora,3,10,48,22
-Guia,lavadora,3,11,12,7
+Guia,lavadora,3,11,20,11
 Guia,lavadora,6,22,24,0
 Guia,lavadora,6,23,8,0
 Guia,secadora,0,0,4,0
@@ -676,7 +676,7 @@ Guia,secadora,3,7,48,0
 Guia,secadora,3,8,48,5
 Guia,secadora,3,9,48,15
 Guia,secadora,3,10,48,21
-Guia,secadora,3,11,12,6
+Guia,secadora,3,11,20,9
 Guia,secadora,6,22,24,0
 Guia,secadora,6,23,8,0
 Loulé,lavadora,0,0,7,0
@@ -759,7 +759,7 @@ Loulé,lavadora,3,7,84,0
 Loulé,lavadora,3,8,84,35
 Loulé,lavadora,3,9,84,28
 Loulé,lavadora,3,10,84,40
-Loulé,lavadora,3,11,21,13
+Loulé,lavadora,3,11,35,19
 Loulé,lavadora,6,22,7,0
 Loulé,lavadora,6,23,14,0
 Loulé,secadora,0,0,11,0
@@ -842,7 +842,7 @@ Loulé,secadora,3,7,132,0
 Loulé,secadora,3,8,132,0
 Loulé,secadora,3,9,132,30
 Loulé,secadora,3,10,132,10
-Loulé,secadora,3,11,33,5
+Loulé,secadora,3,11,55,11
 Loulé,secadora,6,22,11,0
 Loulé,secadora,6,23,22,0
 Residence,lavadora,0,0,5,0
@@ -927,7 +927,7 @@ Residence,lavadora,3,7,60,0
 Residence,lavadora,3,8,60,0
 Residence,lavadora,3,9,60,0
 Residence,lavadora,3,10,60,1
-Residence,lavadora,3,11,15,3
+Residence,lavadora,3,11,25,7
 Residence,lavadora,6,22,15,0
 Residence,lavadora,6,23,10,0
 Residence,secadora,0,0,5,0
@@ -1012,6 +1012,6 @@ Residence,secadora,3,7,60,0
 Residence,secadora,3,8,60,0
 Residence,secadora,3,9,60,0
 Residence,secadora,3,10,60,0
-Residence,secadora,3,11,15,0
+Residence,secadora,3,11,25,0
 Residence,secadora,6,22,15,0
 Residence,secadora,6,23,10,0
