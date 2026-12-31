@@ -39,6 +39,9 @@ jobs:
           while true; do
             agora=$(date +%s)
             [ $proxima -gt $agora ] && sleep $(( proxima - agora ))
+            if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then  # sobra de um conflito anterior
+              git rebase --abort 2>/dev/null || true; git fetch -q origin main && git reset -q --hard origin/main
+            fi
             timeout 240 python3 collector.py || echo "A recolha falhou nesta leitura"
             gravar=0
             [ $(( (proxima / 300) % 2 )) -eq 0 ] && gravar=1
@@ -46,7 +49,13 @@ jobs:
             git add data
             if [ $gravar -eq 1 ] && ! git diff --cached --quiet; then
               git commit -q -m "dados $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-              timeout 120 git pull --rebase -q origin main && timeout 120 git push -q origin HEAD:main || echo "Não foi possível gravar nesta leitura"
+              if ! timeout 120 git pull --rebase -q origin main; then
+                # conflito (alguém gravou ao mesmo tempo): desfaz e fica com o estado do repositório, em vez de ficar preso a meio
+                git rebase --abort 2>/dev/null || true
+                git fetch -q origin main && git reset -q --hard origin/main
+                echo "Conflito ao gravar: reposto o estado do repositório (esta leitura perdeu-se)"
+              fi
+              timeout 120 git push -q origin HEAD:main || echo "Não foi possível gravar nesta leitura"
             fi
             proxima=$(( proxima + 300 ))
             agora=$(date +%s)
