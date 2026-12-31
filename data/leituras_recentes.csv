@@ -3712,3 +3712,9 @@ ts,loja,maquina,tipo,estado,resto_min
 2026-12-31T20:20:05Z,Loulé,D16,secadora,em_uso,5
 2026-12-31T20:20:05Z,Loulé,D18,secadora,em_uso,7
 2026-12-31T20:20:05Z,Residence,D8,secadora,em_uso,22
+2026-12-31T20:25:05Z,Algoz,W3,lavadora,em_uso,0
+2026-12-31T20:25:05Z,Loulé,D16,secadora,concluido,
+2026-12-31T20:25:05Z,Loulé,D18,secadora,em_uso,3
+2026-12-31T20:25:05Z,Residence,D8,secadora,em_uso,18
+2026-12-31T20:30:05Z,Algoz,W3,lavadora,em_uso,0
+2026-12-31T20:30:05Z,Residence,D8,secadora,em_uso,12
