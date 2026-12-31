@@ -3736,3 +3736,7 @@ ts,loja,maquina,tipo,estado,resto_min
 2026-12-31T21:25:05Z,Residence,W3,lavadora,em_uso,26
 2026-12-31T21:30:05Z,Algoz,W3,lavadora,em_uso,0
 2026-12-31T21:30:05Z,Residence,W3,lavadora,em_uso,20
+2026-12-31T21:35:05Z,Algoz,W3,lavadora,em_uso,0
+2026-12-31T21:35:05Z,Residence,W3,lavadora,em_uso,15
+2026-12-31T21:40:05Z,Algoz,W3,lavadora,em_uso,0
+2026-12-31T21:40:05Z,Residence,W3,lavadora,em_uso,12
