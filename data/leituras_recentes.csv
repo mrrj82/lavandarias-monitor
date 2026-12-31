@@ -3629,3 +3629,22 @@ ts,loja,maquina,tipo,estado,resto_min
 2026-12-31T19:20:05Z,Corcovada,D8,secadora,em_uso,24
 2026-12-31T19:20:05Z,Corcovada,D12,secadora,em_uso,16
 2026-12-31T19:20:05Z,Bela Vista,D10,secadora,em_uso,5
+2026-12-31T19:25:05Z,Algoz,W3,lavadora,em_uso,0
+2026-12-31T19:25:05Z,Algoz,D6,secadora,em_uso,10
+2026-12-31T19:25:05Z,Guia,W3,lavadora,em_uso,7
+2026-12-31T19:25:05Z,Guia,W4,lavadora,em_uso,8
+2026-12-31T19:25:05Z,Guia,D5,secadora,em_uso,7
+2026-12-31T19:25:05Z,Guia,D7,secadora,em_uso,7
+2026-12-31T19:25:05Z,Corcovada,D8,secadora,em_uso,18
+2026-12-31T19:25:05Z,Corcovada,D12,secadora,em_uso,12
+2026-12-31T19:25:05Z,Corcovada,D13,secadora,em_uso,32
+2026-12-31T19:25:05Z,Bela Vista,D10,secadora,concluido,
+2026-12-31T19:30:05Z,Algoz,W3,lavadora,em_uso,0
+2026-12-31T19:30:05Z,Algoz,D6,secadora,em_uso,6
+2026-12-31T19:30:05Z,Guia,W3,lavadora,em_uso,3
+2026-12-31T19:30:05Z,Guia,W4,lavadora,em_uso,6
+2026-12-31T19:30:05Z,Guia,D5,secadora,em_uso,1
+2026-12-31T19:30:05Z,Guia,D7,secadora,em_uso,3
+2026-12-31T19:30:05Z,Corcovada,D8,secadora,em_uso,14
+2026-12-31T19:30:05Z,Corcovada,D12,secadora,em_uso,8
+2026-12-31T19:30:05Z,Corcovada,D13,secadora,em_uso,26
