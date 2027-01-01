@@ -4175,3 +4175,15 @@ ts,loja,maquina,tipo,estado,resto_min
 2027-01-01T13:00:05Z,Algoz,D7,secadora,em_uso,18
 2027-01-01T13:00:05Z,Corcovada,W5,lavadora,em_uso,4
 2027-01-01T13:00:05Z,Loulé,D17,secadora,concluido,
+2027-01-01T13:05:05Z,Algoz,W4,lavadora,em_uso,0
+2027-01-01T13:05:05Z,Algoz,D5,secadora,concluido,
+2027-01-01T13:05:05Z,Algoz,D6,secadora,em_uso,29
+2027-01-01T13:05:05Z,Algoz,D7,secadora,em_uso,18
+2027-01-01T13:05:05Z,Loulé,D17,secadora,concluido,
+2027-01-01T13:10:05Z,Algoz,W4,lavadora,em_uso,0
+2027-01-01T13:10:05Z,Algoz,D6,secadora,em_uso,25
+2027-01-01T13:10:05Z,Algoz,D7,secadora,em_uso,18
+2027-01-01T13:10:05Z,Corcovada,W2,lavadora,em_uso,0
+2027-01-01T13:10:05Z,Corcovada,W7,lavadora,em_uso,32
+2027-01-01T13:10:05Z,Corcovada,D13,secadora,em_uso,20
+2027-01-01T13:10:05Z,Loulé,D17,secadora,concluido,
