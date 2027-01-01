@@ -592,7 +592,7 @@ function renderComparacao() {
     const rs = S.resumo.filter(r => r.dia >= per.ini && r.dia <= per.fim && r.loja === n);
     const dias = new Set(rs.map(r => r.dia)).size, soma = c => rs.reduce((x, r) => x + (r[c] || 0), 0);
     const lav = soma('lav'), sec = soma('sec'), rl = soma('recL'), rsc = soma('recS'), ms = soma('minS'), nl = nu(n, 'lavadora'), ns = nu(n, 'secadora');
-    return {n, lav: [lav, div(lav, nl * dias), rl, div(rl, nl * dias), div(rl, lav)], sec: [sec, ms, div(ms, ns * dias), rsc, div(rsc, ns * dias), div(rsc, ms / 10)], tot: [rl, rsc, rl + rsc]};
+    return {n, lav: [lav, div(lav, nl * dias), rl, div(rl, nl * dias), div(rl, lav)], sec: [sec, ms, div(ms, ns * dias), rsc, div(rsc, ns * dias), div(rsc, ms / 10)], tot: [rl, rsc, rl + rsc, div(rl + rsc, nl + ns)]};
   });
   const bloco = (titulo, cols, fmt, k) => {
     el.append(h('h3', 'comp-tit', titulo));
@@ -606,7 +606,7 @@ function renderComparacao() {
   };
   bloco('Lavadoras', ['Lavagens', 'Lavagens por lavadora por dia', 'Receita das lavagens', 'Receita por lavadora por dia', 'Preço médio por lavagem'], [n0, n1, eur, eur, eur], 'lav');
   bloco('Secadoras', ['Secagens', 'Minutos secados', 'Minutos por secadora por dia', 'Receita das secagens', 'Receita por secadora por dia', 'Receita por 10 min de secagem'], [n0, n0, n0, eur, eur, eur], 'sec');
-  bloco('Total da loja', ['Receita das lavagens', 'Receita das secagens', 'Receita total'], [eur, eur, eur], 'tot');
+  bloco('Total da loja', ['Receita das lavagens', 'Receita das secagens', 'Receita total', 'Receita por máquina'], [eur, eur, eur, eur], 'tot');
 }
 function renderCalor() {
   const el = $('calor'); const scrollAntes = el.scrollLeft, jaTinha = el.childElementCount > 0; el.textContent = ''; $('f-tipo').value = S.tipo;
