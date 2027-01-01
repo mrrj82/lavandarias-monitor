@@ -694,7 +694,7 @@ function renderPrecos() {
 /* ---------- perguntas ---------- */
 const PERG = {rank: 'Receita por máquina no período escolhido: as 3 que mais e as 3 que menos venderam em cada loja.',
   horas: 'Ocupação média entre as 8h e as 21h, desde que a recolha começou (não depende do período escolhido).',
-  capac: 'Utilização entre as 8h e as 21h, desde que a recolha começou. O valor é uma estimativa: assume que a receita cresce na mesma proporção que a utilização.',
+  capac: 'Utilização entre as 8h e as 21h, desde que a recolha começou. +10 % de utilização quer dizer somar 10 à percentagem da coluna "Em uso" (por exemplo, de 20 % para 30 %). O valor é uma estimativa: assume que a receita cresce na mesma proporção que a utilização.',
   avaria: 'Receita estimada que se perdeu no período por máquinas fora de serviço: a receita média de uma máquina a trabalhar, multiplicada pelo tempo em que estiveram paradas.'};
 const DOW = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
 const _fmtLx = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit'});
@@ -762,7 +762,7 @@ async function renderPerguntas() {
       const rec = rs.reduce((x, r) => x + (tp === 'lavadora' ? r.recL : r.recS), 0), dia = dias ? rec / dias : 0;
       linhas.push([n, tp === 'lavadora' ? 'Lavadoras' : 'Secadoras', pct(u), pct(1 - u), u > 0 && dia ? '≈ ' + eur(dia * .1 / u) + ' / dia' : '—']);
     }));
-    res.textContent = ''; res.append(h('div', 'card').appendChild(tabelaPerg(['Loja', 'Máquinas', 'Em uso (8h–21h)', 'Livres', 'Mais 10 pontos de utilização valem'], linhas)).parentNode);
+    res.textContent = ''; res.append(h('div', 'card').appendChild(tabelaPerg(['Loja', 'Máquinas', 'Em uso (8h–21h)', 'Livres', 'Receita extra por dia com +10 % de utilização'], linhas)).parentNode);
     if (!linhas.length) res.append(h('p', 'sub', 'Ainda sem dados suficientes.'));
     return;
   } else {
