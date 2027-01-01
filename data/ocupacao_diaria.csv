@@ -59,17 +59,19 @@ dia,loja,tipo,leituras,uso,fora
 2026-12-31,Loulé,secadora,3017,172,0
 2026-12-31,Residence,lavadora,1375,60,0
 2026-12-31,Residence,secadora,1375,40,0
-2027-01-01,Algoz,lavadora,940,107,0
-2027-01-01,Algoz,secadora,940,88,0
-2027-01-01,Bela Vista,lavadora,1410,96,0
-2027-01-01,Bela Vista,secadora,1410,79,0
-2027-01-01,Corcovada,lavadora,1641,150,0
-2027-01-01,Corcovada,secadora,1410,138,0
+2027-01-01,Algoz,lavadora,948,111,0
+2027-01-01,Algoz,secadora,948,90,0
+2027-01-01,Bela Vista,lavadora,1422,98,0
+2027-01-01,Bela Vista,secadora,1422,81,0
+2027-01-01,Corcovada,lavadora,1655,150,0
+2027-01-01,Corcovada,secadora,1422,144,0
 2027-01-01,Correr,lavadora,16,0,0
 2027-01-01,Correr,secadora,20,0,0
-2027-01-01,Guia,lavadora,940,102,0
-2027-01-01,Guia,secadora,940,57,0
-2027-01-01,Loulé,lavadora,1645,68,0
-2027-01-01,Loulé,secadora,2585,74,0
-2027-01-01,Residence,lavadora,1175,37,0
-2027-01-01,Residence,secadora,1175,29,0
+2027-01-01,Corrieira,lavadora,16,0,0
+2027-01-01,Corrieira,secadora,20,1,0
+2027-01-01,Guia,lavadora,948,102,0
+2027-01-01,Guia,secadora,948,57,0
+2027-01-01,Loulé,lavadora,1659,68,0
+2027-01-01,Loulé,secadora,2607,74,0
+2027-01-01,Residence,lavadora,1185,37,0
+2027-01-01,Residence,secadora,1185,29,0
