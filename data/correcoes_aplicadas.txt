@@ -2,6 +2,8 @@ algoz-d6-acresc-0930
 algoz-d6-acresc-0950
 algoz-d8-0930
 algoz-w3-pagamento-parcial
+apera-d8-2035
+apera-w1-2035
 bv-w3-duplicado
 jan30-algoz-d7-1200
 jan30-algoz-d8-1050
