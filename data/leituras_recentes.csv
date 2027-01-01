@@ -3903,3 +3903,8 @@ ts,loja,maquina,tipo,estado,resto_min
 2027-01-01T08:20:05Z,Algoz,W3,lavadora,em_uso,0
 2027-01-01T08:20:05Z,Loulé,D9,secadora,em_uso,6
 2027-01-01T08:20:05Z,Loulé,D10,secadora,em_uso,4
+2027-01-01T08:25:05Z,Algoz,W3,lavadora,em_uso,0
+2027-01-01T08:25:05Z,Loulé,D9,secadora,em_uso,2
+2027-01-01T08:30:05Z,Algoz,W3,lavadora,em_uso,0
+2027-01-01T08:30:05Z,Corcovada,D8,secadora,em_uso,24
+2027-01-01T08:30:05Z,Loulé,D9,secadora,em_uso,12
