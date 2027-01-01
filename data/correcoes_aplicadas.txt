@@ -17,6 +17,7 @@ jan30-residence-d9-1100
 ocup-retro-1
 ocup-w3-parcial
 oura-d17-19h40
+oura-d17-19h45-duplicado
 renomear-corrieira-oura
 rts-3
 rts-31

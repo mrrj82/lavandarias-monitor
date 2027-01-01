@@ -5096,3 +5096,14 @@ ts,loja,maquina,tipo,estado,resto_min
 2027-01-01T20:00:05Z,Corcovada,D9,secadora,concluido,
 2027-01-01T20:00:05Z,Bela Vista,D8,secadora,em_uso,30
 2027-01-01T20:00:05Z,Oura,D17,secadora,em_uso,9
+2027-01-01T20:05:05Z,Algoz,D7,secadora,em_uso,45
+2027-01-01T20:05:05Z,Algoz,D8,secadora,em_uso,31
+2027-01-01T20:05:05Z,Corcovada,D8,secadora,concluido,
+2027-01-01T20:05:05Z,Corcovada,D9,secadora,concluido,
+2027-01-01T20:05:05Z,Bela Vista,D8,secadora,em_uso,24
+2027-01-01T20:05:05Z,Oura,D17,secadora,em_uso,4
+2027-01-01T20:10:05Z,Algoz,D7,secadora,em_uso,41
+2027-01-01T20:10:05Z,Algoz,D8,secadora,em_uso,25
+2027-01-01T20:10:05Z,Corcovada,D8,secadora,concluido,
+2027-01-01T20:10:05Z,Corcovada,D9,secadora,concluido,
+2027-01-01T20:10:05Z,Bela Vista,D8,secadora,em_uso,20
