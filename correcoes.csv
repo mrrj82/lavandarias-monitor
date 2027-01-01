@@ -23,3 +23,5 @@ rts-31,apagar_serie,Residence,D6,2026-12-30T16:45:00Z,acrescimo,,2026-12-30T21:5
 renomear-corrieira-oura,renomear_loja,Corrieira,,,,,Oura
 oura-d17-19h40,ajustar,Oura,D17,2027-01-01T19:40:05Z,15,2.0,
 oura-d17-19h45-duplicado,apagar,Oura,D17,2027-01-01T19:45:05Z,,,
+apera-w1-2035,ajustar,APêra,W1,2027-01-01T20:35:05Z,,4.0,
+apera-d8-2035,ajustar,APêra,D8,2027-01-01T20:35:05Z,15,2.0,
