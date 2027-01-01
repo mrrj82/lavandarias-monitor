@@ -4909,3 +4909,16 @@ ts,loja,maquina,tipo,estado,resto_min
 2027-01-01T18:20:05Z,Bela Vista,W2,lavadora,concluido,
 2027-01-01T18:20:05Z,Bela Vista,W3,lavadora,em_uso,32
 2027-01-01T18:20:05Z,Bela Vista,W6,lavadora,em_uso,34
+2027-01-01T18:25:05Z,Guia,D5,secadora,em_uso,8
+2027-01-01T18:25:05Z,Corcovada,D8,secadora,em_uso,12
+2027-01-01T18:25:05Z,Corcovada,D12,secadora,concluido,
+2027-01-01T18:25:05Z,Loulé,D14,secadora,em_uso,14
+2027-01-01T18:25:05Z,Bela Vista,W2,lavadora,concluido,
+2027-01-01T18:25:05Z,Bela Vista,W3,lavadora,em_uso,26
+2027-01-01T18:25:05Z,Bela Vista,W6,lavadora,em_uso,28
+2027-01-01T18:30:05Z,Guia,D5,secadora,em_uso,2
+2027-01-01T18:30:05Z,Corcovada,D8,secadora,em_uso,8
+2027-01-01T18:30:05Z,Loulé,D14,secadora,em_uso,10
+2027-01-01T18:30:05Z,Bela Vista,W2,lavadora,concluido,
+2027-01-01T18:30:05Z,Bela Vista,W3,lavadora,em_uso,22
+2027-01-01T18:30:05Z,Bela Vista,W6,lavadora,em_uso,23
