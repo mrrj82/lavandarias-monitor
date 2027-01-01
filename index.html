@@ -231,7 +231,7 @@ input[type=search]{min-width:220px}
 .card+.card{margin-top:14px}
 #chartwrap{position:relative}
 #chart svg{display:block;width:100%;height:auto}
-#chart text{fill:var(--ink2);font-size:11px}
+#chart text{fill:var(--ink2);font-size:10px}
 .grelha{stroke:var(--grid);stroke-width:1}
 .base{stroke:var(--axis);stroke-width:1}
 .hit{fill:transparent}
@@ -543,6 +543,8 @@ function mostrarDica(x, cx, W) {
   d.hidden = false;
   const esq = cx > W * .6; d.style.left = Math.max(0, esq ? cx - 12 - d.offsetWidth : cx + 12) + 'px';
 }
+const ABREV = {'Corcovada': 'Corcov.', 'Residence': 'Resid.'};  // só estas duas: os nomes completos não cabiam por baixo das barras
+function abrevNome(nome) { return (ABREV[nome] || nome).split(' ').slice(0, 2); }
 function desenhar() {
   const box = $('chart'); box.textContent = ''; $('dica').hidden = true;
   const {itens, rot} = porLoja(); $('per-nota').textContent = '· ' + rot;
@@ -564,7 +566,7 @@ function desenhar() {
     const hL = x.lav / top * ph, hS = x.sec / top * ph;
     if (x.lav > 0) g.append(sv('path', {class: 'seg', fill: 'var(--s1)', d: x.sec === 0 ? arred(x0, base - hL, bw, hL, 4) : `M${x0},${base}V${base - hL}H${x0 + bw}V${base}Z`}));
     if (x.sec > 0) g.append(sv('path', {class: 'seg', fill: 'var(--s2)', d: arred(x0, base - hL - hS, bw, x.lav > 0 ? Math.max(hS - 2, .5) : hS, 4)}));
-    x.nome.split(' ').slice(0, 2).forEach((p, k) => svg.append(sv('text', {x: cx, y: H - 24 + k * 13, 'text-anchor': 'middle'}, p)));
+    abrevNome(x.nome).forEach((p, k) => svg.append(sv('text', {x: cx, y: H - 24 + k * 13, 'text-anchor': 'middle'}, p)));
     const on = () => mostrarDica(x, cx, W), off = () => { $('dica').hidden = true; };
     g.addEventListener('pointerenter', on); g.addEventListener('pointermove', on); g.addEventListener('focus', on);
     g.addEventListener('pointerleave', off); g.addEventListener('blur', off);
