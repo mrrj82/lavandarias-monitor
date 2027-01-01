@@ -32,7 +32,7 @@ jobs:
         run: |
           git config user.name "recolha-bot"
           git config user.email "recolha-bot@users.noreply.github.com"
-          git checkout -B main  # as execuções agendadas arrancam sem ramo (HEAD solto) e não conseguiam gravar
+          git fetch -q origin main && git checkout -q -B main origin/main  # uma execução agendada que esperou na fila traz o estado de quando foi criada (desatualizado e sem ramo)
           fim=$(( $(date +%s) + 5*3600 + 30*60 ))
           # leituras alinhadas ao relógio: :00, :05, :10... (mais ~5 s); grava-se só nas que caem em :X0
           proxima=$(( ( $(date +%s) / 300 + 1 ) * 300 + 5 ))
