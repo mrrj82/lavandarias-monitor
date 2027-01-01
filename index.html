@@ -62,7 +62,9 @@ body{overflow-x:hidden;background:var(--page)}
 .topo{align-items:center;margin-bottom:22px}
 .topo h1{font-size:24px}
 /* resumo da rede */
-#stats.tiles{display:grid;grid-template-columns:280px 1fr;gap:16px;margin-bottom:22px;align-items:stretch}
+#stats.tabs{max-width:100%}
+@media (max-width:520px){nav.tabs button{padding:7px 9px!important;font-size:12.5px!important}nav.tabs button.dir{margin-left:6px!important}}
+.tiles{display:grid;grid-template-columns:280px 1fr;gap:16px;margin-bottom:22px;align-items:stretch}
 .grid .card.loja{margin-top:0}
 .m.longo{font-size:8.5px;letter-spacing:-.02em}
 .rede{background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.05)}
@@ -164,6 +166,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,.dia:focus-visible
   <nav class="tabs" role="tablist" aria-label="Vistas">
     <button role="tab" id="tab-agora" aria-selected="true" aria-controls="v-agora">Agora</button>
     <button role="tab" id="tab-ativ" aria-selected="false" aria-controls="v-ativ">Atividade</button>
+    <button role="tab" id="tab-perg" aria-selected="false" aria-controls="v-perg">Perguntas</button>
     <button role="tab" id="tab-precos" class="dir" aria-selected="false" aria-controls="v-precos">Preços</button>
   </nav>
 </header>
@@ -257,7 +260,24 @@ th{color:var(--ink2);font-weight:500;font-size:12px}
 td{font-variant-numeric:tabular-nums}
 tfoot td{font-weight:600;border-bottom:0}
 .nota{color:var(--ink2);font-size:12px;margin:14px 2px 0}
+#v-perg .filtros label:first-child{flex:1 1 100%}
+#v-perg .filtros label:first-child select{width:100%;max-width:100%}
 </style>
+<section id="v-perg" role="tabpanel" aria-labelledby="tab-perg" hidden>
+  <div class="filtros">
+    <label>Pergunta <select id="fp-perg">
+      <option value="rank">Que máquinas rendem mais e menos em cada loja?</option>
+      <option value="horas">Em que horas e dias cada loja está cheia ou vazia?</option>
+      <option value="capac">Quanto vale a capacidade livre?</option>
+      <option value="avaria">Quanto se perde com máquinas fora de serviço?</option>
+    </select></label>
+    <label>Período <select id="fp-per"><option value="dia">Dia</option><option value="semana">Semana</option><option value="mes">Mês</option><option value="ano">Ano</option></select></label>
+    <label>Mês <select id="fp-mes"></select></label>
+    <label>Loja <select id="fp-loja"></select></label>
+  </div>
+  <p class="sub" id="perg-nota"></p>
+  <div id="perg-res"></div>
+</section>
 <section id="v-precos" role="tabpanel" aria-labelledby="tab-precos" hidden>
   <p class="sub" id="precos-nota"></p>
   <div id="precos-lista"></div>
@@ -669,17 +689,111 @@ function renderPrecos() {
   });
 }
 
+
+/* ---------- perguntas ---------- */
+const PERG = {rank: 'Receita por máquina no período escolhido: as 3 que mais e as 3 que menos venderam em cada loja.',
+  horas: 'Ocupação média entre as 8h e as 21h, desde que a recolha começou (não depende do período escolhido).',
+  capac: 'Utilização entre as 8h e as 21h, desde que a recolha começou. O valor é uma estimativa: assume que a receita cresce na mesma proporção que a utilização.',
+  avaria: 'Receita estimada que se perdeu no período por máquinas fora de serviço: a receita média de uma máquina a trabalhar, multiplicada pelo tempo em que estiveram paradas.'};
+const DOW = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+const _fmtLx = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit'});
+const diaLx = iso => _fmtLx.format(new Date(iso));
+const pct = v => Math.round(v * 100) + ' %';
+let _pergTok = 0;
+async function ciclosDoPeriodo(p) {
+  const fim = p.fim < hojeStr() ? p.fim : hojeStr(), meses = [];
+  for (let m = p.ini.slice(0, 7); m <= fim.slice(0, 7);) { meses.push(m); const [a, b] = m.split('-').map(Number); m = b === 12 ? `${a + 1}-01` : `${a}-${String(b + 1).padStart(2, '0')}`; }
+  S.ciclosMes = S.ciclosMes || {};
+  const out = [];
+  for (const m of meses) {
+    const hoje = m === hojeStr().slice(0, 7), c = S.ciclosMes[m];
+    if (!c || hoje) { const t = await buscar(`ciclos-${m}.csv`, false); S.ciclosMes[m] = t ? parseCSV(t).slice(1).filter(r => r.length >= 9).map(r => ({loja: r[0], maq: r[2], tipo: r[3], ev: r[4], dia: diaLx(r[5]), rec: +r[8] || 0})) : []; }
+    out.push(...S.ciclosMes[m]);
+  }
+  return out.filter(c => c.dia >= p.ini && c.dia <= fim);
+}
+function tabelaPerg(cols, linhas) { const d = h('div', 'scroll'); d.append(tabela(cols, linhas)); return d; }
+function cartaoLoja(nome, ...filhos) { const c = h('div', 'card'); c.append(h('div', 'cab2', '')); c.firstChild.append(h('h2', null, nome)); filhos.forEach(f => c.append(f)); return c; }
+async function renderPerguntas() {
+  { const m0 = listaMeses(); if (!m0.includes(S.mes)) S.mes = m0[0]; }
+  const tok = ++_pergTok, q = $('fp-perg').value, p = periodo(), res = $('perg-res');
+  $('fp-per').value = S.per; $('fp-mes').disabled = S.per === 'dia' || S.per === 'semana';
+  const ms = listaMeses(), fm = $('fp-mes'); if (fm.options.length !== ms.length) { fm.textContent = ''; ms.forEach(m => { const o = h('option', null, nomeMes(m)); o.value = m; fm.append(o); }); } fm.value = S.mes;
+  const ls = listaLojas(), fl = $('fp-loja'); if (fl.options.length !== ls.length + 1) { fl.textContent = ''; const t = h('option', null, 'Todas as lojas'); t.value = ''; fl.append(t); ls.forEach(n => { const o = h('option', null, n); o.value = n; fl.append(o); }); } fl.value = S.loja;
+  $('perg-nota').textContent = PERG[q] + (q === 'rank' || q === 'avaria' ? ' · ' + p.rot : '');
+  const lojas = ls.filter(n => !S.loja || n === S.loja);
+  const nodes = [];
+  if (q === 'rank') {
+    res.textContent = 'A calcular…';
+    const cic = await ciclosDoPeriodo(p); if (tok !== _pergTok) return;
+    lojas.forEach(n => {
+      const L = S.latest.lojas.find(l => l.nome === n); if (!L) return;
+      const dias = [...new Set(S.resumo.filter(r => r.loja === n && r.dia >= p.ini && r.dia <= p.fim).map(r => r.dia))];
+      const ev = cic.filter(c => c.loja === n);
+      const lin = L.maquinas.map(m => { const e = ev.filter(c => c.maq === m.numero); return {n: m.numero, mod: m.modelo || '', rec: e.reduce((a, c) => a + c.rec, 0), ciclos: e.filter(c => c.ev === 'inicio').length, sem: dias.filter(d => !e.some(c => c.dia === d)).length}; })
+        .sort((a, b) => b.rec - a.rec || b.ciclos - a.ciclos);
+      if (!lin.length) return;
+      const mostrar = lin.length > 6 ? [...lin.slice(0, 3), null, ...lin.slice(-3)] : lin;
+      const cols = ['Máquina', 'Receita', 'Ciclos'].concat(dias.length > 1 ? ['Dias sem vender'] : []);
+      const linhas = mostrar.map(m => m === null ? ['…', '', ''].concat(dias.length > 1 ? [''] : []) : [`${m.n} · ${m.mod}`, eur(m.rec), nf.format(m.ciclos)].concat(dias.length > 1 ? [nf.format(m.sem)] : []));
+      nodes.push(cartaoLoja(n, tabelaPerg(cols, linhas)));
+    });
+  } else if (q === 'horas') {
+    lojas.forEach(n => {
+      const g = Array.from({length: 7}, () => Array.from({length: 24}, () => ({l: 0, u: 0})));
+      S.ocupHora.filter(r => r.loja === n).forEach(r => { if (g[r.dow]?.[r.hora]) { g[r.dow][r.hora].l += r.leit; g[r.dow][r.hora].u += r.uso; } });
+      const cel = []; g.forEach((d, i) => d.forEach((c, k) => { if (k >= 8 && k < 21 && c.l >= 3) cel.push({i, k, v: c.u / c.l}); }));
+      if (cel.length < 6) { nodes.push(cartaoLoja(n, h('p', 'sub', 'Ainda sem dados suficientes.'))); return; }
+      const ord = [...cel].sort((a, b) => b.v - a.v), f = c => `${DOW[c.i]} ${c.k}h (${pct(c.v)})`;
+      const porDia = DOW.map((_, i) => { const a = g[i].slice(8, 21).reduce((x, c) => [x[0] + c.l, x[1] + c.u], [0, 0]); return {i, v: a[0] >= 10 ? a[1] / a[0] : null}; }).filter(x => x.v != null).sort((a, b) => b.v - a.v);
+      nodes.push(cartaoLoja(n, tabelaPerg(['', 'Quando'], [['Mais cheio', ord.slice(0, 3).map(f).join(' · ')], ['Mais vazio', ord.slice(-3).reverse().map(f).join(' · ')], ['Dia mais forte', porDia.length ? `${DOW[porDia[0].i]} (${pct(porDia[0].v)})` : '—'], ['Dia mais fraco', porDia.length ? `${DOW[porDia[porDia.length - 1].i]} (${pct(porDia[porDia.length - 1].v)})` : '—']])));
+    });
+  } else if (q === 'capac') {
+    const linhas = [];
+    lojas.forEach(n => ['lavadora', 'secadora'].forEach(tp => {
+      const a = S.ocupHora.filter(r => r.loja === n && r.tipo === tp && r.hora >= 8 && r.hora < 21).reduce((x, r) => [x[0] + r.leit, x[1] + r.uso], [0, 0]);
+      if (a[0] < 30) return;
+      const u = a[1] / a[0], rs = S.resumo.filter(r => r.loja === n && r.dia < hojeStr()), dias = new Set(rs.map(r => r.dia)).size;
+      const rec = rs.reduce((x, r) => x + (tp === 'lavadora' ? r.recL : r.recS), 0), dia = dias ? rec / dias : 0;
+      linhas.push([n, tp === 'lavadora' ? 'Lavadoras' : 'Secadoras', pct(u), pct(1 - u), u > 0 && dia ? '≈ ' + eur(dia * .1 / u) + ' / dia' : '—']);
+    }));
+    res.textContent = ''; res.append(h('div', 'card').appendChild(tabelaPerg(['Loja', 'Máquinas', 'Em uso (8h–21h)', 'Livres', 'Mais 10 pontos de utilização valem'], linhas)).parentNode);
+    if (!linhas.length) res.append(h('p', 'sub', 'Ainda sem dados suficientes.'));
+    return;
+  } else {
+    const linhas = [], parados = [];
+    lojas.forEach(n => {
+      ['lavadora', 'secadora'].forEach(tp => {
+        const od = S.ocupDia.filter(r => r.loja === n && r.tipo === tp && r.dia >= p.ini && r.dia <= p.fim), leit = od.reduce((a, r) => a + r.leit, 0), fora = od.reduce((a, r) => a + r.fora, 0);
+        if (!leit) return;
+        const rec = S.resumo.filter(r => r.loja === n && r.dia >= p.ini && r.dia <= p.fim).reduce((a, r) => a + (tp === 'lavadora' ? r.recL : r.recS), 0);
+        const perda = leit > fora ? rec * fora / (leit - fora) : 0;
+        linhas.push([n, tp === 'lavadora' ? 'Lavadoras' : 'Secadoras', (Math.round(fora / leit * 1000) / 10).toString().replace('.', ',') + ' %', perda >= 0.5 ? '≈ ' + eur(perda) : '—']);
+      });
+      const L = S.latest.lojas.find(l => l.nome === n), f = (L?.maquinas || []).filter(m => m.estado === 'fora_servico').map(m => m.numero);
+      if (f.length) parados.push(`${n}: ${f.join(', ')}`);
+    });
+    res.textContent = ''; res.append(h('div', 'card').appendChild(tabelaPerg(['Loja', 'Máquinas', 'Tempo fora de serviço', 'Receita perdida (estim.)'], linhas)).parentNode);
+    res.append(h('p', 'sub', parados.length ? 'Fora de serviço agora — ' + parados.join(' · ') : 'Neste momento nenhuma máquina está fora de serviço.'));
+    return;
+  }
+  res.textContent = ''; nodes.forEach(x => res.append(x));
+  if (!nodes.length) res.append(h('p', 'sub', 'Sem dados para mostrar.'));
+}
+
 /* ---------- ligação ---------- */
-function render() { renderAviso(); renderAgora(); if (S.aba === 'ativ') renderAtividade(); if (S.aba === 'precos') renderPrecos(); }
+function render() { renderAviso(); renderAgora(); if (S.aba === 'ativ') renderAtividade(); if (S.aba === 'precos') renderPrecos(); if (S.aba === 'perg') renderPerguntas(); }
 function aba(a) {
   S.aba = a;
-  $('v-agora').hidden = a !== 'agora'; $('v-ativ').hidden = a !== 'ativ'; $('v-precos').hidden = a !== 'precos';
-  $('tab-agora').setAttribute('aria-selected', a === 'agora'); $('tab-ativ').setAttribute('aria-selected', a === 'ativ'); $('tab-precos').setAttribute('aria-selected', a === 'precos');
+  $('v-agora').hidden = a !== 'agora'; $('v-ativ').hidden = a !== 'ativ'; $('v-precos').hidden = a !== 'precos'; $('v-perg').hidden = a !== 'perg';
+  $('tab-agora').setAttribute('aria-selected', a === 'agora'); $('tab-ativ').setAttribute('aria-selected', a === 'ativ'); $('tab-precos').setAttribute('aria-selected', a === 'precos'); $('tab-perg').setAttribute('aria-selected', a === 'perg');
   if (a === 'ativ') renderAtividade();
   if (a === 'precos') renderPrecos();
+  if (a === 'perg') renderPerguntas();
 }
 async function iniciar() {
-  $('tab-agora').onclick = () => aba('agora'); $('tab-ativ').onclick = () => aba('ativ'); $('tab-precos').onclick = () => aba('precos');
+  $('tab-agora').onclick = () => aba('agora'); $('tab-ativ').onclick = () => aba('ativ'); $('tab-precos').onclick = () => aba('precos'); $('tab-perg').onclick = () => aba('perg');
+  $('fp-perg').onchange = () => renderPerguntas(); $('fp-per').onchange = e => { S.per = e.target.value; renderPerguntas(); }; $('fp-mes').onchange = e => { S.mes = e.target.value; renderPerguntas(); }; $('fp-loja').onchange = e => { S.loja = e.target.value; renderPerguntas(); };
   $('f-q').oninput = e => { S.q = e.target.value; renderAgora(); };
   $('f-estado').onchange = e => { S.estado = e.target.value; renderAgora(); };
   $('f-per').onchange = e => { S.per = e.target.value; renderAtividade(); };
@@ -694,7 +808,7 @@ async function iniciar() {
   if (!S.demo) setInterval(async () => { await carregar(); render(); }, 300000);
 }
 function arrancar(d) {
-  S.aba = d.aba === 'ativ' ? 'ativ' : 'agora'; S.mes = d.mes || ''; S.loja = d.loja || ''; S.q = d.q || ''; S.estado = d.estado || 'todas';
+  S.aba = d.aba === 'ativ' ? 'ativ' : d.aba === 'perg' ? 'perg' : 'agora'; S.mes = d.mes || ''; S.loja = d.loja || ''; S.q = d.q || ''; S.estado = d.estado || 'todas';
   iniciar();
 }
 window.claude?.hot?.snapshot(() => ({aba: S.aba, mes: S.mes, loja: S.loja, q: S.q, estado: S.estado}));
