@@ -4844,3 +4844,24 @@ ts,loja,maquina,tipo,estado,resto_min
 2027-01-01T17:50:05Z,Loulé,W8,lavadora,em_uso,2
 2027-01-01T17:50:05Z,Loulé,D17,secadora,concluido,
 2027-01-01T17:50:05Z,Bela Vista,W2,lavadora,em_uso,24
+2027-01-01T17:55:05Z,Algoz,D5,secadora,concluido,
+2027-01-01T17:55:05Z,Guia,W1,lavadora,em_uso,20
+2027-01-01T17:55:05Z,Corcovada,W5,lavadora,em_uso,19
+2027-01-01T17:55:05Z,Corcovada,W6,lavadora,em_uso,7
+2027-01-01T17:55:05Z,Corcovada,W7,lavadora,em_uso,10
+2027-01-01T17:55:05Z,Loulé,W3,lavadora,em_uso,8
+2027-01-01T17:55:05Z,Loulé,W7,lavadora,concluido,
+2027-01-01T17:55:05Z,Loulé,W8,lavadora,concluido,
+2027-01-01T17:55:05Z,Loulé,D11,secadora,em_uso,28
+2027-01-01T17:55:05Z,Loulé,D17,secadora,concluido,
+2027-01-01T17:55:05Z,Bela Vista,W2,lavadora,em_uso,20
+2027-01-01T18:00:05Z,Algoz,D5,secadora,concluido,
+2027-01-01T18:00:05Z,Guia,W1,lavadora,em_uso,15
+2027-01-01T18:00:05Z,Corcovada,W5,lavadora,em_uso,14
+2027-01-01T18:00:05Z,Corcovada,W6,lavadora,em_uso,3
+2027-01-01T18:00:05Z,Corcovada,W7,lavadora,em_uso,7
+2027-01-01T18:00:05Z,Corcovada,D8,secadora,em_uso,14
+2027-01-01T18:00:05Z,Loulé,W3,lavadora,em_uso,3
+2027-01-01T18:00:05Z,Loulé,D11,secadora,em_uso,23
+2027-01-01T18:00:05Z,Loulé,D17,secadora,concluido,
+2027-01-01T18:00:05Z,Bela Vista,W2,lavadora,em_uso,15
