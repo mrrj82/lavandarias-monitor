@@ -478,7 +478,19 @@ def aplicar_correcoes() -> None:
     with ficheiro.open(encoding="utf-8", newline="") as f:
         pedidos = [r for r in csv.DictReader(l for l in f if l.strip() and not l.lstrip().startswith("#"))]
     for r in pedidos:
-        if r.get("id") in feitas or r.get("acao") not in ("apagar", "ajustar", "mover"):
+        if r.get("id") in feitas or r.get("acao") not in ("apagar", "ajustar", "mover", "apagar_serie"):
+            continue
+        if r["acao"] == "apagar_serie":  # apaga todos os registos da máquina entre registado_em e para (minutos='acrescimo' só os acréscimos)
+            for mes in sorted({dia_local(r["registado_em"])[:7], dia_local(r["para"])[:7]}):
+                caminho = DATA / f"ciclos{SUFIXO}-{mes}.csv"
+                linhas = _ler_ciclos(caminho)
+                sai = [c for c in linhas if c["loja"] == r["loja"] and c["maquina"] == r["maquina"] and r["registado_em"] <= c["registado_em"] <= r["para"]
+                       and (r.get("minutos") != "acrescimo" or c["evento"] == "acrescimo")]
+                if sai:
+                    _escrever_ciclos(caminho, [c for c in linhas if c not in sai])
+                    atualizar_resumo(sai, sinal=-1)
+                print(f"[CORREÇÃO] {r['id']}: {len(sai)} registos apagados")
+            feitas.add(r["id"])
             continue
         caminho = DATA / f"ciclos{SUFIXO}-{dia_local(r['registado_em'])[:7]}.csv"
         linhas = _ler_ciclos(caminho)

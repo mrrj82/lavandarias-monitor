@@ -17,3 +17,6 @@ jan30-algoz-d7-1200,ajustar,Algoz,D7,2026-12-30T12:00:05Z,28,4.5,
 jan30-bela-d7-1200,ajustar,Bela Vista,D7,2026-12-30T12:00:05Z,14,2.0,
 jan30-bela-d8-1200,ajustar,Bela Vista,D8,2026-12-30T12:00:05Z,14,2.0,
 algoz-w3-pagamento-parcial,mover,Algoz,W3,2026-12-31T16:10:05Z,,,2027-01-01T09:00:05Z
+rts-3,apagar_serie,Algoz,W4,2027-01-01T12:35:00Z,,,2027-01-01T13:55:59Z
+rts-6,apagar_serie,Algoz,D7,2027-01-01T12:35:00Z,,,2027-01-01T13:55:59Z
+rts-31,apagar_serie,Residence,D6,2026-12-30T16:45:00Z,acrescimo,,2026-12-30T21:50:59Z
