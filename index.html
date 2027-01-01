@@ -111,8 +111,9 @@ body{overflow-x:hidden;background:var(--page)}
 @media (max-width:560px){.rec-linha{grid-template-columns:1fr}}
 .melhor{color:var(--good);font-weight:700}
 .calor{overflow-x:auto;padding:4px 0 8px}
-.cl-cab,.cl-lin{display:grid;grid-template-columns:36px repeat(24,minmax(14px,1fr));gap:3px;align-items:center;min-width:520px}
-.cl-cab span{font-size:10px;color:var(--ink2);text-align:left}
+.cl-cab,.cl-lin{display:grid;grid-template-columns:36px repeat(24,var(--cw,16px));gap:3px;align-items:center;width:max-content}
+.cl-dia,.cl-cab span:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
+.cl-cab span{font-size:10px;color:var(--ink2);text-align:left;white-space:nowrap;overflow:visible}
 .cl-dia{font-size:11px;color:var(--ink2)}
 .cl-lin{margin-top:3px}
 .cl-cel{height:22px;border-radius:4px;background:var(--wash);display:block}
@@ -608,7 +609,10 @@ function renderComparacao() {
   bloco('Total da loja', ['Receita das lavagens', 'Receita das secagens', 'Receita total'], [eur, eur, eur], 'tot');
 }
 function renderCalor() {
-  const el = $('calor'); el.textContent = ''; $('f-tipo').value = S.tipo;
+  const el = $('calor'); const scrollAntes = el.scrollLeft, jaTinha = el.childElementCount > 0; el.textContent = ''; $('f-tipo').value = S.tipo;
+  // 14 horas (8h às 21h) cabem na largura visível; as restantes ficam para os lados (deslizar)
+  const larg = Math.max(8, Math.floor(((el.clientWidth || 360) - 36 - 14 * 3) / 14));
+  el.style.setProperty('--cw', larg + 'px');
   const nl = listaLojas(), fc = $('f-loja-calor');
   if (!nl.includes(S.lojaCalor)) S.lojaCalor = nl[0] || '';
   if (fc.options.length !== nl.length) { fc.textContent = ''; nl.forEach(n => { const o = h('option', null, n); o.value = n; fc.append(o); }); }
@@ -629,6 +633,7 @@ function renderCalor() {
     });
     el.append(r);
   });
+  el.scrollLeft = jaTinha && scrollAntes > 0 ? scrollAntes : 8 * (larg + 3);
   $('calor-nota').textContent = total ? `${S.lojaCalor} · percentagem de máquinas em uso em cada hora, acumulada desde que a recolha começou. Quanto mais forte a cor, mais movimento.` : 'A recolher dados: o mapa começa a ficar útil ao fim de alguns dias.';
 }
 function renderAtividade() {
