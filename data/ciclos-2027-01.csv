@@ -167,3 +167,11 @@ Residence,Albufeira,D8,secadora,inicio,2027-01-01T18:45:05Z,20,Tumbler 14 kg. St
 Residence,Albufeira,D9,secadora,inicio,2027-01-01T18:45:05Z,30,Tumbler 14 kg. Stack,3.0
 Bela Vista,Albufeira,D11,secadora,inicio,2027-01-01T18:45:05Z,16,Tumbler 14 kg. Stack,2.5
 Loulé,Loulé,D15,secadora,inicio,2027-01-01T18:50:05Z,45,Tumbler 14 kg. Stack,6.0
+Corcovada,Albufeira,D10,secadora,inicio,2027-01-01T18:55:05Z,16,Tumbler 14 kg. Stack,2.0
+Bela Vista,Albufeira,W5,lavadora,inicio,2027-01-01T18:55:05Z,,SY135U,7.5
+Bela Vista,Albufeira,D10,secadora,inicio,2027-01-01T18:55:05Z,10,Tumbler 14 kg. Stack,1.5
+Bela Vista,Albufeira,D12,secadora,inicio,2027-01-01T18:55:05Z,10,Tumbler 14 kg. Stack,1.5
+Algoz,Silves,W1,lavadora,inicio,2027-01-01T19:00:05Z,,SY180U,9.0
+Algoz,Silves,W2,lavadora,inicio,2027-01-01T19:00:05Z,,SY135U,8.0
+Corcovada,Albufeira,D10,secadora,acrescimo,2027-01-01T19:00:05Z,9,Tumbler 14 kg. Stack,1.0
+Bela Vista,Albufeira,D8,secadora,inicio,2027-01-01T19:00:05Z,10,Tumbler 14 kg. Stack,1.5
