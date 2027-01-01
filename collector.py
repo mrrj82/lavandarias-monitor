@@ -137,6 +137,8 @@ def _maquina(m: dict) -> dict:
         est = "fora_servico"
     seg = cs.get("remainingSeconds")
     tipo = "lavadora" if m.get("isWasher") else "secadora"
+    if tipo == "lavadora" and str(cs.get("statusId") or "").upper() == "PARTIAL_VEND":
+        est = "disponivel"  # pagamento parcial: o dinheiro fica em crédito; a receita só conta quando a lavadora arranca
     num = str(m.get("machineNumber") or "").lstrip("0") or str(m.get("id"))
     return {"numero": ("W" if m.get("isWasher") else "D") + num, "tipo": tipo, "estado": est, "estado_api": str(cs.get("statusId") or ""),
             "modelo": (m.get("machineType") or {}).get("typeName"),
@@ -475,7 +477,7 @@ def aplicar_correcoes() -> None:
     with ficheiro.open(encoding="utf-8", newline="") as f:
         pedidos = [r for r in csv.DictReader(l for l in f if l.strip() and not l.lstrip().startswith("#"))]
     for r in pedidos:
-        if r.get("id") in feitas or r.get("acao") not in ("apagar", "ajustar"):
+        if r.get("id") in feitas or r.get("acao") not in ("apagar", "ajustar", "mover"):
             continue
         caminho = DATA / f"ciclos{SUFIXO}-{dia_local(r['registado_em'])[:7]}.csv"
         linhas = _ler_ciclos(caminho)
@@ -487,6 +489,15 @@ def aplicar_correcoes() -> None:
             atualizar_resumo([alvo], sinal=-1)
             atualizar_resumo([novo], sinal=1)
             print(f"[CORREÇÃO] {r['id']}: pagamento ajustado")
+        elif alvo and r["acao"] == "mover":  # passa o pagamento para outra data/hora (coluna para)
+            linhas.remove(alvo)
+            _escrever_ciclos(caminho, linhas)
+            novo = dict(alvo, registado_em=r["para"])
+            destino = DATA / f"ciclos{SUFIXO}-{dia_local(r['para'])[:7]}.csv"
+            _escrever_ciclos(destino, _ler_ciclos(destino) + [novo])
+            atualizar_resumo([alvo], sinal=-1)
+            atualizar_resumo([novo], sinal=1)
+            print(f"[CORREÇÃO] {r['id']}: pagamento movido")
         elif alvo:
             linhas.remove(alvo)
             _escrever_ciclos(caminho, linhas)
