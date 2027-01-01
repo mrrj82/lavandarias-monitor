@@ -4007,3 +4007,17 @@ ts,loja,maquina,tipo,estado,resto_min
 2027-01-01T11:10:05Z,Corcovada,W2,lavadora,em_uso,15
 2027-01-01T11:10:05Z,Corcovada,W5,lavadora,em_uso,22
 2027-01-01T11:10:05Z,Corcovada,W6,lavadora,em_uso,21
+2027-01-01T11:15:05Z,Guia,W1,lavadora,em_uso,0
+2027-01-01T11:15:05Z,Guia,W4,lavadora,em_uso,0
+2027-01-01T11:15:05Z,Corcovada,W1,lavadora,em_uso,8
+2027-01-01T11:15:05Z,Corcovada,W2,lavadora,em_uso,10
+2027-01-01T11:15:05Z,Corcovada,W5,lavadora,em_uso,17
+2027-01-01T11:15:05Z,Corcovada,W6,lavadora,em_uso,17
+2027-01-01T11:20:05Z,Guia,W1,lavadora,em_uso,27
+2027-01-01T11:20:05Z,Guia,W4,lavadora,em_uso,30
+2027-01-01T11:20:05Z,Corcovada,W1,lavadora,em_uso,6
+2027-01-01T11:20:05Z,Corcovada,W2,lavadora,em_uso,8
+2027-01-01T11:20:05Z,Corcovada,W3,lavadora,em_uso,0
+2027-01-01T11:20:05Z,Corcovada,W4,lavadora,em_uso,0
+2027-01-01T11:20:05Z,Corcovada,W5,lavadora,em_uso,13
+2027-01-01T11:20:05Z,Corcovada,W6,lavadora,em_uso,12
