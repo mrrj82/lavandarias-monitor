@@ -16,6 +16,8 @@ jan30-corcovada-d9-1145
 jan30-residence-d9-1100
 ocup-retro-1
 ocup-w3-parcial
+oura-d17-19h40
+renomear-corrieira-oura
 rts-3
 rts-31
 rts-6
