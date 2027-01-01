@@ -137,8 +137,9 @@ def _maquina(m: dict) -> dict:
         est = "fora_servico"
     seg = cs.get("remainingSeconds")
     tipo = "lavadora" if m.get("isWasher") else "secadora"
-    if tipo == "lavadora" and str(cs.get("statusId") or "").upper() == "PARTIAL_VEND":
-        est = "disponivel"  # pagamento parcial: o dinheiro fica em crédito; a receita só conta quando a lavadora arranca
+    api = str(cs.get("statusId") or "").upper()
+    if (tipo == "lavadora" and api == "PARTIAL_VEND") or api == "READY_TO_START":
+        est = "disponivel"  # dinheiro em crédito (pagamento parcial, ou pago à espera de carregar em iniciar): a receita só conta quando a máquina arranca
     num = str(m.get("machineNumber") or "").lstrip("0") or str(m.get("id"))
     return {"numero": ("W" if m.get("isWasher") else "D") + num, "tipo": tipo, "estado": est, "estado_api": str(cs.get("statusId") or ""),
             "modelo": (m.get("machineType") or {}).get("typeName"),
