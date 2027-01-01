@@ -601,6 +601,24 @@ def acumular_ocupacao(lojas_saida: list[dict], agora: datetime) -> None:
                 v = horaria.setdefault((r["loja"], r["tipo"], int(r["dia_semana"]), int(r["hora"])), [0, 0])
                 v[0] += int(r["leituras"]); v[1] += int(r["uso"])
         feitas_f.write_text("\n".join(sorted({*feitas, marca})) + "\n", encoding="utf-8")
+    # uma só vez: a Algoz W3 esteve em "pagamento parcial" (crédito parado, sem ciclo) e foi contada como em uso
+    marca2, leit = "ocup-w3-parcial", DATA / "leituras_recentes.csv"
+    if marca2 not in feitas and not SUFIXO and leit.exists():
+        janelas = (("2026-12-30T14:30:00Z", "2026-12-30T14:38:00Z"), ("2026-12-31T16:10:00Z", "2027-01-01T08:57:00Z"))
+        retiradas = 0
+        with leit.open(encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                if r["loja"] != "Algoz" or r["maquina"] != "W3" or r["estado"] != "em_uso" or r["resto_min"] not in ("", "0"):
+                    continue
+                if not any(i <= r["ts"] <= j for i, j in janelas):
+                    continue
+                lt = parse(r["ts"]).astimezone(FUSO)
+                dd = diaria.get((lt.strftime("%Y-%m-%d"), "Algoz", "lavadora"))
+                hh = horaria.get(("Algoz", "lavadora", lt.weekday(), lt.hour))
+                if dd and hh and dd[1] > 0 and hh[1] > 0:
+                    dd[1] -= 1; hh[1] -= 1; retiradas += 1
+        print(f"[CORREÇÃO] ocupação: retiradas {retiradas} leituras de pagamento parcial da W3 do Algoz")
+        feitas_f.write_text("\n".join(sorted({*feitas, marca2})) + "\n", encoding="utf-8")
     for l in lojas_saida:
         if not l.get("ok"):
             continue
