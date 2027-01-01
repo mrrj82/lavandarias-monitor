@@ -3884,3 +3884,10 @@ ts,loja,maquina,tipo,estado,resto_min
 2027-01-01T07:50:05Z,Loulé,W6,lavadora,em_uso,7
 2027-01-01T07:50:05Z,Loulé,W7,lavadora,em_uso,8
 2027-01-01T07:50:05Z,Loulé,W8,lavadora,em_uso,9
+2027-01-01T07:55:05Z,Algoz,W3,lavadora,em_uso,0
+2027-01-01T07:55:05Z,Loulé,W6,lavadora,em_uso,6
+2027-01-01T07:55:05Z,Loulé,W7,lavadora,em_uso,7
+2027-01-01T07:55:05Z,Loulé,W8,lavadora,em_uso,7
+2027-01-01T08:00:05Z,Algoz,W3,lavadora,em_uso,0
+2027-01-01T08:00:05Z,Loulé,W7,lavadora,em_uso,1
+2027-01-01T08:00:05Z,Loulé,W8,lavadora,em_uso,2
