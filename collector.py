@@ -467,6 +467,49 @@ def migrar_secadoras() -> None:
     print(f"[MIGRAÇÃO] secadoras refeitas: {len(novos)} pagamentos")
 
 
+def _renomear_loja(antigo: str, novo: str) -> None:
+    """Muda o nome de uma loja em todos os ficheiros de dados; onde a chave fica repetida (ocupação, movimento, resumo) soma as linhas."""
+    chaves = {"ocupacao_diaria.csv": ("dia", "loja", "tipo"), "movimento_horario.csv": ("loja", "tipo", "dia_semana", "hora"),
+              "resumo_diario.csv": ("dia", "loja")}
+    for caminho in sorted(DATA.glob("ciclos-*.csv")):
+        linhas = _ler_ciclos(caminho)
+        if any(c["loja"] == antigo for c in linhas):
+            _escrever_ciclos(caminho, [dict(c, loja=novo) if c["loja"] == antigo else c for c in linhas])
+    for nome in ("leituras_recentes.csv", *chaves):
+        caminho = DATA / nome
+        if not caminho.exists():
+            continue
+        with caminho.open(encoding="utf-8", newline="") as f:
+            leitor = list(csv.reader(f))
+        if len(leitor) < 2 or "loja" not in leitor[0]:
+            continue
+        cab, corpo = leitor[0], leitor[1:]
+        i = cab.index("loja")
+        if not any(len(r) > i and r[i] == antigo for r in corpo):
+            continue
+        for r in corpo:
+            if len(r) > i and r[i] == antigo:
+                r[i] = novo
+        if nome in chaves:
+            idx = [cab.index(k) for k in chaves[nome]]
+            somadas: dict = {}
+            for r in corpo:
+                k = tuple(r[j] for j in idx)
+                if k not in somadas:
+                    somadas[k] = list(r)
+                else:
+                    for j, v in enumerate(r):
+                        if j not in idx and v != "":
+                            ant = somadas[k][j]
+                            tot = float(ant or 0) + float(v)
+                            somadas[k][j] = f"{tot:.2f}" if "." in (ant + v) else str(int(tot))
+            corpo = list(somadas.values())
+        with caminho.open("w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(cab)
+            w.writerows(corpo)
+
+
 def aplicar_correcoes() -> None:
     """correcoes.csv (id,acao,loja,maquina,registado_em): 'apagar' tira um pagamento registado por engano; 'ajustar' (colunas extra minutos,receita) corrige o valor.
     Cada correção aplica-se uma só vez (data/correcoes_aplicadas.txt)."""
@@ -478,7 +521,12 @@ def aplicar_correcoes() -> None:
     with ficheiro.open(encoding="utf-8", newline="") as f:
         pedidos = [r for r in csv.DictReader(l for l in f if l.strip() and not l.lstrip().startswith("#"))]
     for r in pedidos:
-        if r.get("id") in feitas or r.get("acao") not in ("apagar", "ajustar", "mover", "apagar_serie"):
+        if r.get("id") in feitas or r.get("acao") not in ("apagar", "ajustar", "mover", "apagar_serie", "renomear_loja"):
+            continue
+        if r["acao"] == "renomear_loja":  # loja = nome antigo, para = nome novo
+            _renomear_loja(r["loja"], r["para"])
+            print(f"[CORREÇÃO] {r['id']}: {r['loja']} -> {r['para']}")
+            feitas.add(r["id"])
             continue
         if r["acao"] == "apagar_serie":  # apaga todos os registos da máquina entre registado_em e para (minutos='acrescimo' só os acréscimos)
             for mes in sorted({dia_local(r["registado_em"])[:7], dia_local(r["para"])[:7]}):
