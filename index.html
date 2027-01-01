@@ -260,6 +260,7 @@ th{color:var(--ink2);font-weight:500;font-size:12px}
 td{font-variant-numeric:tabular-nums}
 tfoot td{font-weight:600;border-bottom:0}
 .nota{color:var(--ink2);font-size:12px;margin:14px 2px 0}
+tr.sep-lin td{background:var(--wash);color:var(--ink2);font-size:11px;font-weight:700;text-align:left!important;letter-spacing:.02em;padding-top:6px;padding-bottom:6px}
 #v-perg .filtros label:first-child{flex:1 1 100%}
 #v-perg .filtros label:first-child select{width:100%;max-width:100%}
 </style>
@@ -733,10 +734,14 @@ async function renderPerguntas() {
       const lin = L.maquinas.map(m => { const e = ev.filter(c => c.maq === m.numero); return {n: m.numero, mod: m.modelo || '', rec: e.reduce((a, c) => a + c.rec, 0), ciclos: e.filter(c => c.ev === 'inicio').length, sem: dias.filter(d => !e.some(c => c.dia === d)).length}; })
         .sort((a, b) => b.rec - a.rec || b.ciclos - a.ciclos);
       if (!lin.length) return;
-      const mostrar = lin.length > 6 ? [...lin.slice(0, 3), null, ...lin.slice(-3)] : lin;
-      const cols = ['Máquina', 'Receita', 'Ciclos'].concat(dias.length > 1 ? ['Dias sem vender'] : []);
-      const linhas = mostrar.map(m => m === null ? ['…', '', ''].concat(dias.length > 1 ? [''] : []) : [`${m.n} · ${m.mod}`, eur(m.rec), nf.format(m.ciclos)].concat(dias.length > 1 ? [nf.format(m.sem)] : []));
-      nodes.push(cartaoLoja(n, tabelaPerg(cols, linhas)));
+      const extra = dias.length > 1, vazia = extra ? [''] : [];
+      const fmtM = m => [`${m.n} · ${m.mod}`, eur(m.rec), nf.format(m.ciclos)].concat(extra ? [nf.format(m.sem)] : []);
+      const sep = t => [t, '', ''].concat(vazia);
+      const linhas = lin.length > 6 ? [sep('▲ As 3 que mais venderam'), ...lin.slice(0, 3).map(fmtM), sep('▼ As 3 que menos venderam'), ...lin.slice(-3).map(fmtM)] : [sep('Da que mais vendeu à que menos vendeu'), ...lin.map(fmtM)];
+      const cols = ['Máquina', 'Receita', 'Ciclos'].concat(extra ? ['Dias sem vender'] : []);
+      const tb = tabelaPerg(cols, linhas);
+      tb.querySelectorAll('tbody tr').forEach(tr => { if (/^[▲▼]|^Da que/.test(tr.firstChild.textContent)) { tr.classList.add('sep-lin'); const c = tr.firstChild; c.colSpan = cols.length; [...tr.children].slice(1).forEach(x => x.remove()); } });
+      nodes.push(cartaoLoja(n, tb));
     });
   } else if (q === 'horas') {
     lojas.forEach(n => {
