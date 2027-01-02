@@ -6695,3 +6695,33 @@ ts,loja,maquina,tipo,estado,resto_min
 2027-01-02T14:10:05Z,Oura,W7,lavadora,em_uso,8
 2027-01-02T14:10:05Z,APêra,W1,lavadora,em_uso,2
 2027-01-02T14:10:05Z,APêra,D6,secadora,em_uso,2
+2027-01-02T14:15:06Z,Algoz,W2,lavadora,concluido,
+2027-01-02T14:15:06Z,Guia,W1,lavadora,em_uso,26
+2027-01-02T14:15:06Z,Guia,W2,lavadora,em_uso,4
+2027-01-02T14:15:06Z,Guia,W3,lavadora,em_uso,24
+2027-01-02T14:15:06Z,Guia,W4,lavadora,em_uso,26
+2027-01-02T14:15:06Z,Guia,D5,secadora,concluido,
+2027-01-02T14:15:06Z,Guia,D7,secadora,em_uso,17
+2027-01-02T14:15:06Z,Corcovada,W4,lavadora,em_uso,24
+2027-01-02T14:15:06Z,Corcovada,D13,secadora,em_uso,10
+2027-01-02T14:15:06Z,Bela Vista,D12,secadora,concluido,
+2027-01-02T14:15:06Z,Oura,W4,lavadora,em_uso,7
+2027-01-02T14:15:06Z,Oura,W6,lavadora,em_uso,6
+2027-01-02T14:15:06Z,Oura,W7,lavadora,em_uso,4
+2027-01-02T14:15:06Z,APêra,D11,secadora,em_uso,13
+2027-01-02T14:20:05Z,Algoz,W2,lavadora,concluido,
+2027-01-02T14:20:05Z,Algoz,W4,lavadora,em_uso,37
+2027-01-02T14:20:05Z,Guia,W1,lavadora,em_uso,22
+2027-01-02T14:20:05Z,Guia,W3,lavadora,em_uso,19
+2027-01-02T14:20:05Z,Guia,W4,lavadora,em_uso,21
+2027-01-02T14:20:05Z,Guia,D6,secadora,em_uso,18
+2027-01-02T14:20:05Z,Guia,D7,secadora,em_uso,12
+2027-01-02T14:20:05Z,Guia,D8,secadora,em_uso,8
+2027-01-02T14:20:05Z,Corcovada,W3,lavadora,em_uso,0
+2027-01-02T14:20:05Z,Corcovada,W4,lavadora,em_uso,19
+2027-01-02T14:20:05Z,Corcovada,D13,secadora,em_uso,5
+2027-01-02T14:20:05Z,Bela Vista,D12,secadora,concluido,
+2027-01-02T14:20:05Z,Oura,W4,lavadora,em_uso,2
+2027-01-02T14:20:05Z,Oura,W6,lavadora,em_uso,1
+2027-01-02T14:20:05Z,Oura,D9,secadora,em_uso,27
+2027-01-02T14:20:05Z,APêra,D11,secadora,em_uso,8
