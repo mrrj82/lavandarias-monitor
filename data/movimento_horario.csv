@@ -8,7 +8,7 @@ APêra,lavadora,5,1,60,0
 APêra,lavadora,5,2,60,0
 APêra,lavadora,5,3,60,0
 APêra,lavadora,5,4,60,0
-APêra,lavadora,5,5,5,0
+APêra,lavadora,5,5,15,0
 APêra,secadora,4,20,30,4
 APêra,secadora,4,21,72,25
 APêra,secadora,4,22,72,0
@@ -18,7 +18,7 @@ APêra,secadora,5,1,72,0
 APêra,secadora,5,2,72,0
 APêra,secadora,5,3,72,0
 APêra,secadora,5,4,72,0
-APêra,secadora,5,5,6,0
+APêra,secadora,5,5,18,0
 Algoz,lavadora,0,0,4,0
 Algoz,lavadora,0,1,4,0
 Algoz,lavadora,0,2,4,0
@@ -143,7 +143,7 @@ Algoz,lavadora,5,1,48,0
 Algoz,lavadora,5,2,48,0
 Algoz,lavadora,5,3,48,0
 Algoz,lavadora,5,4,48,0
-Algoz,lavadora,5,5,4,0
+Algoz,lavadora,5,5,12,0
 Algoz,lavadora,6,22,20,0
 Algoz,lavadora,6,23,8,0
 Algoz,secadora,0,0,4,0
@@ -270,7 +270,7 @@ Algoz,secadora,5,1,48,0
 Algoz,secadora,5,2,48,0
 Algoz,secadora,5,3,48,0
 Algoz,secadora,5,4,48,0
-Algoz,secadora,5,5,4,0
+Algoz,secadora,5,5,12,0
 Algoz,secadora,6,22,20,0
 Algoz,secadora,6,23,8,0
 Bela Vista,lavadora,0,0,6,0
@@ -397,7 +397,7 @@ Bela Vista,lavadora,5,1,72,0
 Bela Vista,lavadora,5,2,72,0
 Bela Vista,lavadora,5,3,72,0
 Bela Vista,lavadora,5,4,72,0
-Bela Vista,lavadora,5,5,6,0
+Bela Vista,lavadora,5,5,18,0
 Bela Vista,lavadora,6,22,12,0
 Bela Vista,lavadora,6,23,12,0
 Bela Vista,secadora,0,0,6,0
@@ -524,7 +524,7 @@ Bela Vista,secadora,5,1,72,0
 Bela Vista,secadora,5,2,72,0
 Bela Vista,secadora,5,3,72,0
 Bela Vista,secadora,5,4,72,0
-Bela Vista,secadora,5,5,6,0
+Bela Vista,secadora,5,5,18,0
 Bela Vista,secadora,6,22,12,0
 Bela Vista,secadora,6,23,12,0
 Corcovada,lavadora,0,0,7,0
@@ -651,7 +651,7 @@ Corcovada,lavadora,5,1,84,0
 Corcovada,lavadora,5,2,84,0
 Corcovada,lavadora,5,3,84,0
 Corcovada,lavadora,5,4,84,0
-Corcovada,lavadora,5,5,7,0
+Corcovada,lavadora,5,5,21,0
 Corcovada,lavadora,6,22,21,0
 Corcovada,lavadora,6,23,14,0
 Corcovada,secadora,0,0,6,0
@@ -778,7 +778,7 @@ Corcovada,secadora,5,1,72,0
 Corcovada,secadora,5,2,72,0
 Corcovada,secadora,5,3,72,0
 Corcovada,secadora,5,4,72,0
-Corcovada,secadora,5,5,6,0
+Corcovada,secadora,5,5,18,0
 Corcovada,secadora,6,22,18,0
 Corcovada,secadora,6,23,12,0
 Correr,lavadora,4,19,16,0
@@ -907,7 +907,7 @@ Guia,lavadora,5,1,48,0
 Guia,lavadora,5,2,48,0
 Guia,lavadora,5,3,48,0
 Guia,lavadora,5,4,48,0
-Guia,lavadora,5,5,4,0
+Guia,lavadora,5,5,12,0
 Guia,lavadora,6,22,24,0
 Guia,lavadora,6,23,8,0
 Guia,secadora,0,0,4,0
@@ -1034,7 +1034,7 @@ Guia,secadora,5,1,48,0
 Guia,secadora,5,2,48,0
 Guia,secadora,5,3,48,0
 Guia,secadora,5,4,48,0
-Guia,secadora,5,5,4,0
+Guia,secadora,5,5,12,0
 Guia,secadora,6,22,24,0
 Guia,secadora,6,23,8,0
 Loulé,lavadora,0,0,7,0
@@ -1159,7 +1159,7 @@ Loulé,lavadora,5,1,84,0
 Loulé,lavadora,5,2,84,0
 Loulé,lavadora,5,3,84,0
 Loulé,lavadora,5,4,84,0
-Loulé,lavadora,5,5,7,0
+Loulé,lavadora,5,5,21,0
 Loulé,lavadora,6,22,7,0
 Loulé,lavadora,6,23,14,0
 Loulé,secadora,0,0,11,0
@@ -1284,7 +1284,7 @@ Loulé,secadora,5,1,124,0
 Loulé,secadora,5,2,132,0
 Loulé,secadora,5,3,132,0
 Loulé,secadora,5,4,132,0
-Loulé,secadora,5,5,11,0
+Loulé,secadora,5,5,33,0
 Loulé,secadora,6,22,11,0
 Loulé,secadora,6,23,22,0
 Oura,lavadora,4,19,40,0
@@ -1297,7 +1297,7 @@ Oura,lavadora,5,1,96,0
 Oura,lavadora,5,2,96,0
 Oura,lavadora,5,3,96,0
 Oura,lavadora,5,4,96,0
-Oura,lavadora,5,5,8,0
+Oura,lavadora,5,5,24,0
 Oura,secadora,4,19,50,4
 Oura,secadora,4,20,120,2
 Oura,secadora,4,21,120,10
@@ -1308,7 +1308,7 @@ Oura,secadora,5,1,120,0
 Oura,secadora,5,2,120,0
 Oura,secadora,5,3,120,0
 Oura,secadora,5,4,120,0
-Oura,secadora,5,5,10,0
+Oura,secadora,5,5,30,0
 Residence,lavadora,0,0,5,0
 Residence,lavadora,0,1,5,0
 Residence,lavadora,0,2,5,0
@@ -1433,7 +1433,7 @@ Residence,lavadora,5,1,60,0
 Residence,lavadora,5,2,60,0
 Residence,lavadora,5,3,60,0
 Residence,lavadora,5,4,60,0
-Residence,lavadora,5,5,5,0
+Residence,lavadora,5,5,15,0
 Residence,lavadora,6,22,15,0
 Residence,lavadora,6,23,10,0
 Residence,secadora,0,0,5,0
@@ -1560,6 +1560,6 @@ Residence,secadora,5,1,60,0
 Residence,secadora,5,2,60,0
 Residence,secadora,5,3,60,0
 Residence,secadora,5,4,60,0
-Residence,secadora,5,5,5,0
+Residence,secadora,5,5,15,0
 Residence,secadora,6,22,15,0
 Residence,secadora,6,23,10,0
