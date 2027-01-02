@@ -408,3 +408,10 @@ Oura,Albufeira,D13,secadora,inicio,2027-01-02T12:30:05Z,30,Tumbler 14 kg. Stack,
 Oura,Albufeira,D14,secadora,inicio,2027-01-02T12:30:05Z,30,Tumbler 14 kg. Stack,4.0
 Oura,Albufeira,D16,secadora,inicio,2027-01-02T12:30:05Z,30,Tumbler 14 kg. Stack,4.0
 APêra,Silves,D8,secadora,inicio,2027-01-02T12:30:05Z,15,Tumbler 14 kg. Stack,2.0
+Corcovada,Albufeira,W4,lavadora,inicio,2027-01-02T12:35:05Z,,SY105U,6.0
+Oura,Albufeira,W4,lavadora,inicio,2027-01-02T12:35:05Z,,SY80U,5.0
+Oura,Albufeira,D9,secadora,inicio,2027-01-02T12:35:05Z,15,Tumbler 14 kg. Stack,2.0
+Corcovada,Albufeira,D13,secadora,acrescimo,2027-01-02T12:40:05Z,8,Tumbler 14 kg. Stack,1.0
+Loulé,Loulé,W4,lavadora,inicio,2027-01-02T12:40:05Z,,SY135U,8.0
+Loulé,Loulé,D250,secadora,inicio,2027-01-02T12:40:05Z,15,Stack Dryer,2.0
+Bela Vista,Albufeira,D7,secadora,inicio,2027-01-02T12:40:05Z,10,Tumbler 14 kg. Stack,1.5
