@@ -5416,3 +5416,10 @@ ts,loja,maquina,tipo,estado,resto_min
 2027-01-02T09:10:05Z,Corcovada,W4,lavadora,em_uso,18
 2027-01-02T09:10:05Z,Oura,W3,lavadora,em_uso,5
 2027-01-02T09:10:05Z,Oura,W8,lavadora,em_uso,8
+2027-01-02T09:15:05Z,Algoz,D7,secadora,em_uso,22
+2027-01-02T09:15:05Z,Corcovada,W4,lavadora,em_uso,12
+2027-01-02T09:15:05Z,Oura,W8,lavadora,em_uso,5
+2027-01-02T09:15:05Z,Oura,D9,secadora,em_uso,15
+2027-01-02T09:20:05Z,Algoz,D7,secadora,em_uso,16
+2027-01-02T09:20:05Z,Corcovada,W4,lavadora,em_uso,8
+2027-01-02T09:20:05Z,Oura,D9,secadora,em_uso,11
