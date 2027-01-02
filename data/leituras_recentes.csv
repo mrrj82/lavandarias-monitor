@@ -5398,3 +5398,12 @@ ts,loja,maquina,tipo,estado,resto_min
 2027-01-02T08:50:05Z,Bela Vista,D10,secadora,em_uso,7
 2027-01-02T08:50:05Z,Oura,W3,lavadora,em_uso,21
 2027-01-02T08:50:05Z,Oura,W8,lavadora,em_uso,24
+2027-01-02T08:55:05Z,Guia,D5,secadora,em_uso,11
+2027-01-02T08:55:05Z,Corcovada,W4,lavadora,em_uso,32
+2027-01-02T08:55:05Z,Bela Vista,D10,secadora,em_uso,3
+2027-01-02T08:55:05Z,Oura,W3,lavadora,em_uso,16
+2027-01-02T08:55:05Z,Oura,W8,lavadora,em_uso,18
+2027-01-02T09:00:05Z,Guia,D5,secadora,em_uso,5
+2027-01-02T09:00:05Z,Corcovada,W4,lavadora,em_uso,26
+2027-01-02T09:00:05Z,Oura,W3,lavadora,em_uso,12
+2027-01-02T09:00:05Z,Oura,W8,lavadora,em_uso,15
