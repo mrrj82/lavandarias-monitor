@@ -6439,3 +6439,39 @@ ts,loja,maquina,tipo,estado,resto_min
 2027-01-02T13:00:05Z,APêra,W3,lavadora,em_uso,31
 2027-01-02T13:00:05Z,APêra,D8,secadora,em_uso,2
 2027-01-02T13:00:05Z,APêra,D10,secadora,em_uso,5
+2027-01-02T13:05:05Z,Algoz,W3,lavadora,em_uso,12
+2027-01-02T13:05:05Z,Algoz,W4,lavadora,em_uso,28
+2027-01-02T13:05:05Z,Guia,W3,lavadora,em_uso,6
+2027-01-02T13:05:05Z,Corcovada,W3,lavadora,em_uso,18
+2027-01-02T13:05:05Z,Corcovada,W4,lavadora,em_uso,7
+2027-01-02T13:05:05Z,Corcovada,W7,lavadora,em_uso,12
+2027-01-02T13:05:05Z,Corcovada,D10,secadora,em_uso,3
+2027-01-02T13:05:05Z,Loulé,W4,lavadora,em_uso,7
+2027-01-02T13:05:05Z,Loulé,D10,secadora,em_uso,22
+2027-01-02T13:05:05Z,Residence,D7,secadora,em_uso,8
+2027-01-02T13:05:05Z,Residence,D9,secadora,em_uso,8
+2027-01-02T13:05:05Z,Bela Vista,W3,lavadora,concluido,
+2027-01-02T13:05:05Z,Bela Vista,D10,secadora,em_uso,13
+2027-01-02T13:05:05Z,Oura,W4,lavadora,em_uso,8
+2027-01-02T13:05:05Z,Oura,D13,secadora,concluido,
+2027-01-02T13:05:05Z,Oura,D14,secadora,concluido,
+2027-01-02T13:05:05Z,Oura,D16,secadora,concluido,
+2027-01-02T13:05:05Z,Oura,D18,secadora,em_uso,15
+2027-01-02T13:05:05Z,APêra,W3,lavadora,em_uso,26
+2027-01-02T13:10:05Z,Algoz,W3,lavadora,em_uso,7
+2027-01-02T13:10:05Z,Algoz,W4,lavadora,em_uso,22
+2027-01-02T13:10:05Z,Corcovada,W3,lavadora,em_uso,15
+2027-01-02T13:10:05Z,Corcovada,W4,lavadora,em_uso,1
+2027-01-02T13:10:05Z,Corcovada,W7,lavadora,em_uso,8
+2027-01-02T13:10:05Z,Loulé,W4,lavadora,em_uso,7
+2027-01-02T13:10:05Z,Loulé,D10,secadora,em_uso,18
+2027-01-02T13:10:05Z,Loulé,D12,secadora,em_uso,14
+2027-01-02T13:10:05Z,Loulé,D250,secadora,em_uso,14
+2027-01-02T13:10:05Z,Residence,D7,secadora,em_uso,4
+2027-01-02T13:10:05Z,Residence,D8,secadora,em_uso,16
+2027-01-02T13:10:05Z,Residence,D9,secadora,em_uso,4
+2027-01-02T13:10:05Z,Bela Vista,W3,lavadora,concluido,
+2027-01-02T13:10:05Z,Bela Vista,D10,secadora,em_uso,9
+2027-01-02T13:10:05Z,Oura,W4,lavadora,em_uso,6
+2027-01-02T13:10:05Z,Oura,D18,secadora,em_uso,9
+2027-01-02T13:10:05Z,APêra,W3,lavadora,em_uso,22
